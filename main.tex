@@ -101,7 +101,7 @@ are also fairness critical because the quality of observed context is often
 uneven across quantum flows and
 service classes. In quantum routing, flows depend on uneven link,
 fidelity, capacity, or route-state evidence; see
-the routing schematic in Supplement Appendix~A.
+the routing schematic in Appendix~\ref{app:quantum_routing_example}.
 This work frames the scarce-resource routing problem as fairness-aware bandit
 learning across a decision spectrum. At each round, a policy observes available
 context, chooses an action, receives reward only for the chosen action, and
@@ -212,7 +212,7 @@ Table~\ref{tab:related_map} locates the gap: how does uneven context quality cha
 \end{figure*}
 
 \subsection{Shared Missing-Context Routing Model}
-Figure~\ref{fig:domain_model} follows one entanglement-routing decision. The allocator sets scarce capacity; the selector chooses a feasible path from the available context. A NUCB learner on that path chooses the within-route action. Only the selected pair returns feedback. Storing the route, action and reward together makes paired replay possible. Figure~8 in Supplement Appendix~E places these entities within the extended architecture and domain workflow.
+Figure~\ref{fig:domain_model} follows one entanglement-routing decision. The allocator sets scarce capacity; the selector chooses a feasible path from the available context. A NUCB learner on that path chooses the within-route action. Only the selected pair returns feedback. Storing the route, action and reward together makes paired replay possible. Figure~\ref{fig:appendix_architecture_domain} in Appendix~\ref{app:architecture_domain} places these entities within the extended architecture and domain workflow.
 
 At round $t$, the learner receives an observed context vector
 $\tilde{\mathbf{x}}_t$, which may differ from the latent complete context
@@ -246,7 +246,7 @@ context, and iCMAB augments observed context with predictive or recovered
 evidence. In this sense, iCMAB acts as a context-side mediator before scoring,
 whereas saved-state mediation acts on the policy's recorded route proposals.
 Algorithm~\ref{alg:context_spectrum_runner} shows this shared runner, and
-Supplement Appendix~D traces the route selectors. Epoch-greedy is a separate Hybrid selector: it explores at initialization and square-number epochs, then uses the chosen route's NeuralUCB model for action selection.
+Appendix~\ref{app:algorithm_spectrum_trace} traces the route selectors. Epoch-greedy is a separate Hybrid selector: it explores at initialization and square-number epochs, then uses the chosen route's NeuralUCB model for action selection.
 
 \begin{algorithm}[!t]
 \caption{Context-Spectrum Bandit Runner}
@@ -464,7 +464,7 @@ joint gain here concerns rewards across threats. A narrower five-horizon Default
 
 \section{Implementation and Reproducibility}
 \subsection{Architecture}
-Figure~\ref{fig:operational_framework} follows one experiment from allocator and configuration through runner, model, evaluator and visualizer. The allocator sets the capacity budget. The runner saves decisions and feedback; the evaluator retains the experiment's Oracle. The portal compares prepared outcomes, while the notebook replays native histories joined on the same experiment identity. The extended architecture in Supplement Fig.~8 relates this workflow to the control, execution, fairness--performance, and artifact layers.
+Figure~\ref{fig:operational_framework} follows one experiment from allocator and configuration through runner, model, evaluator and visualizer. The allocator sets the capacity budget. The runner saves decisions and feedback; the evaluator retains the experiment's Oracle. The portal compares prepared outcomes, while the notebook replays native histories joined on the same experiment identity. The extended architecture in Fig.~\ref{fig:appendix_architecture_domain} relates this workflow to the control, execution, fairness--performance, and artifact layers.
 
 \subsection{Validation Strategy}
 The replay checks the saved route pool, decision history, and baseline reward
@@ -483,7 +483,7 @@ is zero; an unverified history is excluded.
 \end{table*}
 The external profiles adapt four published testbeds: \emph{Learning-Based Route Selection in Noisy Quantum Communication Networks} (UCB)~\cite{chaudhary2023noisy}; \emph{Quantum BGP with Online Path Selection via Network Benchmarking} (QBGP)~\cite{liu2024qbgp}; \emph{Adaptive Entanglement Routing with Deep Q-Networks in Quantum Networks} (DQN)~\cite{jallow2025adaptive}, with purification and swapping informed by Rehman's simulator~\cite{rehman2025flexible}; and \emph{Efficient Routing on Quantum Networks Using Adaptive Clustering} (QuARC)~\cite{clayton2024quarc}. These names identify the environments in which we compare our selectors, not measurements of the original authors' routers.
 
-Table~\ref{tab:family-design} identifies each registered execution and its experimental dimensions. The standardized Hybrid design crosses six capacity cohorts with four allocators, five threats and ten horizons (1,200 experiments per policy). Each cohort is a condition cluster defined by capacity scale ($1$, $1.5$, $2$) and configuration regime ($\mathrm{T}$ or $\mathrm{Tb}$: S1T, S1.5T, S2T, S1Tb, S1.5Tb, S2Tb), grouping runs that share the same capacity conditions across allocators, threats and frame budgets (Supplement Appendix~B). The 3-, 5- and 8-horizon datasets reuse this execution; increasing the horizon changes the number of decision frames, not the random seed.
+Table~\ref{tab:family-design} identifies each registered execution and its experimental dimensions. The standardized Hybrid design crosses six capacity cohorts with four allocators, five threats and ten horizons (1,200 experiments per policy). Each cohort is a condition cluster defined by capacity scale ($1$, $1.5$, $2$) and configuration regime ($\mathrm{T}$ or $\mathrm{Tb}$: S1T, S1.5T, S2T, S1Tb, S1.5Tb, S2Tb), grouping runs that share the same capacity conditions across allocators, threats and frame budgets (Appendix~\ref{app:evidence_flow_architecture}). The 3-, 5- and 8-horizon datasets reuse this execution; increasing the horizon changes the number of decision frames, not the random seed.
 
 \begin{figure*}[!t]
 \centering
@@ -586,6 +586,7 @@ service class to measure request access alongside routing reward.
 \bibliography{references}
 % }
 
-
+\onecolumn
+\input{appendices}
 
 \end{document}
