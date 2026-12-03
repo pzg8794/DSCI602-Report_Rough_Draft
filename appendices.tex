@@ -1,0 +1,69 @@
+% \clearpage
+\onecolumn
+\appendices
+\section{Routing Opportunity: An Illustrative Network}
+\label{app:quantum_routing_example}
+Two flows can encounter different opportunities for service on the same network. A well-calibrated path can attract repeated attempts; a path with outdated calibration can remain undersampled. A routing decision determines which path receives an attempt; a service outcome records which offered request is completed.
+\begin{center}
+\resizebox{.99\textwidth}{!}{\input{figures/flow-opportunity.tex}}
+\captionof{figure}{Illustrative routing mechanism. The same topology supports two allocation patterns. Recorded route choices measure use; offered and completed requests by flow supply the denominators for a service-equity analysis.}
+\label{fig:appendix_quantum_routing}
+\end{center}
+
+\section{From a Scheduled Run to a Matched Comparison}
+\label{app:evidence_flow_architecture}
+An experiment is located by its capacity cohort, allocator, disruption and horizon within a testbed and objective. Each capacity cohort is a condition cluster sharing the same capacity scale ($1$, $1.5$, $2$) and configuration regime ($\mathrm{T}$ or $\mathrm{Tb}$: S1T, S1.5T, S2T, S1Tb, S1.5Tb, S2Tb), where $\mathrm{T}$ and $\mathrm{Tb}$ remain distinct registered capacity settings. Its Oracle stays attached to that experiment. Matching on this identity keeps a change of policy from silently changing operating conditions.
+\begin{center}
+\resizebox{.99\textwidth}{!}{\input{figures/experiment-lineage.tex}}
+\captionof{figure}{The ten-horizon execution and its two analysis paths. Milestones reuse the same observations. Prepared outcomes measure reward balance across threats; native histories measure route use within an experiment.}
+\label{fig:appendix_lineage}
+\end{center}
+
+\section{How Horizon and Testbed Composition Affect Context Gain}
+\label{app:quantum_prelim_evidence}
+For each prepared condition, subtract the mean efficiency of the greedy and EXP3 selectors from the efficiency of informed pursuit. Average these paired contrasts over the registered execution. The Hybrid sweep contains 1,200 conditions per policy; each external profile also contributes 1,200. The first and last five horizons each contain half of the same allocator, cohort and threat design.
+
+\begin{center}
+\small
+% \setlength{\tabcolsep}{11pt}
+\captionof{table}{Context gain by horizon range (percentage points). Internal and external are computed separately; the external sweep weights the four testbeds equally.}
+\begin{tabular}{@{}lrr@{}}\toprule
+Selection & Hybrid & External\\\midrule
+Current, 4,000--12,000 frames & $+3.34$ & $+1.90$\\
+Current, 14,000--22,000 frames & $-2.83$ & $+1.71$\\
+Current, all ten horizons & $\mathbf{+0.26}$ & $\mathbf{+1.80}$\\\bottomrule
+\end{tabular}
+\end{center}
+The external calculation averages the four registered testbed profiles equally, with DQN fixed at Balanced. Each horizon half includes all four allocators, six capacity cohorts and five threats. Thus the change between halves describes horizon-dependent performance over the same design rather than a change in testbed or threat weights.
+
+\section{Algorithmic Context-Spectrum Trace}
+\label{app:algorithm_spectrum_trace}
+Each policy first chooses a route; that route's neural upper-confidence-bound learner (NeuralUCB; NUCB) then chooses an action. \emph{No context} describes the route selector, not the within-route learner.
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\captionof{table}{Where the Hybrid policies differ within a single routing round. The context spectrum distinguishes observed information from predictive information; the native policy families specify how that information is used for selection.}
+\label{tab:algorithm_context_trace}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Selector & Information at route selection & Decision and comparison\\
+\midrule
+Greedy / EXP3 & Route-choice and reward history & Use the greedy family's UCB selector or sample from EXP3 route weights; these two policies define the no-context reference.\\
+\addlinespace
+Contextual pursuit & Observed context and route history & Use pursuit to select a route; compare with no-context routing on the same experiment.\\
+\addlinespace
+Informed pursuit & Observed and predictive evidence & Incorporate the additional evidence into pursuit; compare both routing efficiency and the distribution of route selections.\\
+\addlinespace
+Epoch-greedy & Epoch schedule and accumulated route evidence & Explore at initialization and square-number epochs; exploit between them. Compare with informed pursuit within each allocator and threat.\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+\section{Architecture and Domain Workflow}
+\label{app:architecture_domain}
+\begin{center}
+\resizebox{.99\textwidth}{!}{\input{figures/architecture-domain.tex}}
+\captionof{figure}{Extended architecture and domain workflow. Experiment configuration and source checkpoints connect preparation, saved-state mediation, evaluation, and fairness--performance review; prepared outcomes and native histories support separate analyses.}
+\label{fig:appendix_architecture_domain}
+\end{center}

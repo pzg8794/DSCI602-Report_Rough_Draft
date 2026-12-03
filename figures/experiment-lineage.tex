@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize,
+ head/.style={anchor=west,font=\footnotesize\sffamily\bfseries,inner sep=0},
+ note/.style={anchor=west,align=left,inner sep=0},
+ flow/.style={draw=black!65,line width=.7pt,->}]
+\definecolor{inkblue}{HTML}{245B76}
+\foreach \left/\right/\heading in {0/4.32/{A\quad Experimental design},4.76/9.28/{B\quad Shared execution},9.82/16.87/{C\quad Two analyses of the saved experiment}}{
+  \draw[inkblue,line width=.85pt] (\left,1.71)--(\right,1.71);
+  \node[head] at (\left,1.98) {\heading};}
+\node[note] at (0,1.26) {\textbf{Configuration and allocator}};
+\node[note] at (0,.28) {6 capacity cohorts\\4 qubit allocators\\5 threat regimes\\10 scheduled horizons};
+\node[note] at (0,-.96) {$6\times4\times5\times10=1{,}200$};
+\node[note] at (4.76,1.26) {\textbf{Evaluator, runner, model}};
+\node[note] at (4.76,.52) {Match policy outcomes to the\\Oracle of the same experiment.};
+\node[note] at (4.76,-.68) {Git: experiment checkpoints\\Drive: native state histories};
+\draw[flow] (4.15,.49)--(4.62,.49);
+\draw[black!65,line width=.7pt] (9.08,.48)--(9.42,.48);
+\draw[flow] (9.42,.48)|-(9.74,1.01);
+\draw[flow] (9.42,.48)|-(9.74,-.59);
+\node[note] at (9.83,1.04) {\textbf{Portal visualizer} \quad Prepared outcomes};
+\node[note] at (9.83,.47) {Own-Oracle efficiency; Jain index across\\threat-specific mean rewards.};
+\node[note] at (9.83,-.57) {\textbf{Mediation notebook} \quad Route/action histories};
+\node[note] at (9.83,-1.14) {Replay on the saved environment; compare\\reward per frame and Jain of route counts.};
+\end{tikzpicture}

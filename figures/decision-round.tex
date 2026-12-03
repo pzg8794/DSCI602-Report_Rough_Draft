@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize,
+  title/.style={font=\footnotesize\sffamily\bfseries,anchor=west,inner sep=0},
+  body/.style={anchor=west,align=left,inner sep=0},
+  wire/.style={draw=black!65,line width=.65pt,->},
+  site/.style={circle,fill=white,draw=black!70,inner sep=1.0pt}]
+\definecolor{inkblue}{HTML}{245B76}
+\foreach \left/\right/\heading in {0/3.50/{1\quad Network},3.88/7.35/{2\quad Information},7.75/11.81/{3\quad Routing decision},12.20/16.85/{4\quad Observation}}{
+  \draw[inkblue,line width=.85pt] (\left,1.36)--(\right,1.36);
+  \node[title] at (\left,1.64) {\heading};}
+\coordinate (src) at (.30,0);
+\coordinate (upper) at (1.59,.64);
+\coordinate (lower) at (1.59,-.64);
+\coordinate (dst) at (2.87,0);
+\draw[inkblue,line width=1.0pt] (src)--(upper)--(dst);
+\draw[black!60,densely dashed] (src)--(lower)--(dst);
+\foreach \where in {src,upper,lower,dst}{\node[site] at (\where) {};}
+\node[above left,inner sep=1pt] at (src) {$s$};
+\node[above right,inner sep=1pt] at (dst) {$d$};
+\node[body] at (0,-1.07) {Feasible paths at round $t$};
+\node[body] at (3.88,.78) {Selector input $z_t$};
+\node[body] at (3.88,-.15) {$\varnothing$ \quad reward history only\\[1pt]
+  $\tilde x_t$ \quad observed context\\[1pt] $(\tilde x_t,\hat x_t)$ \quad predictive};
+\node[body] at (7.75,.78) {Route selector chooses $p_t$};
+\node[body] at (7.75,-.30) {Within $p_t$, NeuralUCB\\chooses action $a_t$};
+\draw[wire] (7.89,.54)--(7.89,.07);
+\node[body] at (12.20,.78) {Selected reward $r_t(p_t,a_t)$};
+\node[body] at (12.20,-.30) {Persist $(p_t,a_t,r_t)$ for\\same-environment replay};
+\draw[wire] (12.34,.54)--(12.34,.07);
+\draw[wire] (3.16,.15)--(3.67,.15);
+\draw[wire] (7.00,.15)--(7.54,.15);
+\draw[wire] (11.47,.15)--(12.01,.15);
+\draw[wire,inkblue] (16.42,.60)--(16.42,-1.10)--(9.73,-1.10)--(9.73,-.76);
+\node[fill=white,text=inkblue,inner xsep=5pt,font=\scriptsize\sffamily] at (13.18,-1.10) {chosen-action feedback to the next round};
+\end{tikzpicture}

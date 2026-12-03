@@ -1,0 +1,36 @@
+\begin{table*}[!t]
+\caption{External routing benchmarks. Informed pursuit exceeds its two-policy reference on average in each contemporary testbed. With allocator, cohort and threat fixed, the gain can reverse: under adaptive disruption it is $+9.49$ points for UCB and $-7.49$ for DQN (Balanced).}
+\label{tab:testbed-benchmarks}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textbf{A. Full ten-horizon original-selector means} \quad Efficiency (\%); gains in percentage points}\\
+Testbed & $n$/policy & Ref. & CP & iCP & Gain \\
+\midrule
+UCB   & 1,200 & 68.45 & 68.61 & 70.03 & $+1.57$ \\
+QBGP  & 1,200 & 72.24 & 73.79 & 76.22 & $+3.98$ \\
+DQN (Balanced) & 1,200 & 65.99 & 66.62 & 66.77 & $+0.78$ \\
+QuARC & 1,200 & 41.81 & 42.19 & 42.67 & $+0.87$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr@{}}
+\toprule
+\multicolumn{13}{@{}l}{\textbf{B. Fixed contemporary slice} \quad Default allocator, S1T (capacity equals horizon); ten horizons per policy}\\
+& \multicolumn{6}{c}{No attack} & \multicolumn{6}{c}{Adaptive disruption}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Testbed & Greedy & EXP3 & CP & iCP & Epoch & Gain & Greedy & EXP3 & CP & iCP & Epoch & Gain \\
+\midrule
+UCB           & 90.66 & 91.08 & 90.55 &  90.52 & 95.83 & $-0.35$ & 64.19 & 47.85 & 64.26 & 65.51 & 58.16 & $+9.49$ \\
+QBGP          & 90.28 & 89.83 & 90.28 & 100.00 & 90.00 & $+9.95$ & 65.27 & 55.68 & 65.27 & 57.49 & 56.97 & $-2.98$ \\
+DQN (Balanced)& 89.64 & 87.74 & 88.73 &  89.04 & 88.37 & $+0.35$ & 37.26 & 23.83 & 34.29 & 23.06 & 24.03 & $-7.49$ \\
+QuARC         & 51.43 & 51.17 & 51.23 &  51.07 & 49.47 & $-0.23$ & 34.68 & 31.29 & 34.82 & 35.27 & 27.59 & $+2.29$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+CP: contextual pursuit; iCP: informed pursuit; Epoch: epoch-greedy. Gains use the reference (mean of greedy and EXP3) within the same sample, before rounding; B reports iCP gain. A covers 1,200 observations per original policy: four allocators, six capacity cohorts, five threats and ten horizons (4,000--22,000 frames). B includes epoch-greedy in all four profiles on ten matched horizons per threat, normalized to the same saved experiment's Oracle. UCB and QuARC epoch results are joined through their native runner ancestry and hash-verified prepared source captures; QBGP and DQN use completed-roster prepared products. The full-profile completed-roster comparison is reported separately in Table~\ref{tab:context-benchmarks} on its common support.
+\end{minipage}
+\end{table*}

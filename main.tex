@@ -1,14 +1,592 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+\documentclass[conference]{IEEEtran}
 
-\title{DSCI602-Report_Rough_Draft}
-\author{pzg8794 }
-\date{December 2026}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{capt-of}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+
+\usepackage{algorithm}
+\usepackage{algpseudocode}   % part of algorithmicx
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\makeatletter
+\renewcommand\fs@ruled{\def\@fs@cfont{\bfseries}\let\@fs@capt\floatc@ruled
+  \def\@fs@pre{\hrule height.8pt depth0pt \kern2pt}%
+  \def\@fs@post{}%
+  \def\@fs@mid{\kern2pt\hrule\kern2pt}%
+  \let\@fs@iftopcapt\iftrue}
+\makeatother
+\floatstyle{ruled}
+\restylefloat{algorithm}
+
+\definecolor{phaseblue}{RGB}{52,152,219}
+\definecolor{phasegreen}{RGB}{46,204,113}
+\definecolor{phaseorange}{RGB}{230,126,34}
+\definecolor{phasepurple}{RGB}{155,89,182}
+\definecolor{phase1blue}{RGB}{52,152,219}
+\definecolor{phase2green}{RGB}{46,204,113}
+\definecolor{phase3orange}{RGB}{230,126,34}
+\definecolor{phase4purple}{RGB}{155,89,182}
+\definecolor{softgray}{RGB}{245,247,250}
+
+\title{{\LARGE\textbf{Fairness-Aware Bandits for Network Routing in Quantum Settings}}\\
+{\Large\textit{via Multi-Armed, Contextual, and Informative Contextual Decision Spectra}}}
+
+\author{
+\IEEEauthorblockN{Piter Z. Garcia}
+\IEEEauthorblockA{MS Data Science / Decision-Making \& Algorithmic Fairness\\
+Rochester Institute of Technology (RIT)\\
+pzg8794@g.rit.edu}
+\and
+\IEEEauthorblockN{Daniel Krutz, Travis Desell}
+\IEEEauthorblockA{Department of Software Engineering, Data Science\\
+Rochester Institute of Technology (RIT)\\
+dxkvse@g.rit.edu, tjdvse@g.rit.edu}
+}
+
+\newcommand{\modified}[1]{\textcolor{blue}{{\it [modified: #1]}}}
+\newcommand{\newtext}[1]{\textcolor{green}{{\it [newtext: #1]}}}
 
 \begin{document}
-
 \maketitle
+\thispagestyle{plain}
+\pagestyle{plain}
+
+\begin{abstract}
+Sequential decision systems increasingly determine how scarce computational and communication resources are routed under uncertainty. This
+study examines fairness-aware bandits across a decision spectrum, from
+non-contextual multi-armed bandits to contextual and informative contextual
+bandits, for settings where context is missing, delayed, noisy, or
+group-dependent. Quantum routing has a sequential resource-allocation structure:
+policies must choose actions from partial feedback, yet groups or flows with
+the least reliable context can absorb the worst errors.
+
+The evaluation framework preserves each simulated experiment's route choices,
+rewards, and Oracle. These records support paired mediation of saved choices
+and comparisons of routing policies across disruptions. Across the registered
+ten-horizon prepared datasets, informed pursuit exceeds the greedy--EXP3
+reference by 0.26 percentage points in Hybrid and 1.80 percentage points
+across four external testbeds. These gains provide a routing-performance baseline for testing
+whether mediation narrows service gaps while retaining reward under different
+disruptions, qubit allocators, and capacity limits.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Fairness-aware bandits, contextual bandits, resource allocation, quantum routing, partial feedback, missing context, algorithmic
+fairness.
+\end{IEEEkeywords}
 
 \section{Introduction}
+
+Many applied data science systems are sequential decision systems that route
+limited resources under uncertainty: which quantum-network path
+should receive scarce entanglement-generation attempts. These decisions are
+difficult because the system observes only partial feedback. The chosen action
+reveals an outcome, but the unchosen alternatives remain counterfactual. They
+are also fairness critical because the quality of observed context is often
+uneven across quantum flows and
+service classes. In quantum routing, flows depend on uneven link,
+fidelity, capacity, or route-state evidence; see
+the routing schematic in Appendix~\ref{app:quantum_routing_example}.
+This work frames the scarce-resource routing problem as fairness-aware bandit
+learning across a decision spectrum. At each round, a policy observes available
+context, chooses an action, receives reward only for the chosen action, and
+updates its future decisions. The routing decision determines both the reward
+earned and which requests receive service when links are disrupted or qubits
+are scarce. This matters in quantum-network routing because future
+communication systems will allocate scarce probabilistic resources among
+competing flows; fairness in success probability and latency is a
+service-quality requirement.
+
+The shared environment--runner--evaluator architecture~\cite{garcia2026threat_aware_quantum_routing} records entanglement-routing decisions under noisy links, disruption and constrained qubit allocation.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/decision-round.tex}}
+\vspace{-21pt}
+\caption{\scriptsize One routing decision under partial feedback. The schematic paths from source $s$ to destination $d$ illustrate a selected (solid) and an alternative (dashed) route. Context enters the route selector; a route-specific neural upper-confidence-bound model (NeuralUCB; NUCB) selects the action. Only the executed pair supplies feedback to the learner.}
+\label{fig:domain_model}
+\end{figure*}
+
+Three questions guide the quantum-routing experiments:
+\begin{itemize}
+\item \texttt{RQ1:} Can policy mediation improve equity and/or utility?
+\item \texttt{RQ2:} How do outcomes change across disruptions?
+\item \texttt{RQ3:} Which settings combinations change the tradeoff?
+\end{itemize}
+In the registered ten-horizon pipeline results, informed pursuit exceeds the mean efficiency of the greedy and EXP3 no-context selectors by 0.26 percentage points in Hybrid and 1.80 across four external testbeds. We examine how those averages change with horizon, allocator and threat.
+
+\section{Related Work}
+\begin{table*}[!t]
+\setlength{\tabcolsep}{09pt}
+\caption{What each comparison measures. The conditioning unit is as important as the metric.}
+\label{tab:related_map}
+\centering\small
+\begin{tabular}{@{}p{.24\textwidth}p{.33\textwidth}p{.36\textwidth}@{}}
+\toprule
+\textbf{Scientific question} & \textbf{Matched comparison} & \textbf{Readout}\\
+\midrule
+\rowcolor{softgray}\textbf{Utility} under partial feedback~\cite{auer2002finite,li2010contextual,bouneffouf2017context}
+& Change route selector; hold the experiment fixed. & Reward per frame; reward as a percentage of the same experiment's Oracle.\\
+\textbf{Fairness} of routing~\cite{joseph2016fairness,hardt2016equality}
+& Compare route use within an experiment, or reward across threats. & Jain index on route counts or on five threat means, respectively.\\
+\rowcolor{softgray}\textbf{Robustness} to disruption~\cite{besbes2014stochastic,pant2019routing,caleffi2017optimal}
+& Vary threat, allocator and capacity; match horizon. & Signed differences identify where the routing or fairness ranking reverses.\\
+\bottomrule
+\end{tabular}
+\end{table*}
+\subsection{Bandits and Contextual Sequential Decision-Making}
+Multi-armed bandits formalize sequential learning under partial feedback:
+a policy repeatedly chooses among actions, observes reward only for the
+selected action, and must balance exploration with exploitation. UCB-style
+algorithms provide finite-time regret guarantees in stochastic settings
+~\cite{auer2002finite}, while Thompson sampling offers a Bayesian alternative
+with strong empirical performance~\cite{russo2018tutorial}. The broader
+bandit literature supplies the regret, uncertainty-estimation, and baseline
+policy machinery used in this study~\cite{lattimore2020bandit}.
+
+Contextual bandits extend this setting by conditioning action selection on
+observed side information. LinUCB and related linear contextual methods show
+how context can improve sequential decision quality
+~\cite{li2010contextual,abbasi2011linear}, and reduction-based approaches
+scale contextual bandits to richer policy classes~\cite{agarwal2014taming}.
+However, much of this work optimizes expected reward under the assumption that
+context is observed accurately, promptly, and representatively. That assumption
+is fragile in resource-allocation settings where context can be missing,
+delayed, noisy, or systematically lower quality for particular groups or
+flows.
+
+Offline evaluation links reward models to the probability of observing a logged action~\cite{dudik2011doubly}. Sparse action support can leave flow-specific outcomes poorly identified even when aggregate estimates are precise.
+
+% \newpage
+\subsection{Fairness, Missing Context, and Non-Stationarity}
+Fairness in supervised learning is often expressed through group-conditioned
+error criteria such as equality of opportunity and equalized odds
+~\cite{hardt2016equality}. Sequential settings complicate these criteria
+because fairness constraints affect exploration, data collection, and the
+future evidence available to the learner. Joseph et al. connect fairness
+directly to bandit learning~\cite{joseph2016fairness}, while Chen et al. study
+fair contextual multi-armed bandits with explicit group constraints
+~\cite{chen2020fair}. Offline contextual-bandit fairness work further shows
+how importance-weighted estimators can support high-probability constraints
+~\cite{metevier2019offline}.
+
+A separate line of work addresses non-stationarity by adapting to changing
+reward distributions through discounting, change detection, or variation
+budgets~\cite{garivier2008ucb,besbes2014stochastic}. Restricted- or
+unobserved-context bandit methods similarly study decision-making when
+features are unavailable, latent, or costly to observe
+~\cite{bouneffouf2017context,park2022efficient}. Here missing context, reward drift and group disparity enter the same sequential decision process.
+
+\subsection{Quantum Routing}
+In quantum-network routing, decisions are governed by
+probabilistic entanglement generation, fidelity constraints, storage limits,
+and scarce network resources~\cite{wehner2018quantum,pant2019routing,caleffi2017optimal}.
+Existing quantum-routing work primarily emphasizes throughput, fidelity,
+latency, or robustness. Service equity across flows or user classes remains
+less developed.
+
+Table~\ref{tab:related_map} locates the gap: how does uneven context quality change the joint distribution of routing reward and service opportunity under disruption?
+
+\section{Approach and Methodology}
+\begin{figure*}[!t]
+\centering
+\resizebox{.98\textwidth}{!}{\input{figures/evidence-architecture.tex}}
+\vspace{-6pt}
+\caption{From a routing decision to an auditable comparison. The allocator sets the resource budget before route selection. The same experiment identity connects the saved route history to its own Oracle; the dashboard reads prepared outcomes, while the mediator replays native histories.}
+\label{fig:operational_framework}
+\end{figure*}
+
+\subsection{Shared Missing-Context Routing Model}
+Figure~\ref{fig:domain_model} follows one entanglement-routing decision. The allocator sets scarce capacity; the selector chooses a feasible path from the available context. A NUCB learner on that path chooses the within-route action. Only the selected pair returns feedback. Storing the route, action and reward together makes paired replay possible. Figure~\ref{fig:appendix_architecture_domain} in Appendix~\ref{app:architecture_domain} places these entities within the extended architecture and domain workflow.
+
+At round $t$, the learner receives an observed context vector
+$\tilde{\mathbf{x}}_t$, which may differ from the latent complete context
+$\mathbf{x}_t$ because of missingness, delay, or measurement noise. It chooses
+an action $a_t$ and observes reward $r_t(a_t)$ only for that action. Utility is
+tracked through cumulative regret,
+\begin{equation}
+R_T = \sum_{t=1}^{T} \left(r_t(a_t^*) - r_t(a_t)\right),
+\label{eq:regret}
+\end{equation}
+where $a_t^*$ is the best available action under the simulator oracle.
+For the service-equity question, a time-indexed disparity can be expressed as
+\begin{equation}
+\Delta_m(t) =
+\left|m_t(G=0) - m_t(G=1)\right|,
+\label{eq:gap}
+\end{equation}
+where $m_t$ is a domain-specific outcome metric such as
+success probability or latency. This notation separates the
+learning objective from the fairness audit: a policy can have low regret in
+aggregate while still producing high $\Delta_m(t)$ for specific groups.
+
+
+\subsection{Algorithmic Context Spectrum}
+\label{sec:algorithmic_context_spectrum}
+
+The implementation uses the same runner, action set, reward logging, and
+fairness audit across the context spectrum. What changes is the evidence
+passed into the action scorer. MAB uses action history only, CMAB adds observed
+context, and iCMAB augments observed context with predictive or recovered
+evidence. In this sense, iCMAB acts as a context-side mediator before scoring,
+whereas saved-state mediation acts on the policy's recorded route proposals.
+Algorithm~\ref{alg:context_spectrum_runner} shows this shared runner, and
+Appendix~\ref{app:algorithm_spectrum_trace} traces the route selectors. Epoch-greedy is a separate Hybrid selector: it explores at initialization and square-number epochs, then uses the chosen route's NeuralUCB model for action selection.
+
+\begin{algorithm}[!t]
+\caption{Context-Spectrum Bandit Runner}
+\label{alg:context_spectrum_runner}
+\small
+\begin{tcolorbox}[
+  colback=gray!4,
+  colframe=gray!35,
+  boxrule=0.3pt,
+  arc=2pt,
+  left=3pt,
+  right=3pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=2pt,
+  after skip=0pt
+]
+\begin{algorithmic}
+\Require Environment $\mathcal{E}$; action set $\mathcal{A}$; policy
+$\pi \in \{\pi_0,\pi_1,\pi_2\}$; horizon $T$.
+\Ensure State log $\mathcal{L}$ and policy-specific utility summaries.
+
+\State \textbf{Initialize} policy state $\mathcal{B}_{\pi}$ and empty log
+$\mathcal{L}$.
+\State \textbf{Bandit constraint:} only the selected action $a_t$ reveals
+$r_t(a_t)$; unselected actions remain counterfactual.
+
+\For{$t=1,\ldots,T$}
+    \State \textbf{Observe} available actions $\mathcal{A}_t$, observed context
+    $\tilde{\mathbf{x}}_t$, optional predictive context $\hat{\mathbf{x}}_t$,
+    and context-quality indicators $q_t$ for logging and optional context
+    recovery.
+
+    \State \textbf{Build policy input}
+    \[
+    z_t =
+    \begin{cases}
+    \emptyset, & \pi=\pi_0 \quad \text{(MAB)},\\
+    \tilde{\mathbf{x}}_t, & \pi=\pi_1 \quad \text{(CMAB)},\\
+    [\tilde{\mathbf{x}}_t,\hat{\mathbf{x}}_t], & \pi=\pi_2 \quad \text{(iCMAB)}.
+    \end{cases}
+    \]
+
+    \State Choose a route using the policy's route selector and its
+    exploration rule. For a NeuralUCB hybrid, choose an action with the
+    NeuralUCB model attached to that route.
+    \State Execute the route--action pair, observe its reward, and update
+    the policy from the selected action's feedback.
+    \State Append the route, action, and reward history to $\mathcal{L}$.
+\EndFor
+
+\State \Return $\mathcal{L}$ and policy-specific utility summaries.
+\end{algorithmic}
+\end{tcolorbox}
+\end{algorithm}
+
+Table~\ref{tab:context-benchmarks} and Fig.~\ref{fig:context_spectrum} compare the resulting selectors under matched operating conditions.
+
+\subsection{Bandit Policies and EQUITAS Mediation}
+One reference decision rule is the non-contextual upper confidence bound. For
+action $a$, let $N_{a,t}$ be the number of times action $a$ has been selected
+before round $t$ and let $\hat{\mu}_{a,t}$ be its empirical reward mean. The
+UCB score is
+\begin{equation}
+U^{\mathrm{MAB}}_{t}(a) =
+\hat{\mu}_{a,t-1} +
+\alpha \sqrt{\frac{2\log t}{\max(1,N_{a,t-1})}},
+\label{eq:mab_ucb}
+\end{equation}
+and the learner selects $a_t=\arg\max_a U^{\mathrm{MAB}}_{t}(a)$. This
+baseline deliberately ignores topology, load, or fidelity
+features, so it measures the cost of acting without context.
+
+A linear contextual reference rule replaces scalar action means with action-specific linear
+models. For each action, let $A_{a,t}$ and $b_{a,t}$ denote the accumulated
+feature covariance and reward-weighted feature vector, with
+$\hat{\theta}_{a,t}=A_{a,t}^{-1}b_{a,t}$. Given observed context
+$\tilde{\mathbf{x}}_t$, the contextual UCB score is
+\begin{equation}
+U^{\mathrm{CMAB}}_{t}(a) =
+\tilde{\mathbf{x}}_t^\top\hat{\theta}_{a,t-1} +
+\alpha
+\sqrt{\tilde{\mathbf{x}}_t^\top A_{a,t-1}^{-1}\tilde{\mathbf{x}}_t}.
+\label{eq:linucb}
+\end{equation}
+After observing reward $r_t(a_t)$, the selected action updates as
+$A_{a_t,t}=A_{a_t,t-1}+\tilde{\mathbf{x}}_t\tilde{\mathbf{x}}_t^\top$ and
+$b_{a_t,t}=b_{a_t,t-1}+r_t(a_t)\tilde{\mathbf{x}}_t$.
+
+The proposed online EQUITAS rule penalizes an estimated disparity
+$\widehat{\Delta}_{m,t}(a)$ above tolerance $\epsilon$ and a context
+deficit $C_t(a)$ in the bandit's utility score $U_t(a)$:
+\begin{equation}
+S^{\mathrm{EQUITAS}}_t(a) =
+U_t(a) -
+\lambda \max \left(0,\widehat{\Delta}_{m,t}(a)-\epsilon\right) -
+\gamma C_t(a),
+\label{eq:equitas_score}
+\end{equation}
+with $a_t=\arg\max_a S^{\mathrm{EQUITAS}}_t(a)$. The P159 replay instead
+uses prior selections $n_k$ and a route score $s_k$ (accumulated normalized
+feedback divided by $1+n_k$). For recorded route $r$ with $s_r>0$, a switch
+requires an eligible route $k$ with a recorded prior action,
+$0<n_k<n_r$ and $s_k\ge0.95s_r$; scores must be finite. Minimize
+$(n_k,-s_k,k)$ lexicographically and reuse $k$'s last recorded action.
+Epoch-greedy keeps its choice at zero-based frames below the number of
+route slots and at perfect squares.
+
+\begin{algorithm}[t]
+
+\caption{Paired Mediation of Saved Routing Decisions}
+
+\label{alg:equitas_bandit}
+
+\small
+
+\begin{tcolorbox}[
+  colback=gray!4,
+  colframe=gray!35,
+  boxrule=0.3pt,
+  arc=2pt,
+  left=3pt,
+  right=3pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=2pt,
+  after skip=0pt
+]
+
+\begin{algorithmic}
+
+\Require Saved choices, route pool, environment and own Oracle.
+\State Replay $B$; exclude mismatched cumulative or final rewards.
+Measure reward/frame $u$ and route Jain $J\in[0,1]$.
+\State At cadences $c=1,2,4$, switch on qualifying proposals
+$1,1+c,\ldots$. Keep switched replays in $\mathcal C$, in cadence order
+(first exact tie wins).
+\State \textbf{1. Reward floor}
+\Statex $\begin{aligned}
+ \mathcal C_R &= \{x\in\mathcal C: u_B>0,\ u_x\ge0.98u_B,\ J_x>J_B\},\\
+ R &= \begin{cases}
+ \underset{x\in\mathcal C_R}{\operatorname{lex\,argmax}}\;(u_x,J_x), & \mathcal C_R\ne\varnothing,\\
+ B, & \mathcal C_R=\varnothing.
+ \end{cases}
+\end{aligned}$
+\smallskip
+\State \textbf{2. Fairness floor}
+\Statex $\begin{aligned}
+ \mathcal C_F &= \{x\in\mathcal C: J_x\ge J_B+0.05\},\\
+ F &= \begin{cases}
+ \underset{x\in\mathcal C_F}{\operatorname{lex\,argmax}}\;(J_x,u_x), & \mathcal C_F\ne\varnothing,\\
+ B, & \mathcal C_F=\varnothing.
+ \end{cases}
+\end{aligned}$
+\smallskip
+\State \textbf{3. Blend.} Initialize $T$ to the better of $R,F$ by $(u,J)$
+($R$ on a tie). For distinct nonbaseline winners, replay their framewise
+union of switched routes at cadence one with the same guard. Set $T=H$
+for this replay only if
+\Statex \hfill$\begin{aligned}
+ &u_B>0,\quad u_H\ge0.98u_B,\quad J_H\ge J_B+0.05,\\
+ &u_H>\max(u_R,u_F),\quad J_H\ge\max(J_R,J_F).
+\end{aligned}$\hfill\strut
+\State \Return $\big((u_B,J_B),(u_X,J_X)\big)$ for $X=R,F,T$.
+
+\end{algorithmic}
+\end{tcolorbox}
+\end{algorithm}
+
+\begin{table}[!t]
+\caption{Route selection changes; the within-route learner is NeuralUCB (NUCB) throughout.}
+\label{tab:policy_aliases}
+\setlength{\tabcolsep}{03pt}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Selector input & Route policy & Hybrid name\\
+\midrule
+History & Greedy / EXP3 & GNUCB / EXP3NUCB\\
+Observed context & Pursuit & CPursuitNUCB\\
+Predictive context & Informed pursuit & iCPursuitNUCB\\
+Epoch schedule & Epoch-greedy & iCEpochGreedyNUCB\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the two fairness measurements count}
+For $K$ eligible routes and route-selection counts $n_k$, the replay uses $J=(\sum_k n_k)^2/(K\sum_k n_k^2)$, including eligible routes with zero selections. The dashboard applies the same index to the five threat-specific mean rewards per frame. The first measures how decisions are distributed within an experiment; the second measures how evenly reward is maintained across disruptions. Service equity in Eq.~\ref{eq:gap} also requires offered and served requests by class.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/routing-balance-contrasts.pdf}
+\vspace{-14pt}
+\caption{Before mediation, each cell compares two selectors on the same 18 Hybrid experiments (six cohorts at 4,000, 6,000 and 8,000 frames). Positive values favor the first selector named; shading is centered at zero and scaled separately for each outcome. Online denotes the online-adaptive threat. Pursuit raises reward relative to EXP3 in 18 of 20 settings; epoch-greedy reduces route-selection balance relative to pursuit in 19 of 20.}
+\label{fig:matched_route_balance}
+\end{figure*}
+
+\subsection{Mediation and Matched Policy Comparisons}
+The mediation approach addresses four questions: how route choices change under the reward floor, fairness floor and blend (Algorithm~\ref{alg:equitas_bandit}), and how the choice of policy affects those tradeoffs. It pairs each policy with its saved baseline and compares policies at the same cohort, allocator, threat and horizon. Each rule returned 1,799 verified pairs from 1,800 histories, including all 360 for each of the three focal policies.
+
+Under the Default allocator, consider EXP3, informed pursuit and epoch-greedy,
+in that order. Across 90 unmediated cases (six cohorts, five threats,
+4,000--8,000 frames), mean reward per frame rose from 0.4987 to 0.5083 to
+0.5247, while mean route Jain fell from 43.80\% to 43.40\% to 25.56\%.
+Pursuit improved both measures over EXP3 only under no attack; epoch-greedy
+gained reward but lost route balance relative to pursuit under all five
+threats (Fig.~\ref{fig:matched_route_balance}).
+
+The Default dashboard uses 100 capacity-qualified cases at 16,000--22,000
+frames. Across the five threat means, reward per frame rose from 0.0773 to
+0.0795 to 0.0816, but threat-reward Jain rose from 96.29\% to 97.28\%
+then fell to 96.06\% (Fig.~\ref{fig:portal_policy_comparison}). Pursuit's
+joint gain here concerns rewards across threats. A narrower five-horizon Default/S1T (base-scale capacity cohort) comparison (P169, 25 experiments) favors epoch-greedy on both axes: 1.13 versus 0.45 reward per 1,000 frames and 76.23\% versus 70.68\% threat Jain for pursuit. The absolute between-threat reward gap nevertheless widens from 0.78 to 1.49 in the same units. The choice of allocator alone does not identify which policy is fairer: horizon, capacity and the fairness measure all matter.
+
+
+\section{Implementation and Reproducibility}
+\subsection{Architecture}
+Figure~\ref{fig:operational_framework} follows one experiment from allocator and configuration through runner, model, evaluator and visualizer. The allocator sets the capacity budget. The runner saves decisions and feedback; the evaluator retains the experiment's Oracle. The portal compares prepared outcomes, while the notebook replays native histories joined on the same experiment identity. The extended architecture in Fig.~\ref{fig:appendix_architecture_domain} relates this workflow to the control, execution, fairness--performance, and artifact layers.
+
+\subsection{Validation Strategy}
+The replay checks the saved route pool, decision history, and baseline reward
+against the model's experiment environment. For matched comparisons, compute
+efficiency as $100R_m/R_O$ for positive Oracle reward $R_O$, then average
+the individual efficiencies. Route balance is ranked by the remaining gap to
+the most even integer allocation of the recorded selections over eligible
+routes. For an unchanged verified history the before--after reward difference
+is zero; an unverified history is excluded.
+
+\section{Data Sets and Experimental Inputs}
+\begin{table*}[!t]
+\caption{Five groups of registered pipeline experiments. The first four vary routing policy; the external group varies testbed. Counts describe the ten-horizon execution design and its prepared observations.}
+\label{tab:family-design}\label{tab:datasets}
+\centering\small\setlength{\tabcolsep}{3pt}\input{results/family-design}
+\end{table*}
+The external profiles adapt four published testbeds: \emph{Learning-Based Route Selection in Noisy Quantum Communication Networks} (UCB)~\cite{chaudhary2023noisy}; \emph{Quantum BGP with Online Path Selection via Network Benchmarking} (QBGP)~\cite{liu2024qbgp}; \emph{Adaptive Entanglement Routing with Deep Q-Networks in Quantum Networks} (DQN)~\cite{jallow2025adaptive}, with purification and swapping informed by Rehman's simulator~\cite{rehman2025flexible}; and \emph{Efficient Routing on Quantum Networks Using Adaptive Clustering} (QuARC)~\cite{clayton2024quarc}. These names identify the environments in which we compare our selectors, not measurements of the original authors' routers.
+
+Table~\ref{tab:family-design} identifies each registered execution and its experimental dimensions. The standardized Hybrid design crosses six capacity cohorts with four allocators, five threats and ten horizons (1,200 experiments per policy). Each cohort is a condition cluster defined by capacity scale ($1$, $1.5$, $2$) and configuration regime ($\mathrm{T}$ or $\mathrm{Tb}$: S1T, S1.5T, S2T, S1Tb, S1.5Tb, S2Tb), grouping runs that share the same capacity conditions across allocators, threats and frame budgets (Appendix~\ref{app:evidence_flow_architecture}). The 3-, 5- and 8-horizon datasets reuse this execution; increasing the horizon changes the number of decision frames, not the random seed.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/cross-testbed-efficiency.pdf}
+\caption{Informed pursuit minus EXP3 in percentage points of Oracle-normalized routing efficiency. Each testbed--threat cell summarizes 24 allocator--cohort strata; each stratum pairs the same ten horizons. Triangles mark means, bars show interquartile ranges, and ticks show individual strata. The ranges describe variation across operating conditions.}
+\label{fig:context_spectrum}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Three Hybrid policies. Each block uses the indicated number of experiments per policy. Efficiency is the mean of experiment-specific reward/Oracle ratios; reward is per frame. Threat Jain compares five threat-specific mean rewards. Route Jain measures balance across route-selection counts. Replay differences are after minus before under the fairness-floor rule.}
+\label{tab:hybrid_measurements}
+\small
+\setlength{\tabcolsep}{09pt}
+\begin{tabular}{@{}lrr@{\hspace{10pt}}rr@{\hspace{10pt}}rrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Full sweep ($n=1{,}200$)} & \multicolumn{2}{c}{Dashboard ($n=425$)} & \multicolumn{3}{c}{Paired replay ($n=360$)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+NUCB selector & Eff.\ (\%) & Reward & Reward & Threat Jain (\%) & Route Jain before (\%) & $\Delta J$ (pp) & $\Delta$ reward\\
+\midrule
+EXP3 & 64.05 & 0.3823 & 0.1868 & 94.06 & 35.94 & +1.546 & +0.002288 \\
+Informed pursuit & 63.51 & 0.4077 & 0.2064 & 94.97 & 32.56 & +0.233 & +0.000021 \\
+Epoch-greedy & 76.10 & 0.3936 & 0.2123 & 94.88 & 25.89 & 0.000 & 0.000000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Ethics, Fairness, Privacy, and Security}
+The ethical risk follows directly from the decision model. A policy that
+maximizes aggregate reward can still be unacceptable if it shifts errors,
+latency, or resource denial onto groups with lower-quality context. In quantum routing, unequal flow or service-class context can produce persistent differences in success probability, latency, or access to scarce path capacity.
+
+The paired audit tracks eligible routes and realized choices. Service equity requires an additional denominator: two flows with equal successes may have very different service chances if they offered different requests numbers.
+
+\input{results/context-benchmarks}
+\input{results/testbed-benchmarks}
+
+\section{Preliminary Results}
+\input{results/family-outcomes}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/portal-policy-comparison.pdf}
+\caption{Dashboard comparison on 425 matched capacity-qualified Hybrid conditions per selector. A: reward/frame averaged over five threat means. B: Jain index of those means. C: epoch-greedy minus pursuit in threat Jain by allocator (percentage points).}
+\label{fig:portal_policy_comparison}
+\end{figure*}
+
+\subsection{Routing Efficiency and Route Balance}
+Epoch-greedy leads mean Oracle-normalized efficiency under all four allocators, reaching 76.10\% overall versus pursuit's 63.51\%. However, the corresponding raw-rate means are 0.393618 and 0.407705, and the first-three-position efficiency ordering is reversed (81.58\% versus 84.82\%). Table~\ref{tab:hybrid_measurements} separates the full sweep from the capacity-qualified dashboard selection and the three-horizon replay.
+
+Under Default/Markov, EXP3 has average reward 0.4835 and route Jain 48.169\%. Informative-context pursuit raises reward to 0.4995 but reduces Jain to 44.749\%. Epoch-greedy raises reward further to 0.5027 while Jain falls to 25.545\% (Fig.~\ref{fig:matched_route_balance}). Across the 360 matched experiments per focal policy, the fairness-floor rule raises EXP3's balance by 1.546 points but leaves epoch-greedy unchanged. Its five-point threshold applies to selected \emph{individual} candidates; aggregate gains can be smaller when many outcomes remain unchanged.
+
+
+The direction of change matters as much as the average. Relative to EXP3, pursuit increases both reward and route balance in five of the 20 allocator--threat cells, gains reward at the expense of balance in 13, and exchanges reward for balance in two. Relative to pursuit, epoch-greedy gains reward at the expense of balance in eight cells and loses on both axes in eleven. Its only positive route-balance change is under Dynamic/online-adaptive: $+0.008$ percentage points, accompanied by $-0.049$ reward/frame. These counts classify \emph{paired policy differences}, not individual routing decisions.
+
+\subsection{Transfer across testbeds and horizons}
+The ten-horizon comparison subtracts the equally weighted mean of greedy and EXP3 efficiency from informed pursuit efficiency within the same prepared conditions. In Hybrid, its gain reverses at longer horizons: $+3.34$ points at 4,000--12,000 frames and $-2.83$ at 14,000--22,000, giving $+0.26$ overall. Allocator and threat weights are identical across halves. Random allocation shows the strongest reversal ($+6.81$ to $-7.75$); Thompson sampling remains positive ($+3.34$ to $+0.88$).
+
+
+Across the four external profiles, the equal-testbed mean gain is $+1.80$ points: $+1.90$ over the first five horizons and $+1.71$ over the last five. Each profile contributes the same 1,200 conditions per policy. Table~\ref{tab:testbed-benchmarks} gives the full profiles alongside the fixed-cohort comparison, with the DQN objective held at Balanced.
+
+% \newpage
+Figure~\ref{fig:context_spectrum} isolates the direct comparison with EXP3. On UCB, pursuit gains 23.6 points under adaptive disruption but loses 25.3 under online-adaptive disruption. A single mean conceals a change in which policy one would deploy.
+
+\subsection{Reward balance across threats}
+Figure~\ref{fig:portal_policy_comparison} measures a second sense of fairness. Going from EXP3 to pursuit, mean reward/frame rises from 0.1868 to 0.2064 and threat-reward Jain rises from 94.06\% to 94.97\%. Epoch-greedy raises reward to 0.2123, with a slightly lower threat Jain of 94.88\%. Under Thompson sampling it improves both: reward rises from 0.2753 to 0.2851 and threat Jain increases by 0.024 points. The route-count and threat-reward comparisons therefore point to different operating conditions for a policy switch.
+
+\noindent\footnotesize\textit{Reproducibility:}
+\href{https://github.com/pzg8794/DSCI602-Report_Rough_Draft#reproducibility}{Report source, figures and summary tables}.
+Prepared datasets and replay histories remain access controlled.\par\normalsize
+
+
+
+\section{Discussion and Limitations}
+Unequal link information changes which routes receive attempts and which outcomes can inform the next decision. The portal separates this selection effect from the distribution of reward across threats. In particular, epoch-greedy can lead on efficiency while repeatedly concentrating attempts on fewer routes. These results describe simulator environments and saved-state replay. Measuring service equity requires offered demand and completed requests for each flow; measuring an intervention during learning requires fresh paired trajectories.
+
+\section{Future Work}
+Evaluate a condition-aware selector against fixed pursuit and epoch-greedy under shared seeds, disruption and offered demand. Vary the two floor thresholds and report reward, success and latency by service class. This design tests whether the observed policy reversals translate into a better joint performance--fairness frontier during online learning.
+
+\section{Conclusion}
+This work presented a fairness-aware bandit framework for routing
+scarce resources under missing, delayed, noisy, and group-dependent context.
+The framework compares non-contextual, contextual, and predictive-context
+routing policies and reuses their saved decisions to assess mediation. The
+registered ten-horizon evidence gives informed pursuit mean efficiency gains
+of 0.26 points in Hybrid and 1.80 across four external routing testbeds.
+The matched comparisons locate the cost of stronger routing. Informed pursuit
+earned more reward per frame than EXP3 in 18 of 20 allocator--threat settings,
+but selected routes less evenly in 13. Epoch-greedy led the full sweep on
+Oracle-normalized efficiency; on the three shorter horizons its route balance
+fell below pursuit's in 19 settings.
+
+The portal preserves the operating conditions behind each comparison,
+linking a change in aggregate reward to the route choices and disruptions
+that produced it.
+
+
+
+\clearpage
+% {
+% \scriptsize
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+% }
+
+\input{appendices}
 
 \end{document}

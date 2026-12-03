@@ -1,0 +1,33 @@
+\subsection{Routing efficiency and parity on common support}
+Pursuit improves routing efficiency over EXP3 in all four external profiles on the common Default allocator. QBGP gains the most efficiency ($+4.88$ points) and loses the most between-threat parity ($-3.59$ points). Table~\ref{tab:family-routing-outcomes} holds the design fixed: six capacity cohorts, five threats and ten horizons (4,000--22,000 frames), or 300 conditions per profile. Random seeds need not match across testbeds.
+
+\begin{table}[tb]
+\centering
+\setlength{\tabcolsep}{11pt}
+\caption{Target policy on the matched Default conditions. $E$ is mean
+percentage of own-Oracle reward; $J$ is threat-reward Jain (\%).
+Changes are target minus reference, in percentage points.}
+\label{tab:family-routing-outcomes}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Profile & $E$ & $\Delta E$ & $J$ & $\Delta J$ \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Greedy NeuralUCB to EXP3--NeuralUCB}}\\
+EXP3           & 54.18 & $+1.48$ & 99.73 & $-0.15$ \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Epoch-greedy to pursuit within each family}}\\
+CMAB           & 61.10 & $+32.00$ & 99.85 & $-0.08$ \\
+iCMAB          & 51.12 & $+21.48$ & 99.89 & $-0.04$ \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{EXP3--NeuralUCB to informed pursuit--NeuralUCB}}\\
+Hybrid         & 52.58 & $-2.17$ & 99.93 & $+0.08$ \\
+UCB            & 70.03 & $+1.55$ & 87.06 & $+3.01$ \\
+QBGP           & 77.12 & $+4.88$ & 83.05 & $-3.59$ \\
+DQN (Balanced) & 66.63 & $+1.72$ & 76.74 & $+0.17$ \\
+QuARC          & 43.69 & $+1.60$ & 87.62 & $+0.90$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Efficiency averages experiment-specific reward/Oracle ratios. For threat Jain, each threat contributes its mean reward per frame over 60 conditions. This distinction also matters within Hybrid: pursuit scores 99.93\% across the full Default design, compared with 97.28\% in the dashboard's 100 capacity-qualified conditions.

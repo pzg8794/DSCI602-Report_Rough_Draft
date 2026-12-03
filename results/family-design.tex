@@ -1,0 +1,21 @@
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}p{.25\linewidth}lrrrr@{}}
+\toprule
+ & & & \multicolumn{4}{c}{Registered ten-horizon execution} \\
+\cmidrule(l){4-7}
+Family & Routing design & Pipeline(s) & $n$/policy & Allocators & Cohorts & Threats \\
+\midrule
+EXP3   & Reward-history baseline & P141 & 1,200 & 4 & 6 & 5 \\
+CMAB   & Observed context & P142 & 300 & 1 & 6 & 5 \\
+iCMAB  & Observed and predictive context & P143 & 300 & 1 & 6 & 5 \\
+Hybrid & Route selection, then action selection within the route & P159 & 1,200 & 4 & 6 & 5 \\
+\midrule
+ & \textit{Adapted testbed} & \textit{Base $\to$ standard} & & & & \\
+\href{https://doi.org/10.1109/ICC45041.2023.10279751}{UCB} & Noisy links; fidelity reward & P120 $\to$ P165 & 1,200 & 4 & 6 & 5 \\
+\href{https://doi.org/10.1109/INFOCOM52122.2024.10621359}{QBGP} & Paths across provider domains & P100 $\to$ P166 & 1,200 & 4 & 6 & 5 \\
+\href{https://arxiv.org/abs/2503.02895}{DQN} (Balanced) & Rate and fidelity in the standard reward & P130 $\to$ P164 & 1,200 & 4 & 6 & 5 \\
+\href{https://doi.org/10.1109/ICNP61940.2024.10858533}{QuARC} & Clustered paths; probabilistic fusion & P110 $\to$ P167 & 1,200 & 4 & 6 & 5 \\
+\midrule
+\multicolumn{7}{@{}p{\linewidth}@{}}{At ten horizons, $n$ counts conditions per policy: six capacity/replay cohorts $\times$ five threats $\times$ ten frame budgets (4,000--22,000), under one allocator (CMAB, iCMAB) or four. The 3/5/8-horizon views are prefixes, not independent runs.} \\
+\multicolumn{7}{@{}p{\linewidth}@{}}{Each arrow links a base pipeline to its separately configured standard execution, not successive checkpoints. Counts refer to the standard execution. The external profiles evaluate our selectors within the adapted environments.} \\
+\bottomrule
+\end{tabular*}

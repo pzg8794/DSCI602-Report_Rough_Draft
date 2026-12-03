@@ -1,0 +1,61 @@
+\usetikzlibrary{shapes.geometric}%
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize\sffamily,
+  pair/.style={inner sep=0pt,minimum size=7.5mm,font=\footnotesize\sffamily\bfseries},
+  low/.style={pair,circle,draw=flowBlue,fill=flowBlue!6},
+  mid/.style={pair,rectangle,draw=flowOchre,fill=flowOchre!9},
+  high/.style={pair,diamond,aspect=1.55,draw=flowRust,fill=flowRust!8},
+  base/.style={->,flowBlue,dashed,line width=.85pt},
+  context/.style={->,flowTeal},link/.style={draw=black!55,line width=.65pt},
+  heading/.style={anchor=west,inner sep=0pt,font=\small\sffamily\bfseries}]
+\definecolor{flowBlue}{HTML}{245B76}
+\definecolor{flowTeal}{HTML}{14695E}
+\definecolor{flowOchre}{HTML}{805B14}
+\definecolor{flowRust}{HTML}{933F36}
+\foreach \panel/\offset in {1/0,2/8.65}{
+  \begin{scope}[xshift=\offset cm]
+    \ifnum\panel=1
+      \node[heading] at (0,2.90) {A\quad Baseline routing};
+    \else
+      \node[heading] at (0,2.90) {B\quad Context-aware routing};
+    \fi
+    \coordinate (q1) at (3.92,1.90);
+    \coordinate (q2) at (2.45,.33);
+    \coordinate (q3) at (5.39,.33);
+    \draw[link] (q1)--(q2)--(q3)--cycle;
+    \node[low] (ab) at (.75,2.08) {A--B};
+    \node[low] (cd) at (.65,.33) {C--D};
+    \node[high] (ij) at (3.92,-1.03) {I--J};
+    \ifnum\panel=1
+      \node[low] (ef) at (7.08,2.08) {E--F};
+      \node[mid] (gh) at (7.18,.33) {G--H};
+      \draw[base] (q1)--(ab); \draw[base] (q1)--(ef);
+      \draw[base] (q2)--(cd); \draw[base] (q3)--(gh);
+      \draw[base] (3.92,.33)--(ij);
+    \else
+      \node[mid] (ef) at (7.08,2.08) {E--F};
+      \node[high] (gh) at (7.18,.33) {G--H};
+      \draw[context,line width=.55pt] (q1)--(ab);
+      \draw[context,line width=1.0pt] (q1)--(ef);
+      \draw[context,line width=.55pt] (q2)--(cd);
+      \draw[context,line width=1.8pt] (q3)--(gh);
+      \draw[context,line width=1.8pt] (q3)--(ij);
+    \fi
+    \foreach \place/\number in {q1/1,q2/2,q3/3}{
+      \begin{scope}[shift={(\place)}]
+        \draw[draw=black!75,fill=white,line width=.8pt]
+          (90:.46)--(30:.46)--(-30:.46)--(-90:.46)--(-150:.46)--(150:.46)--cycle;
+        \node[inner sep=0pt,font=\footnotesize\sffamily\bfseries] {Q\number};
+      \end{scope}}
+  \end{scope}}
+\node[anchor=west,inner sep=0pt] at (0,-2.05) {\textbf{Flow demand / calibration}};
+\node[low,minimum size=3mm] at (4.17,-2.05) {};
+\node[anchor=west] at (4.39,-2.05) {low / good};
+\node[mid,minimum size=3mm] at (7.08,-2.05) {};
+\node[anchor=west] at (7.30,-2.05) {medium / moderate};
+\node[high,minimum size=3mm] at (11.24,-2.05) {};
+\node[anchor=west] at (11.52,-2.05) {high / poor};
+\draw[base] (.02,-2.63)--(.78,-2.63);
+\node[anchor=west] at (.91,-2.63) {baseline attempts};
+\draw[context,line width=1.5pt] (4.02,-2.63)--(4.78,-2.63);
+\node[anchor=west] at (4.91,-2.63) {context-aware attempts (thicker: more emphasis)};
+\end{tikzpicture}

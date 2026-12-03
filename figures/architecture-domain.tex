@@ -1,0 +1,95 @@
+% Compact paper layout of the existing quantum_only_architecture.tex workflow.
+% The original diagram remains unchanged. Grouped nodes retain its components.
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize\sffamily,
+  box/.style={rectangle,rounded corners=1pt,draw=domainInk!65,line width=.55pt,
+    align=center,inner sep=4pt,fill=white},
+  context/.style={box,text width=8.1cm,minimum height=.95cm,fill=domainBlue!6},
+  control/.style={box,text width=3.9cm,minimum height=1.05cm,fill=domainGreen!7},
+  execution/.style={box,text width=5.1cm,minimum height=1.05cm},
+  prepared/.style={box,text width=7.5cm,minimum height=.95cm,fill=domainBlue!6},
+  replay/.style={box,text width=7.5cm,minimum height=.95cm,fill=domainRust!6},
+  heading/.style={anchor=west,inner sep=0pt,font=\footnotesize\sffamily\bfseries},
+  flow/.style={->,draw=domainInk,line width=.65pt},
+  preparedflow/.style={->,draw=domainBlue,line width=.75pt},
+  replayflow/.style={->,draw=domainRust,line width=.75pt,dashed}]
+\definecolor{domainInk}{HTML}{354652}
+\definecolor{domainBlue}{HTML}{245B76}
+\definecolor{domainGreen}{HTML}{42694B}
+\definecolor{domainRust}{HTML}{8F4935}
+\definecolor{domainPurple}{HTML}{65467A}
+
+\node[heading,text=domainBlue] at (.05,0) {CRISP-DM context};
+\node[context] (objective) at (4.3,-.65)
+  {\textbf{Research objectives and fairness criteria}\\
+   Acceptance rules; replication target};
+\node[context] (semantics) at (13.4,-.65)
+  {\textbf{Quantum data and state semantics}\\
+   Shared-Drive data lake; notebook expectations};
+
+\node[heading,text=domainGreen] at (.05,-1.43) {Control layer};
+\node[control] (entry) at (2.15,-2.12)
+  {\textbf{Entry points and events}\\
+   Git events; CLI and notebooks\\local, Colab or GCP runs};
+\node[control] (policy) at (6.65,-2.12)
+  {\textbf{Control policy}\\
+   Thresholds, seeds and run rules\\fairness and review criteria};
+\node[control] (orchestration) at (11.15,-2.12)
+  {\textbf{Orchestration}\\
+   Run ordering and native resume\\manifest and execution control};
+\node[control] (validation) at (15.65,-2.12)
+  {\textbf{Validation and review}\\
+   Unit, smoke and CI checks\\accept, revise or reject};
+\draw[flow] (entry)--(policy);
+\draw[flow] (policy)--(orchestration);
+\draw[flow] (orchestration)--(validation);
+
+\node[heading,text=domainInk] at (.05,-2.98) {Execution and domain entities};
+\node[execution] (source) at (2.7,-3.7)
+  {\textbf{Source checkpoints}\\
+   Git: experiment references\\Drive: experiment/evaluator states};
+\node[execution] (retrieve) at (8.9,-3.7)
+  {\textbf{Retrieve saved state}\\
+   Backup managers and registry\\native histories; recorded outcomes};
+\node[execution] (verify) at (15.1,-3.7)
+  {\textbf{Verify experiment identity}\\
+   Allocator, cohort, threat and horizon\\saved history and own Oracle};
+\draw[flow] (source)--(retrieve);
+\draw[flow] (retrieve)--(verify);
+\draw[flow] (orchestration.south)--++(0,-.22)-|(retrieve.north);
+
+\node[heading,text=domainInk] at (.05,-4.55) {Two analyses of the verified experiments};
+\node[prepared] (prepare) at (4.3,-5.5)
+  {\textbf{Prepare registered outcomes}\\
+   Model outcomes and scenario metadata};
+\node[replay] (mediate) at (13.4,-5.5)
+  {\textbf{Replay saved routing histories}\\
+   Reproduce the baseline; evaluate candidate route switches};
+\coordinate (branch) at (15.1,-4.88);
+\draw[draw=domainInk,line width=.65pt] (verify.south)--(branch);
+\draw[preparedflow] (branch)-|(prepare.north);
+\draw[replayflow] (branch)-|(mediate.north);
+
+\node[prepared] (portal) at (4.3,-6.9)
+  {\textbf{Portal and dashboard comparison}\\
+   Reward/frame; own-Oracle efficiency\\Jain across threat-specific mean rewards};
+\node[replay] (evaluate) at (13.4,-6.9)
+  {\textbf{Paired replay evaluation}\\
+   Reward/frame and route-count Jain\\baseline versus mediated choices};
+\draw[preparedflow] (prepare)--(portal);
+\draw[replayflow] (mediate)--(evaluate);
+
+\node[box,text width=14.5cm,minimum height=1.05cm,fill=domainPurple!7]
+  (review) at (8.9,-8.45)
+  {\textbf{Fairness--performance comparison and review}\\
+   Match allocator, capacity cohort, disruption and horizon\\
+   Portal views and exports; paired notebook summaries};
+\draw[preparedflow] (portal.south)--(portal.south |- review.north);
+\draw[replayflow] (evaluate.south)--(evaluate.south |- review.north);
+
+\node[box,text width=17.0cm,minimum height=.95cm,fill=domainPurple!4]
+  (artifacts) at (8.9,-9.95)
+  {\textbf{Traceable artifacts}\\
+   Source references; verified records; prepared tables; replay outcomes; paired utility/fairness metrics\\
+   Figures, tables, notebooks and the pipeline manifest};
+\draw[flow] (review)--(artifacts);
+\end{tikzpicture}

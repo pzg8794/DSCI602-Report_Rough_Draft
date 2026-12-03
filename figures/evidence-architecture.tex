@@ -1,0 +1,54 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize\sffamily,
+  heading/.style={anchor=west,inner sep=0pt,font=\small\sffamily\bfseries},
+  labeltext/.style={anchor=north,align=center,inner sep=0pt},
+  detail/.style={anchor=west,inner sep=0pt,align=left},
+  station/.style={circle,inner sep=0pt,minimum size=3.2mm,draw=archInk,fill=white,line width=.85pt},
+  tablemark/.style={rectangle,inner sep=0pt,minimum size=3.2mm,draw=archBlue,fill=archBlue!14,line width=.85pt},
+  replaymark/.style={circle,inner sep=0pt,minimum size=3.2mm,draw=archRust,fill=archRust!12,line width=.85pt},
+  wire/.style={->,archInk,line width=.8pt},
+  reports/.style={->,archBlue,line width=.9pt},
+  replay/.style={->,archRust,line width=.9pt,dashed}]
+\definecolor{archInk}{HTML}{354652}
+\definecolor{archBlue}{HTML}{245B76}
+\definecolor{archRust}{HTML}{8F4935}
+\node[heading] at (0,2.08) {One simulation execution};
+\draw[archInk!60] (0,1.82)--(7.18,1.82);
+\node[detail] at (0,1.42) {Fix allocator, capacity, threat and horizon.};
+\node[station] (run) at (.85,0) {};
+\node[station] (save) at (3.48,0) {};
+\draw[wire] (run)--(save);
+\draw[wire] (save)--(5.97,0);
+\draw[draw=archInk,fill=archInk!10,line width=.85pt]
+  (5.99,0)--(6.22,.23)--(6.45,0)--(6.22,-.23)--cycle;
+\node[labeltext] at (.85,-.37) {\textbf{Execute}\\Route, action,\\reward};
+\node[labeltext] at (3.48,-.37) {\textbf{Checkpoint}\\Git references;\\Drive states};
+\node[labeltext] at (6.22,-.37) {\textbf{Verify identity}\\Cohort, experiment\\and own Oracle};
+\node[heading] at (0,-1.73) {Review checks};
+\draw[archInk!60] (0,-1.99)--(7.18,-1.99);
+\node[detail] at (0,-2.34) {Trace exports to source IDs; reproduce the replay baseline.};
+\coordinate (fork) at (7.63,0);
+\draw[archInk,line width=.8pt] (6.45,0)--(fork);
+\fill[archInk] (fork) circle (1.15pt);
+\node[heading,text=archBlue] at (8.25,2.08) {Prepared outcomes};
+\draw[archBlue!65] (8.25,1.82)--(16.84,1.82);
+\node[tablemark] (dataset) at (9.22,1.30) {};
+\node[tablemark] (portal) at (12.18,1.30) {};
+\node[tablemark] (export) at (15.42,1.30) {};
+\draw[reports] (fork)|-(dataset);
+\draw[reports] (dataset)--(portal);
+\draw[reports] (portal)--(export);
+\node[labeltext] at (9.22,1.03) {\textbf{Dataset}\\Registered policy\\outcomes};
+\node[labeltext] at (12.18,1.03) {\textbf{Portal visualizer}\\Match conditions\\across policies};
+\node[labeltext] at (15.42,1.03) {\textbf{Export}\\Reward; Jain of\\threat means};
+\node[heading,text=archRust] at (8.25,-.67) {Native route histories};
+\draw[archRust!65] (8.25,-.93)--(16.84,-.93);
+\node[replaymark] (history) at (9.22,-1.45) {};
+\node[replaymark] (score) at (12.18,-1.45) {};
+\node[replaymark] (paired) at (15.42,-1.45) {};
+\draw[replay] (fork)|-(history);
+\draw[replay] (history)--(score);
+\draw[replay] (score)--(paired);
+\node[labeltext] at (9.22,-1.72) {\textbf{Restore}\\Saved environment\\and policy history};
+\node[labeltext] at (12.18,-1.72) {\textbf{Score decisions}\\Original route vs.\\candidate switches};
+\node[labeltext] at (15.42,-1.72) {\textbf{Paired notebook}\\Reward per frame;\\Jain of route counts};
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\caption{Routing efficiency from registered ten-horizon prepared datasets against a common no-context reference. All policies in a row share the same experiments; profile subsets are reported separately.}
+\label{tab:context-benchmarks}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr@{\quad}rr@{\quad}rr@{\quad}r@{}}
+\toprule
+& & & \multicolumn{2}{c}{Contextual pursuit} & \multicolumn{2}{c}{Informed pursuit} & \multicolumn{2}{c}{Epoch-greedy} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Sample & $n$/policy & Ref.\ (\%) & Eff.\ (\%) & Gain (pp) & Eff.\ (\%) & Gain (pp) & Eff.\ (\%) & Gain (pp) \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Hybrid}}\\
+Contemporary: full sweep           & 1,200 & 63.25 & 62.48 & $-0.77$ & 63.51 & $+0.26$ & 76.10 & $+12.85$ \\
+\addlinespace
+\multicolumn{9}{@{}l}{\textbf{Four external testbeds} (UCB, QBGP, DQN and QuARC)}\\
+Contemporary: full sweep           & 4,800 & 62.12 & 62.80 & $+0.68$ & 63.92 & $+1.80$ & \multicolumn{2}{c}{See subset below} \\
+\addlinespace
+\multicolumn{9}{@{}l}{\textbf{Completed-roster external subset} (QBGP and DQN Balanced)}\\
+QBGP: full sweep                  & 1,200 & 72.24 & 73.79 & $+1.55$ & 76.22 & $+3.98$ & 73.98 & $+1.74$ \\
+DQN Balanced: full sweep          & 1,200 & 65.99 & 66.62 & $+0.63$ & 66.77 & $+0.78$ & 63.08 & $-2.91$ \\
+Contemporary: full sweep           & 2,400 & 69.12 & 70.21 & $+1.09$ & 71.50 & $+2.38$ & 68.53 & $-0.59$ \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize\raggedright
+The reference gives greedy and EXP3 equal weight. Gains are differences from the reference \emph{in the same row}, before rounding. Efficiency averages each policy's reward as a percentage of its own experiment's Oracle reward. The four-testbed sweep and the completed-roster subset are averaged separately with equal testbed weights; DQN uses the Balanced objective. Epoch-greedy's external measurements use the registered six-model QBGP and DQN products, with 1,200 matched experiments each.
+\end{minipage}
+\end{table*}
