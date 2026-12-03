@@ -1,11 +1,9 @@
-% \clearpage
-\onecolumn
 \appendices
 \section{Routing Opportunity: An Illustrative Network}
 \label{app:quantum_routing_example}
 Two flows can encounter different opportunities for service on the same network. A well-calibrated path can attract repeated attempts; a path with outdated calibration can remain undersampled. A routing decision determines which path receives an attempt; a service outcome records which offered request is completed.
 \begin{center}
-\resizebox{.99\textwidth}{!}{\input{figures/flow-opportunity.tex}}
+\resizebox{.96\textwidth}{!}{\input{figures/flow-opportunity.tex}}
 \captionof{figure}{Illustrative routing mechanism. The same topology supports two allocation patterns. Recorded route choices measure use; offered and completed requests by flow supply the denominators for a service-equity analysis.}
 \label{fig:appendix_quantum_routing}
 \end{center}
@@ -24,8 +22,7 @@ An experiment is located by its capacity cohort, allocator, disruption and horiz
 For each prepared condition, subtract the mean efficiency of the greedy and EXP3 selectors from the efficiency of informed pursuit. Average these paired contrasts over the registered execution. The Hybrid sweep contains 1,200 conditions per policy; each external profile also contributes 1,200. The first and last five horizons each contain half of the same allocator, cohort and threat design.
 
 \begin{center}
-\small
-% \setlength{\tabcolsep}{11pt}
+\begin{minipage}{\linewidth}\centering\small
 \captionof{table}{Context gain by horizon range (percentage points). Internal and external are computed separately; the external sweep weights the four testbeds equally.}
 \begin{tabular}{@{}lrr@{}}\toprule
 Selection & Hybrid & External\\\midrule
@@ -33,6 +30,7 @@ Current, 4,000--12,000 frames & $+3.34$ & $+1.90$\\
 Current, 14,000--22,000 frames & $-2.83$ & $+1.71$\\
 Current, all ten horizons & $\mathbf{+0.26}$ & $\mathbf{+1.80}$\\\bottomrule
 \end{tabular}
+\end{minipage}
 \end{center}
 The external calculation averages the four registered testbed profiles equally, with DQN fixed at Balanced. Each horizon half includes all four allocators, six capacity cohorts and five threats. Thus the change between halves describes horizon-dependent performance over the same design rather than a change in testbed or threat weights.
 
@@ -63,7 +61,7 @@ Epoch-greedy & Epoch schedule and accumulated route evidence & Explore at initia
 \section{Architecture and Domain Workflow}
 \label{app:architecture_domain}
 \begin{center}
-\resizebox{.99\textwidth}{!}{\input{figures/architecture-domain.tex}}
+\resizebox{.94\textwidth}{!}{\input{figures/architecture-domain.tex}}
 \captionof{figure}{Extended architecture and domain workflow. Experiment configuration and source checkpoints connect preparation, saved-state mediation, evaluation, and fairness--performance review; prepared outcomes and native histories support separate analyses.}
 \label{fig:appendix_architecture_domain}
 \end{center}

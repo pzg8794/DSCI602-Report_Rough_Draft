@@ -8,7 +8,9 @@ Rough report draft shared for instructor feedback, December 3, 2026.
 
 ## Read the report
 
-**[Open the report PDF](DSCI602-Report-Rough-Draft.pdf)**
+**[Open the report PDF](DSCI602-Report-Rough-Draft.pdf)** · [Separate appendix PDF](DSCI602-Report-Rough-Draft-Appendix.pdf)
+
+The report contains eight body pages plus one reference page. The two-page appendix contains Appendices A–E, including the architecture and domain workflow.
 
 The editable manuscript is [main.tex](main.tex), with [references.bib](references.bib) and [appendices.tex](appendices.tex).
 
@@ -16,7 +18,7 @@ The editable manuscript is [main.tex](main.tex), with [references.bib](reference
 
 - `main.tex`: main manuscript and its scientific discussion.
 - `references.bib`: bibliography.
-- `appendices.tex`: supporting explanations and diagrams.
+- `supplement.tex` and `appendices.tex`: standalone appendix and its supporting explanations and diagrams.
 - `figures/`: the vector figures and TikZ diagram source used in the report.
 - `results/`: the four aggregate table inputs used in the report.
 - `DSCI602-Report-Rough-Draft.pdf`: compiled review copy.
@@ -29,9 +31,10 @@ For a local TeX Live or MacTeX installation with `latexmk`:
 
 ```sh
 latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
+latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build supplement.tex
 ```
 
-The local output is `build/main.pdf`. The source uses standard IEEEtran, TikZ/PGFPlots, tcolorbox, and algorithm packages.
+The local outputs are `build/main.pdf` and `build/supplement.pdf`. The source uses standard IEEEtran, TikZ/PGFPlots, tcolorbox, and algorithm packages.
 
 ## Reproducibility
 
