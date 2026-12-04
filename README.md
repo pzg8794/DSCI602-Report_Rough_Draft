@@ -20,7 +20,7 @@ The editable manuscript is [main.tex](main.tex), with [references.bib](reference
 - `references.bib`: bibliography.
 - `appendices.tex`: the five appendices included by `main.tex`.
 - `figures/`: the vector figures and TikZ diagram source used in the report.
-- `results/`: the four aggregate table inputs used in the report.
+- `results/`: the four aggregate table inputs and the 20-cell Oracle-gap summary used in the report.
 - `DSCI602-Report-Rough-Draft.pdf`: compiled review copy.
 
 ## Compile
@@ -42,3 +42,5 @@ The included manuscript source, vector figures, diagrams, and aggregate tables a
 Underlying experiment states, prepared datasets, and native replay histories are maintained separately with controlled access. Contact the author about access needed to reproduce the scientific analyses. The paper retains the relevant citations, experimental counts, preliminary-result qualifications, and limitations.
 
 Contact: Piter Z. Garcia — pzg8794@g.rit.edu.
+
+The Oracle-gap summary in results/oracle-gap-by-threat.csv uses the registered Hybrid sweep, six cohorts and ten horizons per allocator–threat cell. Efficiency is the mean of each policy reward divided by its own experiment-specific Oracle reward, multiplied by 100. Gap closure is epoch-greedy efficiency minus informed-pursuit efficiency, in percentage points. The early route-Jain comparisons retain their separate three-horizon scope.

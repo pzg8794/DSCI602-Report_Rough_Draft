@@ -77,7 +77,9 @@ the least reliable context can absorb the worst errors.
 The framework saves each simulated experiment's route choices, rewards, and paired
 Oracle. Across ten horizons, informed pursuit gains 0.26 percentage points of
 Oracle-normalized efficiency in Hybrid and 1.80 across four adapted testbeds
-relative to the mean of greedy and EXP3. On 360 matched Hybrid histories per
+relative to the mean of greedy and EXP3. Epoch-greedy improves Oracle-normalized
+efficiency over informed pursuit in all 20 Hybrid allocator--threat cells,
+by 3.61--21.99 percentage points over ten horizons. On 360 matched Hybrid histories per
 focal policy, the fairness-floor replay raises route-selection Jain by 1.55
 points for EXP3 and 0.23 for informed pursuit, with small mean reward gains
 for both. Epoch-greedy is unchanged under that rule. The effect depends on
@@ -531,12 +533,12 @@ The paired audit tracks eligible routes and realized choices. Service equity req
 \end{figure*}
 
 \subsection{Routing Efficiency and Route Balance}
-Epoch-greedy leads mean Oracle-normalized efficiency under all four allocators, reaching 76.10\% overall versus pursuit's 63.51\%. However, the corresponding raw-rate means are 0.393618 and 0.407705, and the first-three-position efficiency ordering is reversed (81.58\% versus 84.82\%). Table~\ref{tab:hybrid_measurements} separates the full sweep from the capacity-qualified dashboard selection and the three-horizon replay.
+Epoch-greedy leads mean Oracle-normalized efficiency under all four allocators, reaching 76.10\% overall versus pursuit's 63.51\%. It closes the Oracle gap relative to pursuit in all 20 allocator--threat cells, by 3.61--21.99 percentage points. Each cell averages the 60 matched conditions formed by six cohorts across ten horizons at 4,000--22,000 frames. Efficiency averages the experiment-specific policy/Oracle ratios. Subtracting this efficiency from $100$ gives the Oracle gap, so gap closure equals the efficiency gain. The corresponding raw-rate means are 0.393618 and 0.407705, and the first-three-position efficiency ordering is reversed (81.58\% versus 84.82\%). Table~\ref{tab:hybrid_measurements} separates these populations.
 
 Under Default/Markov, EXP3 has average reward 0.4835 and route Jain 48.169\%. Informative-context pursuit raises reward to 0.4995 but reduces Jain to 44.749\%. Epoch-greedy raises reward further to 0.5027 while Jain falls to 25.545\% (Fig.~\ref{fig:matched_route_balance}). Across the 360 matched experiments per focal policy, the fairness-floor rule raises EXP3's balance by 1.546 points but leaves epoch-greedy unchanged. Its five-point threshold applies to selected \emph{individual} candidates; aggregate gains can be smaller when many outcomes remain unchanged.
 
 
-The direction of change matters as much as the average. Relative to EXP3, pursuit increases both reward and route balance in five of the 20 allocator--threat cells, gains reward at the expense of balance in 13, and exchanges reward for balance in two. Relative to pursuit, epoch-greedy gains reward at the expense of balance in eight cells and loses on both axes in eleven. Its only positive route-balance change is under Dynamic/online-adaptive: $+0.008$ percentage points, accompanied by $-0.049$ reward/frame. These counts classify \emph{paired policy differences}, not individual routing decisions.
+The diagnostics over the first three horizons show how reward and route balance change together. Relative to EXP3, pursuit increases both in five of the 20 allocator--threat cells, gains reward at the expense of balance in 13, and exchanges reward for balance in two. Relative to pursuit, epoch-greedy gains reward at the expense of balance in eight cells and loses on both axes in eleven. Its only positive route-balance change is under Dynamic/online-adaptive: $+0.008$ percentage points, accompanied by $-0.049$ reward/frame. These counts describe paired policy differences at 4,000--8,000 frames. The full-sweep efficiency result covers ten horizons.
 
 \subsection{Transfer across testbeds and horizons}
 The ten-horizon comparison subtracts the equally weighted mean of greedy and EXP3 efficiency from informed pursuit efficiency within the same prepared conditions. In Hybrid, its gain reverses at longer horizons: $+3.34$ points at 4,000--12,000 frames and $-2.83$ at 14,000--22,000, giving $+0.26$ overall. Allocator and threat weights are identical across halves. Random allocation shows the strongest reversal ($+6.81$ to $-7.75$); Thompson sampling remains positive ($+3.34$ to $+0.88$).
@@ -566,9 +568,11 @@ Evaluate a condition-aware selector against fixed pursuit and epoch-greedy under
 This semester's work linked matched routing experiments, Portal comparisons,
 and saved-history mediation. Informed pursuit earned more reward per frame
 than EXP3 in 18 of 20 allocator--threat settings while selecting routes less
-evenly in 13. Epoch-greedy led the full Hybrid sweep on Oracle-normalized
-efficiency, while its route Jain fell below pursuit's in 19 of 20
-settings on the three shorter horizons.
+evenly in 13. Across all ten Hybrid horizons, epoch-greedy closed the
+gap to its paired Oracle relative to pursuit in all 20 allocator--threat cells,
+by 3.61--21.99 percentage points. On the three shorter horizons,
+its route Jain fell below pursuit's in 19 of 20 settings. The two
+horizon windows support separate descriptive findings.
 
 The reward floor, fairness floor, and blend improved EXP3's mean route Jain
 by 1.31, 1.55, and 1.30 percentage points, respectively, with small mean
