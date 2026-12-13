@@ -34,7 +34,7 @@ are also fairness critical because the quality of observed context is often
 uneven across quantum flows and
 service classes. In quantum routing, flows depend on uneven link,
 fidelity, capacity, or route-state evidence; see
-the routing schematic in Supplementary Appendix~\ref*{app:quantum_routing_example}.
+the routing schematic in Supplementary Appendix~\ref{app:quantum_routing_example}.
 This work frames the scarce-resource routing problem as fairness-aware bandit
 learning across a decision spectrum. At each round, a policy observes available
 context, chooses an action, receives reward only for the chosen action, and
@@ -61,6 +61,7 @@ Three questions guide the quantum-routing experiments:
 \item \texttt{RQ2:} How do outcomes change across disruptions?
 \item \texttt{RQ3:} Which settings combinations change the tradeoff?
 \end{itemize}
+\newtext{Experiment populations: Table~\ref{tab:populations}. RQ evidence: Table~\ref{tab:rq-scope}.}
 \modified{In the registered ten-position results, the iCPursuit-labeled configuration exceeds the mean saved-Oracle attainment of the GNeuralUCB and EXPNeuralUCB configurations by 0.26 percentage points in Hybrid and 1.80 across four adapted testbeds. These descriptive contrasts depend on registered position, allocator and threat label.}
 
 \section{Related Work}
@@ -110,11 +111,11 @@ features are unavailable, latent, or costly to observe
 \subsection{Quantum Routing}
 In quantum-network routing, decisions are governed by
 probabilistic entanglement generation, fidelity constraints, storage limits,
-and scarce network resources~\cite{wehner2018quantum,pant2019routing,caleffi2017optimal}.
+and scarce network resources~\cite{wehner2018quantum,pant2019routing,caleffi2017optimal}\newtext{~\cite{li2021effective}}.
 Existing quantum-routing work primarily emphasizes throughput, fidelity,
 latency, or robustness. \modified{QuARC explicitly targets starvation-free entanglement distribution}\modified{~\cite{clayton2024quarc}}.
 
-Supplementary Table~\ref*{tab:related_map} \modified{locates the motivating question about context quality, routing reward and service opportunity. The reported contrasts measure archived outcomes.}
+Supplementary Table~\ref{tab:related_map} \modified{locates the motivating question about context quality, routing reward and service opportunity. The reported contrasts measure archived outcomes.}
 
 \section{Approach and Methodology}
 \input{results/threat-definitions}
@@ -128,7 +129,7 @@ Supplementary Table~\ref*{tab:related_map} \modified{locates the motivating ques
 \end{figure*}
 
 \subsection{\modified{Routing Model and Measurement Definitions}}
-Figure~\ref{fig:domain_model} follows one entanglement-routing decision. The allocator sets scarce capacity; the selector chooses a feasible path from the available context. A NUCB learner on that path chooses the within-route action\newtext{~\cite{zhou2020neuralucb}}. Only the selected pair returns feedback. Storing the route, action and reward together makes paired replay possible. Figure~\ref*{fig:appendix_architecture_domain} in Supplementary Appendix~\ref*{app:architecture_domain} places these entities within the extended architecture and domain workflow.
+Figure~\ref{fig:domain_model} follows one entanglement-routing decision. The allocator sets scarce capacity; the selector chooses a feasible path from the available context. A NUCB learner on that path chooses the within-route action\newtext{~\cite{zhou2020neuralucb}}. Only the selected pair returns feedback. Storing the route, action and reward together makes paired replay possible. Figure~\ref{fig:appendix_architecture_domain} in Supplementary Appendix~\ref{app:architecture_domain} places these entities within the extended architecture and domain workflow.
 
 At round $t$, the learner receives an observed context vector
 $\tilde{\mathbf{x}}_t$, which may differ from the latent complete context
@@ -156,10 +157,10 @@ aggregate while still producing high $\Delta_m(t)$ for specific groups.
 
 \modified{The intended spectrum uses history, observed context and predictive context as selector inputs. Registered class, configured mode and executed branch must be distinguished. Table~\ref{tab:mode-qualification} qualifies the archived NeuralUCB configurations; standalone CPursuit and iCPursuit in P142/P143 have separate class identities.}
 \input{results/execution-modes}
-Supplementary Algorithm~\ref*{alg:context_spectrum_runner} shows this shared runner, and
-Supplementary Appendix~\ref*{app:algorithm_spectrum_trace} traces the route selectors. Epoch-greedy is a separate Hybrid selector: it explores at initialization and square-number epochs\newtext{ (implementation-specific schedule; epoch-greedy foundation: \cite{langford2007epoch})}, then uses the chosen route's NeuralUCB model for action selection.
+Supplementary Algorithm~\ref{alg:context_spectrum_runner} shows this shared runner, and
+Supplementary Appendix~\ref{app:algorithm_spectrum_trace} traces the route selectors. Epoch-greedy is a separate Hybrid selector: it explores at initialization and square-number epochs\newtext{ (implementation-specific schedule; epoch-greedy foundation: \cite{langford2007epoch})}, then uses the chosen route's NeuralUCB model for action selection.
 
-Supplementary Table~\ref*{tab:context-benchmarks} and Supplementary Fig.~\ref*{fig:context_spectrum} compare \modified{registered configurations under matched conditions.}
+Supplementary Table~\ref{tab:context-benchmarks} and Supplementary Fig.~\ref{fig:context_spectrum} compare \modified{registered configurations under matched conditions.}
 
 \subsection{Saved-History Mediation}
 The P159 replay
@@ -171,7 +172,7 @@ $(n_k,-s_k,k)$ lexicographically and reuse $k$'s last recorded action.
 Epoch-greedy keeps its choice at zero-based frames below the number of
 route slots and at perfect squares.
 
-\modified{Registered aliases and intended policies appear in Supplementary Table~\ref*{tab:policy_aliases}.}
+\modified{Registered aliases and intended policies appear in Supplementary Table~\ref{tab:policy_aliases}.}
 
 \subsection{What the fairness measurements count}
 For $K$ \modified{declared action-eligible routes, including zero-count routes,} and route-selection counts $n_k$, the replay uses Jain's index\newtext{~\cite{jain1984fairness}}, $J=(\sum_k n_k)^2/(K\sum_k n_k^2)$, \modified{Unavailable attempts still count as choices. $K$ is fixed for the fixture, not current-frame availability.} The dashboard applies the same index to the five threat-specific mean rewards per frame. The first measures how decisions are distributed within an experiment; the second measures how evenly reward is maintained across disruptions. \modified{The measured service-access rate uses reserved units divided by offered demand in each operational class.}
@@ -187,18 +188,18 @@ For $K$ \modified{declared action-eligible routes, including zero-count routes,}
 \end{figure*}
 
 \subsection{Mediation and Matched Policy Comparisons}
-The mediation approach addresses four questions: how route choices change under the reward floor, fairness floor and blend (Supplementary Algorithm~\ref*{alg:equitas_bandit}), and how the choice of policy affects those tradeoffs. It pairs each policy with its saved baseline and compares policies at the same cohort, allocator, threat and horizon. \modified{Each retrospective whole-history rule retained 1,799/1,800 verified pairs, including 360 for each focal policy. The original notebook then failed its zero-unavailable completeness assertion; saved-data reproduction verifies these retained results.}
+The mediation approach addresses four questions: how route choices change under the reward floor, fairness floor and blend (Supplementary Algorithm~\ref{alg:equitas_bandit}), and how the choice of policy affects those tradeoffs. It pairs each policy with its saved baseline and compares policies at the same cohort, allocator, threat and horizon. \modified{Each retrospective whole-history rule retained 1,799/1,800 verified pairs, including 360 for each focal policy. The original notebook then failed its zero-unavailable completeness assertion; saved-data reproduction verifies these retained results.}
 \newtext{LAB M1 is the historical fairness floor (Rule 2); M2 is the reward floor (Rule 1); M3 is the blend (Rule 3). The excluded history is GNeuralUCB, S2Tb/Dynamic/Adaptive/position 2, whose saved baseline reward does not match replay.}
 \input{results/replay-criteria}
 \input{results/m1-m3}
 \input{results/native-methods}
 
 
-\modified{Extended raw-reward summaries are retained in Supplementary Appendix~\ref*{app:relocated-details}.}
+\modified{Extended raw-reward summaries are retained in Supplementary Appendix~\ref{app:relocated-details}.}
 
 \section{Implementation and Reproducibility}
 \subsection{Architecture}
-Figure~\ref{fig:operational_framework} follows one experiment from allocator and configuration through runner, model, evaluator and visualizer. The allocator sets the capacity budget. The runner saves decisions and feedback; the evaluator retains the experiment's Oracle. The portal compares prepared outcomes, while the notebook replays native histories joined on the same experiment identity. The extended architecture in Supplementary Fig.~\ref*{fig:appendix_architecture_domain} relates this workflow to the control, execution, fairness--performance, and artifact layers.
+Figure~\ref{fig:operational_framework} follows one experiment from allocator and configuration through runner, model, evaluator and visualizer. The allocator sets the capacity budget. The runner saves decisions and feedback; the evaluator retains the experiment's Oracle. The portal compares prepared outcomes, while the notebook replays native histories joined on the same experiment identity. The extended architecture in Supplementary Fig.~\ref{fig:appendix_architecture_domain} relates this workflow to the control, execution, fairness--performance, and artifact layers.
 
 \input{results/reproducibility}
 \subsection{Validation Strategy}
@@ -215,7 +216,7 @@ is zero; an unverified history is excluded.
 \end{table*}
 The external profiles adapt four published testbeds: \emph{Learning-Based Route Selection in Noisy Quantum Communication Networks} (UCB)~\cite{chaudhary2023noisy}; \emph{Quantum BGP with Online Path Selection via Network Benchmarking} (QBGP)~\cite{liu2024qbgp}; \emph{Adaptive Entanglement Routing with Deep Q-Networks in Quantum Networks} (DQN)~\cite{jallow2025adaptive}, with purification and swapping informed by Rehman's simulator~\cite{rehman2025flexible}; and \emph{Efficient Routing on Quantum Networks Using Adaptive Clustering} (QuARC)~\cite{clayton2024quarc}. These names identify the environments in which we compare \modified{registered configurations}, not measurements of the original authors' routers.
 
-Table~\ref{tab:family-design} identifies each registered execution and its experimental dimensions. The standardized Hybrid design crosses six capacity cohorts with four allocators, five threats and ten horizons (1,200 experiments per policy). \modified{Cohorts encode scale ($1$, $1.5$, $2$) and T/Tb regime. The 3/5/8 views reuse the first registered positions; the ten frame budgets have separate records with changing seeds. Capacity and catalog scale are distinct (Supplementary Apps.~\ref*{app:evidence-identities}--\ref*{app:r3-qualifications}).}
+Table~\ref{tab:family-design} identifies each registered execution and its experimental dimensions. The standardized Hybrid design crosses six capacity cohorts with four allocators, five threats and ten horizons (1,200 experiments per policy). \modified{Cohorts encode scale ($1$, $1.5$, $2$) and T/Tb regime. The 3/5/8 views reuse the first registered positions; the ten frame budgets have separate records with changing seeds. Capacity and catalog scale are distinct (Supplementary Apps.~\ref{app:evidence-identities}--\ref{app:r3-qualifications}).}
 
 
 
@@ -233,25 +234,25 @@ The paired audit tracks eligible routes and realized choices. Service equity req
 
 \input{results/family-outcomes}
 \subsection{Routing Efficiency and Route Balance}
-\modified{The archived E configuration leads mean saved-Oracle attainment under all four allocators, reaching 76.10\% overall versus the iCP-labeled configuration's 63.51\%. Its signed saved-reference gap is smaller than iCP in all 20 allocator--threat cells, by 3.61--21.99 percentage points. Each cell averages the 60 matched conditions formed by six cohorts across ten horizons at 4,000--22,000 frames. Efficiency averages the experiment-specific policy/Oracle ratios. Subtracting this efficiency from $100$ gives the Oracle gap, so gap closure equals the efficiency gain. The corresponding raw-rate means are 0.393618 and 0.407705, and the first-three-position efficiency ordering is reversed (81.58\% versus 84.82\%). Supplementary Table~\ref*{tab:hybrid_measurements} separates these populations.}
+\modified{The archived E configuration leads mean saved-Oracle attainment under all four allocators, reaching 76.10\% overall versus the iCP-labeled configuration's 63.51\%. Its signed saved-reference gap is smaller than iCP in all 20 allocator--threat cells, by 3.61--21.99 percentage points. Each cell averages the 60 matched conditions formed by six cohorts across ten horizons at 4,000--22,000 frames. Efficiency averages the experiment-specific policy/Oracle ratios. Subtracting this efficiency from $100$ gives the Oracle gap, so gap closure equals the efficiency gain. The corresponding raw-rate means are 0.393618 and 0.407705, and the first-three-position efficiency ordering is reversed (81.58\% versus 84.82\%). Supplementary Table~\ref{tab:hybrid_measurements} separates these populations.}
 
 Under Default/Markov, the EXP-labeled configuration has average reward 0.4835 and route Jain 48.169\%. \modified{The iCP-labeled configuration} raises reward to 0.4995 but reduces Jain to 44.749\%. Epoch-greedy raises reward further to 0.5027 while Jain falls to 25.545\% (Fig.~\ref{fig:matched_route_balance}). Across the 360 matched experiments per focal policy, the fairness-floor rule raises EXP3's balance by 1.546 points but leaves epoch-greedy unchanged. Its five-point threshold applies to selected \emph{individual} candidates; aggregate gains can be smaller when many outcomes remain unchanged.
 
 
-\modified{The full directional classification of the first-three-position plot is retained in Supplementary Appendix~\ref*{app:relocated-details}.}
+\modified{The full directional classification of the first-three-position plot is retained in Supplementary Appendix~\ref{app:relocated-details}.}
 
 \input{results/matched-p159}
 \subsection{\modified{Testbed and position-group contrasts}}
 \modified{Within each condition, compare iCP with the mean attainment of greedy and EXP. In Hybrid, the contrast differs by registered position group:} $+3.34$ points at 4,000--12,000 frames and $-2.83$ at 14,000--22,000, giving $+0.26$ overall. Allocator and threat weights are identical across halves. Random allocation shows the strongest reversal ($+6.81$ to $-7.75$); Thompson sampling remains positive ($+3.34$ to $+0.88$).
 
 
-Across the four external profiles, the equal-testbed mean gain is $+1.80$ points: $+1.90$ over the \modified{first five positions} and $+1.71$ over the last five. Each profile contributes the same 1,200 conditions per policy. Supplementary Table~\ref*{tab:testbed-benchmarks} gives the full profiles alongside the fixed-cohort comparison, with the DQN objective held at Balanced.
+Across the four external profiles, the equal-testbed mean gain is $+1.80$ points: $+1.90$ over the \modified{first five positions} and $+1.71$ over the last five. Each profile contributes the same 1,200 conditions per policy. Supplementary Table~\ref{tab:testbed-benchmarks} gives the full profiles alongside the fixed-cohort comparison, with the DQN objective held at Balanced.
 
 % \newpage
-\modified{Supplementary Fig.~\ref*{fig:context_spectrum} compares the archived iCP and EXP configurations.} On UCB, \modified{iCP} gains 23.6 points under adaptive disruption but loses 25.3 under online-adaptive disruption. A single mean conceals a reversal between archived configurations.
+\modified{Supplementary Fig.~\ref{fig:context_spectrum} compares the archived iCP and EXP configurations.} On UCB, \modified{iCP} gains 23.6 points under adaptive disruption but loses 25.3 under online-adaptive disruption. A single mean conceals a reversal between archived configurations.
 
 \noindent\footnotesize\textit{Reproducibility:}
-\modified{Editable review source accompanies this PDF in the r4 ZIP.}
+\modified{\href{https://github.com/pzg8794/DSCI602-Report_Rough_Draft/tree/capstone-combined-2026-12-13}{Editable source and build instructions for this combined report.}}
 Prepared datasets and replay histories remain access controlled.\par\normalsize
 
 
@@ -284,7 +285,8 @@ The reward floor, fairness floor, and blend improved EXP3's mean route Jain
 by 1.31, 1.55, and 1.30 percentage points, respectively, with small mean
 reward gains. Informed pursuit gained 0.18--0.23 points across the same rules.
 Epoch-greedy gained at most 0.02 points. These paired replay results show
-that the starting policy matters for mediation. 
+that the starting policy matters for mediation.
+\newtext{Native M4: Fig.~\ref{fig:quarc-native} and Tables~\ref{tab:p165-native},~\ref{tab:complete-native}. Offered-request access: Table~\ref{tab:service-access}.}
 
 
 \clearpage

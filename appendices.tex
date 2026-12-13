@@ -19,7 +19,7 @@ An experiment is located by its capacity cohort, allocator, disruption and horiz
 
 \section{\modified{Archived Configuration Contrasts by Position Group and Testbed}}
 \label{app:quantum_prelim_evidence}
-\modified{Within each prepared condition, compare iCP's saved-Oracle attainment with the mean for the registered greedy and EXP configurations (report Table~\ref*{tab:mode-qualification}).} Average these paired contrasts over the registered execution. The Hybrid sweep contains 1,200 conditions per policy; each external profile also contributes 1,200. \modified{The first and last five registered positions each cover the same allocator, cohort and threat grid.}
+\modified{Within each prepared condition, compare iCP's saved-Oracle attainment with the mean for the registered greedy and EXP configurations (report Table~\ref{tab:mode-qualification}).} Average these paired contrasts over the registered execution. The Hybrid sweep contains 1,200 conditions per policy; each external profile also contributes 1,200. \modified{The first and last five registered positions each cover the same allocator, cohort and threat grid.}
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering\small
@@ -36,7 +36,7 @@ The external calculation averages the four registered testbed profiles equally, 
 
 \section{Algorithmic Context-Spectrum Trace}
 \label{app:algorithm_spectrum_trace}
-\modified{Intended architecture; archived modes are qualified in report Table~\ref*{tab:mode-qualification}.} Each policy first chooses a route; that route's neural upper-confidence-bound learner (NeuralUCB; NUCB) then chooses an action. \emph{No context} describes the route selector, not the within-route learner.
+\modified{Intended architecture; archived modes are qualified in report Table~\ref{tab:mode-qualification}.} Each policy first chooses a route; that route's neural upper-confidence-bound learner (NeuralUCB; NUCB) then chooses an action. \emph{No context} describes the route selector, not the within-route learner.
 \begin{center}
 \begin{minipage}{\linewidth}\centering
 \captionof{table}{Where the Hybrid policies differ within a single routing round. The context spectrum distinguishes observed information from predictive information; the native policy families specify how that information is used for selection.}
@@ -82,7 +82,7 @@ Epoch-greedy & Epoch schedule and accumulated route evidence & Explore at initia
 \midrule
 \rowcolor{softgray}\textbf{Utility} under partial feedback~\cite{auer2002finite,li2010contextual,bouneffouf2017context}
 & Change route selector; hold the experiment fixed. & Reward per frame; reward as a percentage of the same experiment's Oracle.\\
-\textbf{Fairness} of routing~\cite{joseph2016fairness,hardt2016equality}
+\textbf{Fairness} of routing~\cite{joseph2016fairness,hardt2016equality}\newtext{~\cite{li2021effective,wang2025faireas}}
 & Compare route use within an experiment, or reward across threats. & Jain index on route counts or on five threat means, respectively.\\
 \rowcolor{softgray}\textbf{Robustness} to disruption~\cite{besbes2014stochastic,pant2019routing,caleffi2017optimal}
 & Vary threat, allocator and capacity; match horizon. & Signed differences identify where the routing or fairness ranking reverses.\\
@@ -262,7 +262,7 @@ for this replay only if
 The Default dashboard uses 100 capacity-qualified cases at 16,000--22,000
 frames. Across the five threat means, reward per frame rose from 0.0773 to
 0.0795 to 0.0816, but threat-reward Jain rose from 96.29\% to 97.28\%
-then fell to 96.06\% (Fig.~\ref*{fig:portal_policy_comparison}). Pursuit's
+then fell to 96.06\% (Fig.~\ref{fig:portal_policy_comparison}). Pursuit's
 joint gain here concerns rewards across threats. A narrower five-horizon Default/S1T (base-scale capacity cohort) comparison (P169, 25 experiments) favors epoch-greedy on both axes: 1.13 versus 0.45 reward per 1,000 frames and 76.23\% versus 70.68\% threat Jain for pursuit. The absolute between-threat reward gap nevertheless widens from 0.78 to 1.49 in the same units. The choice of allocator alone does not identify which policy is fairer: horizon, capacity and the fairness measure all matter.
 
 
@@ -273,7 +273,7 @@ joint gain here concerns rewards across threats. A narrower five-horizon Default
 \begin{minipage}{\linewidth}
 
 \centering
-\captionof{table}{\modified{Registered Hybrid configuration labels; CP/iCP mode evidence in report Table~\ref*{tab:mode-qualification}.} Each block uses the indicated number of experiments per policy. Efficiency is the mean of experiment-specific reward/Oracle ratios; reward is per frame. Threat Jain compares five threat-specific mean rewards. Route Jain measures balance across route-selection counts. Replay differences are after minus before under the fairness-floor rule.}
+\captionof{table}{\modified{Registered Hybrid configuration labels; CP/iCP mode evidence in report Table~\ref{tab:mode-qualification}.} Each block uses the indicated number of experiments per policy. Efficiency is the mean of experiment-specific reward/Oracle ratios; reward is per frame. Threat Jain compares five threat-specific mean rewards. Route Jain measures balance across route-selection counts. Replay differences are after minus before under the fairness-floor rule.}
 \label{tab:hybrid_measurements}
 \small
 \setlength{\tabcolsep}{09pt}
@@ -299,7 +299,7 @@ Epoch-greedy & 76.10 & 0.3936 & 0.2123 & 94.88 & 25.89 & 0.000 & 0.000000 \\
 \begin{center}\begin{minipage}{\linewidth}
 \centering
 \includegraphics[width=.90\textwidth]{figures/cross-testbed-efficiency.pdf}
-\captionof{figure}{\modified{Archived iCPursuitNeuralUCB minus EXPNeuralUCB saved-Oracle attainment (pp). Figure abbreviations refer to registered classes, with execution qualification in report Table~\ref*{tab:mode-qualification}.} Each testbed--threat cell summarizes 24 allocator--cohort strata; each stratum matches ten registered positions. IQRs describe strata dispersion, not replicate confidence intervals. Triangles mark means, bars show interquartile ranges, and ticks show individual strata. The ranges describe variation across operating conditions.}
+\captionof{figure}{\modified{Archived iCPursuitNeuralUCB minus EXPNeuralUCB saved-Oracle attainment (pp). Figure abbreviations refer to registered classes, with execution qualification in report Table~\ref{tab:mode-qualification}.} Each testbed--threat cell summarizes 24 allocator--cohort strata; each stratum matches ten registered positions. IQRs describe strata dispersion, not replicate confidence intervals. Triangles mark means, bars show interquartile ranges, and ticks show individual strata. The ranges describe variation across operating conditions.}
 \label{fig:context_spectrum}
 \end{minipage}\end{center}
 \input{results/context-benchmarks}
@@ -322,7 +322,7 @@ Epoch-greedy & 76.10 & 0.3936 & 0.2123 & 94.88 & 25.89 & 0.000 & 0.000000 \\
 
 
 \subsection{Reward balance across threats}
-Figure~\ref*{fig:portal_policy_comparison} measures a second sense of fairness. Going from EXP3 to pursuit, mean reward/frame rises from 0.1868 to 0.2064 and threat-reward Jain rises from 94.06\% to 94.97\%. Epoch-greedy raises reward to 0.2123, with a slightly lower threat Jain of 94.88\%. Under Thompson sampling it improves both: reward rises from 0.2753 to 0.2851 and threat Jain increases by 0.024 points. The route-count and threat-reward comparisons therefore point to different operating conditions for a policy switch.
+Figure~\ref{fig:portal_policy_comparison} measures a second sense of fairness. Going from EXP3 to pursuit, mean reward/frame rises from 0.1868 to 0.2064 and threat-reward Jain rises from 94.06\% to 94.97\%. Epoch-greedy raises reward to 0.2123, with a slightly lower threat Jain of 94.88\%. Under Thompson sampling it improves both: reward rises from 0.2753 to 0.2851 and threat Jain increases by 0.024 points. The route-count and threat-reward comparisons therefore point to different operating conditions for a policy switch.
 
 
 
@@ -359,7 +359,7 @@ in that order. Across 90 unmediated cases (six cohorts, five threats,
 0.5247, while mean route Jain fell from 43.80\% to 43.40\% to 25.56\%.
 Pursuit improved both measures over EXP3 only under no attack; epoch-greedy
 gained reward but lost route balance relative to pursuit under all five
-threats (\modified{report Fig.~\ref*{fig:matched_route_balance}}).
+threats (\modified{report Fig.~\ref{fig:matched_route_balance}}).
 
 \modified{The diagnostics over the first three horizons show how reward and route balance change together. Relative to EXP3, pursuit increases both in five of the 20 allocator--threat cells, gains reward at the expense of balance in 13, and exchanges reward for balance in two. Relative to pursuit, epoch-greedy gains reward at the expense of balance in eight cells and loses on both axes in eleven. Its only positive route-balance change is under Dynamic/online-adaptive: $+0.008$ percentage points, accompanied by $-0.049$ reward/frame. These counts describe paired policy differences at 4,000--8,000 frames. The full-sweep efficiency result covers ten horizons.}
 

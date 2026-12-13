@@ -17,7 +17,7 @@ Retrospective selection & 78.51 & 90.87 \\
 
 
 
-\newtext{QuARC CP/iCP registry mode is \texttt{neural}; the bound selector falls back to simple group selection. These two passes concern the executed configurations. QuARC learner seeds: CPursuit 18523, iCPursuit 18623, epoch-greedy 20223. These are model-specific seeds, not repeated shared-seed trials. The raw native index and 16 saved trace pages match the prepared evidence. Complete 31-pair verdicts are retained in Supplementary Appendix~\ref*{app:native-verdicts}.}
+\newtext{QuARC CP/iCP registry mode is \texttt{neural}; the bound selector falls back to simple group selection. These two passes concern the executed configurations. QuARC learner seeds: CPursuit 18523, iCPursuit 18623, epoch-greedy 20223. These are model-specific seeds, not repeated shared-seed trials. The raw native index and 16 saved trace pages match the prepared evidence. Complete 31-pair verdicts are retained in Supplementary Appendix~\ref{app:native-verdicts}.}
 
 \begin{table}[H]
 \caption{\newtext{Separate UCB P165 native Adaptive fixture. All v2 pairs include epoch-greedy; strongest routing target: 75.73\%. Route-Jain targets are pair-specific.}}
@@ -42,10 +42,11 @@ v2 / G & 68.66 & 75.73 & 77.90 & 81.98 & No & No\\
 \label{tab:service-access}\centering\small\setlength{\tabcolsep}{2pt}
 \begingroup\color{revisiongreen}\itshape
 \begin{tabular}{@{}lrrrr@{}}\toprule
-Class & Offered & Reserved & Unserved & Access (\%)\\\midrule
+Group & Offered & Reserved & Unserved & Access (\%)\\\midrule
 Steady & 512 & 355 & 157 & 69.34\\
 Bursty & 488 & 157 & 331 & 32.17\\
-All & 1,000 & 512 & 488 & 51.20\\\bottomrule
+All classes & 1,000 & 512 & 488 & 51.20\\\midrule
+Each destination & 250 & 128 & 122 & 51.20\\\bottomrule
 \end{tabular}\endgroup
 \end{table}
 \newtext{Absolute class-access gap: 37.16 percentage points. Four destinations each contribute 250 offers and 128 reservations. No matched mediated counterpart is reported; physical delivery and fidelity were not measured.}
