@@ -12,6 +12,12 @@ December 12, 2026. Technically accepted r4 working edition, prepared for the aut
 - [Separate supplement PDF — r4](DSCI602-Final-Supplement-r4.pdf): ten pages.
 - [Editable report](main.tex), [supplement](supplement.tex), [shared preamble](preamble.tex), and [bibliography](references.bib).
 
+## Supplement syntax highlighting
+
+The editable supplement adds a presentation-only syntax palette for its two algorithm blocks: teal for inputs/outputs and policy types, purple for control flow, blue for operations, and amber for constraints and thresholds. Algorithm wording, equations, numerical results, and instructor revision markings are unchanged.
+
+The checked-in report and supplement PDFs remain the exact accepted r4 artifacts. Recompile the updated source to render the new algorithm colors; do not treat the archived PDFs as a rendering of that styling update.
+
 ## Preserved rough-draft versions
 
 - [Exact graded rough-draft manuscript PDF](archive/rough-draft/DSCI602-Report-Rough-Draft-Graded.pdf). The original submitted manuscript bytes are preserved (484,853 bytes, SHA-256 `59ac0cd66caaa0e4f64668792f6149e22cdfe8b772d54c3234f4004a23b06bf1`).

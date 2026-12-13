@@ -94,14 +94,27 @@ Epoch-greedy & Epoch schedule and accumulated route evidence & Explore at initia
 
 
 
+
+% Syntax-only styling for algorithm pseudocode; no changes to algorithm steps.
+\definecolor{syntaxIO}{HTML}{126B75}
+\definecolor{syntaxFlow}{HTML}{813C91}
+\definecolor{syntaxAction}{HTML}{245D92}
+\definecolor{syntaxGuard}{HTML}{A15C17}
+\definecolor{syntaxPaper}{HTML}{F7F9FB}
+\definecolor{syntaxFrame}{HTML}{C5CFDA}
+\newcommand{\syntaxio}[1]{\textcolor{syntaxIO}{#1}}
+\newcommand{\syntaxflow}[1]{\textcolor{syntaxFlow}{#1}}
+\newcommand{\syntaxaction}[1]{\textcolor{syntaxAction}{#1}}
+\newcommand{\syntaxguard}[1]{\textcolor{syntaxGuard}{#1}}
+
 \subsection{Context-spectrum runner}
 \begin{algorithm}[H]
 \caption{\modified{Intended Context-Spectrum Bandit Runner}}
 \label{alg:context_spectrum_runner}
 \small
 \begin{tcolorbox}[
-  colback=gray!4,
-  colframe=gray!35,
+  colback=syntaxPaper,
+  colframe=syntaxFrame,
   boxrule=0.3pt,
   arc=2pt,
   left=3pt,
@@ -111,38 +124,44 @@ Epoch-greedy & Epoch schedule and accumulated route evidence & Explore at initia
   before skip=2pt,
   after skip=0pt
 ]
+\algrenewcommand\algorithmicrequire{\syntaxio{\textbf{Input:}}}
+\algrenewcommand\algorithmicensure{\syntaxio{\textbf{Output:}}}
+\algrenewcommand\algorithmicfor{\syntaxflow{\textbf{for}}}
+\algrenewcommand\algorithmicdo{\syntaxflow{\textbf{do}}}
+\algrenewcommand\algorithmicend{\syntaxflow{\textbf{end}}}
+\algrenewcommand\algorithmicreturn{\syntaxflow{\textbf{return}}}
 \begin{algorithmic}
 \Require Environment $\mathcal{E}$; action set $\mathcal{A}$; policy
 $\pi \in \{\pi_0,\pi_1,\pi_2\}$; horizon $T$.
 \Ensure State log $\mathcal{L}$ and policy-specific utility summaries.
 
-\State \textbf{Initialize} policy state $\mathcal{B}_{\pi}$ and empty log
+\State \syntaxaction{\textbf{Initialize}} policy state $\mathcal{B}_{\pi}$ and empty log
 $\mathcal{L}$.
-\State \textbf{Bandit constraint:} only the selected action $a_t$ reveals
+\State \syntaxguard{\textbf{Bandit constraint:}} only the selected action $a_t$ reveals
 $r_t(a_t)$; unselected actions remain counterfactual.
 
 \For{$t=1,\ldots,T$}
-    \State \textbf{Observe} available actions $\mathcal{A}_t$, observed context
+    \State \syntaxaction{\textbf{Observe}} available actions $\mathcal{A}_t$, observed context
     $\tilde{\mathbf{x}}_t$, optional predictive context $\hat{\mathbf{x}}_t$,
     and context-quality indicators $q_t$ for logging and optional context
     recovery.
 
-    \State \textbf{Build policy input}
+    \State \syntaxaction{\textbf{Build policy input}}
     \[
     z_t =
     \begin{cases}
-    \emptyset, & \pi=\pi_0 \quad \text{(MAB)},\\
-    \tilde{\mathbf{x}}_t, & \pi=\pi_1 \quad \text{(CMAB)},\\
-    [\tilde{\mathbf{x}}_t,\hat{\mathbf{x}}_t], & \pi=\pi_2 \quad \text{(iCMAB)}.
+    \emptyset, & \pi=\pi_0 \quad \text{\syntaxio{(MAB)}},\\
+    \tilde{\mathbf{x}}_t, & \pi=\pi_1 \quad \text{\syntaxio{(CMAB)}},\\
+    [\tilde{\mathbf{x}}_t,\hat{\mathbf{x}}_t], & \pi=\pi_2 \quad \text{\syntaxio{(iCMAB)}}.
     \end{cases}
     \]
 
-    \State Choose a route using the policy's route selector and its
+    \State \syntaxaction{Choose} a route using the policy's route selector and its
     exploration rule. For a NeuralUCB hybrid, choose an action with the
     NeuralUCB model attached to that route.
-    \State Execute the route--action pair, observe its reward, and update
+    \State \syntaxaction{Execute} the route--action pair, observe its reward, and update
     the policy from the selected action's feedback.
-    \State Append the route, action, and reward history to $\mathcal{L}$.
+    \State \syntaxaction{Append} the route, action, and reward history to $\mathcal{L}$.
 \EndFor
 
 \State \Return $\mathcal{L}$ and policy-specific utility summaries.
@@ -204,8 +223,8 @@ with $a_t=\arg\max_a S^{\mathrm{EQUITAS}}_t(a)$.
 \small
 
 \begin{tcolorbox}[
-  colback=gray!4,
-  colframe=gray!35,
+  colback=syntaxPaper,
+  colframe=syntaxFrame,
   boxrule=0.3pt,
   arc=2pt,
   left=3pt,
@@ -216,38 +235,44 @@ with $a_t=\arg\max_a S^{\mathrm{EQUITAS}}_t(a)$.
   after skip=0pt
 ]
 
+\algrenewcommand\algorithmicrequire{\syntaxio{\textbf{Input:}}}
+\algrenewcommand\algorithmicensure{\syntaxio{\textbf{Output:}}}
+\algrenewcommand\algorithmicfor{\syntaxflow{\textbf{for}}}
+\algrenewcommand\algorithmicdo{\syntaxflow{\textbf{do}}}
+\algrenewcommand\algorithmicend{\syntaxflow{\textbf{end}}}
+\algrenewcommand\algorithmicreturn{\syntaxflow{\textbf{return}}}
 \begin{algorithmic}
 
 \Require Saved choices, route pool, environment and own Oracle.
-\State Replay $B$; exclude mismatched cumulative or final rewards.
+\State \syntaxaction{Replay} $B$; \syntaxguard{exclude} mismatched cumulative or final rewards.
 Measure reward/frame $u$ and route Jain $J\in[0,1]$.
-\State At cadences $c=1,2,4$, switch on qualifying proposals
+\State \syntaxaction{At cadences} $c=1,2,4$, switch on qualifying proposals
 $1,1+c,\ldots$. Keep switched replays in $\mathcal C$, in cadence order
 (first exact tie wins).
-\State \textbf{1. Reward floor}
+\State \syntaxaction{\textbf{1. Reward floor}}
 \Statex $\begin{aligned}
- \mathcal C_R &= \{x\in\mathcal C: u_B>0,\ u_x\ge0.98u_B,\ J_x>J_B\},\\
+ \mathcal C_R &= \{x\in\mathcal C: u_B>0,\ u_x\ge{\color{syntaxGuard}0.98}u_B,\ J_x>J_B\},\\
  R &= \begin{cases}
  \underset{x\in\mathcal C_R}{\operatorname{lex\,argmax}}\;(u_x,J_x), & \mathcal C_R\ne\varnothing,\\
  B, & \mathcal C_R=\varnothing.
  \end{cases}
 \end{aligned}$
 \smallskip
-\State \textbf{2. Fairness floor}
+\State \syntaxaction{\textbf{2. Fairness floor}}
 \Statex $\begin{aligned}
- \mathcal C_F &= \{x\in\mathcal C: J_x\ge J_B+0.05\},\\
+ \mathcal C_F &= \{x\in\mathcal C: J_x\ge J_B+{\color{syntaxGuard}0.05}\},\\
  F &= \begin{cases}
  \underset{x\in\mathcal C_F}{\operatorname{lex\,argmax}}\;(J_x,u_x), & \mathcal C_F\ne\varnothing,\\
  B, & \mathcal C_F=\varnothing.
  \end{cases}
 \end{aligned}$
 \smallskip
-\State \textbf{3. Blend.} Initialize $T$ to the better of $R,F$ by $(u,J)$
+\State \syntaxaction{\textbf{3. Blend.}} Initialize $T$ to the better of $R,F$ by $(u,J)$
 ($R$ on a tie). For distinct nonbaseline winners, replay their framewise
 union of switched routes at cadence one with the same guard. Set $T=H$
-for this replay only if
+for this replay \syntaxguard{only if}
 \Statex \hfill$\begin{aligned}
- &u_B>0,\quad u_H\ge0.98u_B,\quad J_H\ge J_B+0.05,\\
+ &u_B>0,\quad u_H\ge{\color{syntaxGuard}0.98}u_B,\quad J_H\ge J_B+{\color{syntaxGuard}0.05},\\
  &u_H>\max(u_R,u_F),\quad J_H\ge\max(J_R,J_F).
 \end{aligned}$\hfill\strut
 \State \Return $\big((u_B,J_B),(u_X,J_X)\big)$ for $X=R,F,T$.
