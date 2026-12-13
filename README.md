@@ -1,16 +1,17 @@
-# DSCI602 — Final Report (technical review r4)
+# DSCI602 — Final Report with Appendices
 
 **Fairness-Aware Bandits for Network Routing in Quantum Settings**
 
 *via Multi-Armed, Contextual, and Informative Contextual Decision Spectra*
 
-December 12, 2026. Technically accepted r4 working edition, prepared for the author's independent final revision. This is not a submission confirmation.
+December 13, 2026. Single-document working edition based on accepted r4, prepared for the author’s independent final revision.
 
 ## Current manuscript
 
-- [Report PDF — r4](DSCI602-Final-Report-r4.pdf): eight body pages plus references.
-- [Separate supplement PDF — r4](DSCI602-Final-Supplement-r4.pdf): ten pages.
-- [Editable report](main.tex), [supplement](supplement.tex), [shared preamble](preamble.tex), and [bibliography](references.bib).
+- [Combined report PDF](DSCI602-Final-Report-With-Appendices.pdf) contains the report on pages 1–8, references on page 9, and appendices on pages 10–18.
+- [Main source](main.tex) builds the entire PDF and includes [the appendix source](appendices.tex) after the shared bibliography.
+- Archived copies retain the [report-only PDF](archive/DSCI602-Final-Report-r4.pdf) and [separate supplement](archive/DSCI602-Final-Supplement-r4.pdf) from the split r4 build.
+- The final-report rubric expressly exempts references from the eight-page limit. It leaves the treatment of the appendix unspecified.
 
 ## Preserved rough-draft versions
 
@@ -22,13 +23,13 @@ December 12, 2026. Technically accepted r4 working edition, prepared for the aut
 
 In Overleaf, use `main.tex` as the main document and pdfLaTeX as the compiler. The report uses the shared preamble, figures, aggregate result tables and BibTeX bibliography.
 
-For a local TeX Live or MacTeX installation with latexmk and Poppler, the supplied build helper runs the ordered report/supplement compilation passes:
+For a local TeX Live or MacTeX installation with latexmk and Poppler, the supplied build helper compiles the single main document:
 
 ```sh
 python3 build_review.py --output /absolute/path/to/a-new-build-directory
 ```
 
-The output directory must not already exist. The supplement depends on the main document's generated auxiliary and bibliography files; the helper builds both in the correct order.
+Choose a new output directory. The helper runs the LaTeX and BibTeX passes needed to resolve references within the combined document.
 
 ## Reproducibility and scope
 
