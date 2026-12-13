@@ -1,45 +1,46 @@
-# DSCI602 — Final Report (technical review r4)
+# DSCI602 — Report Rough Draft
 
 **Fairness-Aware Bandits for Network Routing in Quantum Settings**
 
 *via Multi-Armed, Contextual, and Informative Contextual Decision Spectra*
 
-December 12, 2026. Technically accepted r4 working edition, prepared for the author's independent final revision. This is not a submission confirmation.
+Rough report draft shared for instructor feedback, December 3, 2026.
 
-## Current manuscript
+## Read the report
 
-- [Report PDF — r4](DSCI602-Final-Report-r4.pdf): eight body pages plus references.
-- [Separate supplement PDF — r4](DSCI602-Final-Supplement-r4.pdf): ten pages.
-- [Editable report](main.tex), [supplement](supplement.tex), [shared preamble](preamble.tex), and [bibliography](references.bib).
+**[Open the report PDF](DSCI602-Report-Rough-Draft.pdf)**
 
-## Supplement syntax highlighting
+The single PDF contains the eight-page report, references on page 9, and Appendices A–E on pages 10–11, including the architecture and domain workflow.
 
-The editable supplement adds a presentation-only syntax palette for its two algorithm blocks: teal for inputs/outputs and policy types, purple for control flow, blue for operations, and amber for constraints and thresholds. Algorithm wording, equations, numerical results, and instructor revision markings are unchanged.
+The editable manuscript is [main.tex](main.tex), with [references.bib](references.bib) and [appendices.tex](appendices.tex).
 
-The checked-in report and supplement PDFs remain the exact accepted r4 artifacts. Recompile the updated source to render the new algorithm colors; do not treat the archived PDFs as a rendering of that styling update.
+## Contents
 
-## Preserved rough-draft versions
-
-- [Exact graded rough-draft manuscript PDF](archive/rough-draft/DSCI602-Report-Rough-Draft-Graded.pdf). The original submitted manuscript bytes are preserved (484,853 bytes, SHA-256 `59ac0cd66caaa0e4f64668792f6149e22cdfe8b772d54c3234f4004a23b06bf1`).
-- [Previous instructor-repository review PDF](archive/rough-draft/DSCI602-Report-Rough-Draft-pre-r4.pdf). This is the later repository revision, not the exact graded artifact.
-- [Complete previous instructor source and history](https://github.com/pzg8794/DSCI602-Report_Rough_Draft/tree/backup/instructor-pre-r4-2026-12-12) (commit `cc6fab8f0a9feca8a563efd97b1e1edd7f4dbd99`). The exact historical TeX build of the graded manuscript remains unestablished.
+- `main.tex`: main manuscript and its scientific discussion.
+- `references.bib`: bibliography.
+- `appendices.tex`: the five appendices included by `main.tex`.
+- `figures/`: the vector figures and TikZ diagram source used in the report.
+- `results/`: the four aggregate table inputs and the 20-cell Oracle-gap summary used in the report.
+- `DSCI602-Report-Rough-Draft.pdf`: compiled review copy.
 
 ## Compile
 
-In Overleaf, use `main.tex` as the main document and pdfLaTeX as the compiler. The report uses the shared preamble, figures, aggregate result tables and BibTeX bibliography.
+Use **pdfLaTeX** with BibTeX. In Overleaf, set the main document to `main.tex` and the compiler to pdfLaTeX.
 
-For a local TeX Live or MacTeX installation with latexmk and Poppler, the supplied build helper runs the ordered report/supplement compilation passes:
+For a local TeX Live or MacTeX installation with `latexmk`:
 
 ```sh
-python3 build_review.py --output /absolute/path/to/a-new-build-directory
+latexmk -norc -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 ```
 
-The output directory must not already exist. The supplement depends on the main document's generated auxiliary and bibliography files; the helper builds both in the correct order.
+The combined local output is `build/main.pdf`. The source uses standard IEEEtran, TikZ/PGFPlots, tcolorbox, and algorithm packages.
 
-## Reproducibility and scope
+## Reproducibility
 
-The manuscript, vector figures and aggregate tables are the accepted r4 source files. Building them does not run scientific experiments. Underlying experiment histories, restricted inputs and private review records are maintained separately. Contact the author for authorized access.
+The included manuscript source, vector figures, diagrams, and aggregate tables are sufficient to reproduce the report PDF. Building the paper does not run experiments.
 
-The independent author revision remains pending. Existing instructor revision markings are preserved.
+Underlying experiment states, prepared datasets, and native replay histories are maintained separately with controlled access. Contact the author about access needed to reproduce the scientific analyses. The paper retains the relevant citations, experimental counts, preliminary-result qualifications, and limitations.
 
 Contact: Piter Z. Garcia — pzg8794@g.rit.edu.
+
+The Oracle-gap summary in results/oracle-gap-by-threat.csv uses the registered Hybrid sweep, six cohorts and ten horizons per allocator–threat cell. Efficiency is the mean of each policy reward divided by its own experiment-specific Oracle reward, multiplied by 100. Gap closure is epoch-greedy efficiency minus informed-pursuit efficiency, in percentage points. The early route-Jain comparisons retain their separate three-horizon scope.
