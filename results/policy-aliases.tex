@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\caption{\modified{Intended selector design and registered aliases. Execution modes are qualified in report Table~\ref*{tab:mode-qualification}.}}
+\label{tab:policy_aliases}
+\setlength{\tabcolsep}{03pt}
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Input & Policy & Alias\\
+\midrule
+History & Greedy / EXP3\newtext{~\cite{auer2002nonstochastic}} & GNUCB / EXP3NUCB\\
+Observed & Pursuit & CPursuitNUCB\\
+Predictive & Informed pursuit & iCPursuitNUCB\\
+Epoch schedule & Epoch-greedy & iCEpochGreedyNUCB\\
+\bottomrule
+\end{tabular}
+\end{table}

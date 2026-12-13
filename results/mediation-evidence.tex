@@ -1,0 +1,51 @@
+\Needspace{9\baselineskip}
+\subsection{Retrospective and Native Combined-Policy Evidence}
+\newtext{Joint criterion: combined Oracle attainment must meet the larger constituent attainment, and combined route Jain must meet the larger constituent route Jain (numerical tolerance $10^{-10}$). Retrospective selection instead evaluates the saved five-threat assignments and prioritizes threat-reward Jain among jointly qualifying assignments. The two evaluation modes use different fairness populations.}
+\input{results/retrospective-five}
+\begin{table}[H]
+\caption{\newtext{UCB-adapted P165: retrospective selection across 1,200 conditions/policy. Oracle attainment and five-threat reward Jain are separate aggregates.}}
+\label{tab:portfolio}\centering\small\setlength{\tabcolsep}{2pt}
+\begingroup\color{revisiongreen}\itshape
+\begin{tabular}{@{}lrr@{}}\toprule
+Selection & Attainment (\%) & Threat-reward Jain (\%)\\\midrule
+iCPursuitNeuralUCB & 70.03 & 87.05 \\
+iCEpochGreedyNeuralUCB & 75.64 & 86.67 \\
+Retrospective selection & 78.51 & 90.87 \\
+\bottomrule\end{tabular}\endgroup
+\end{table}
+\newtext{P165 assignment: pursuit under None, Stochastic, Markov and Adaptive; epoch-greedy under Online Adaptive. Of 32 assignments, 11 mixed assignments meet both strongest-fixed-policy targets. This is retrospective in-sample selection; it does not establish prospective combined-policy performance.}
+
+
+
+\newtext{QuARC CP/iCP registry mode is \texttt{neural}; the bound selector falls back to simple group selection. These two passes concern the executed configurations. QuARC learner seeds: CPursuit 18523, iCPursuit 18623, epoch-greedy 20223. These are model-specific seeds, not repeated shared-seed trials. The raw native index and 16 saved trace pages match the prepared evidence. Complete 31-pair verdicts are retained in Supplementary Appendix~\ref*{app:native-verdicts}.}
+
+\begin{table}[H]
+\caption{\newtext{Separate UCB P165 native Adaptive fixture. All v2 pairs include epoch-greedy; strongest routing target: 75.73\%. Route-Jain targets are pair-specific.}}
+\label{tab:p165-native}\centering\small\setlength{\tabcolsep}{2pt}
+\begingroup\color{revisiongreen}\itshape
+\begin{tabular}{@{}lrrrrcc@{}}\toprule
+Version / other & $E$ & $E^*$ & $J_r$ & $J_r^*$ & $E$ & $J_r$\\
+ & \multicolumn{4}{c}{Percent (targets starred)} & \multicolumn{2}{c}{Pass}\\\midrule
+v1 / iCPursuit & 71.15 & 75.73 & 27.21 & 83.16 & No & No\\
+v2 / iCPursuit & 68.33 & 75.73 & 83.93 & 83.16 & No & Yes\\
+v2 / EXP & 69.55 & 75.73 & 57.60 & 46.87 & No & Yes\\
+v2 / CPursuit & 67.18 & 75.73 & 79.27 & 83.33 & No & No\\
+v2 / G & 68.66 & 75.73 & 77.90 & 81.98 & No & No\\
+\bottomrule\end{tabular}\endgroup
+\end{table}
+\newtext{Original v1 targets: 75.73\% attainment and 83.16\% route Jain. All four v2 candidates miss their routing target. The iCPursuit and EXP pairs meet their pair-specific route-Jain target. These fixed-mask Adaptive outcomes remain separate from the 31 None-fixture outcomes.}
+
+\subsection{Offered-Request Service Access}
+\input{results/service-classes}
+\begin{table}[H]
+\caption{\newtext{HIGH M0: capacity-backed simulated reservations. Every offered unit remains in its class denominator.}}
+\label{tab:service-access}\centering\small\setlength{\tabcolsep}{2pt}
+\begingroup\color{revisiongreen}\itshape
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Class & Offered & Reserved & Unserved & Access (\%)\\\midrule
+Steady & 512 & 355 & 157 & 69.34\\
+Bursty & 488 & 157 & 331 & 32.17\\
+All & 1,000 & 512 & 488 & 51.20\\\bottomrule
+\end{tabular}\endgroup
+\end{table}
+\newtext{Absolute class-access gap: 37.16 percentage points. Four destinations each contribute 250 offers and 128 reservations. No matched mediated counterpart is reported; physical delivery and fidelity were not measured.}
