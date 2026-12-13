@@ -4,7 +4,7 @@
 Two flows can encounter different opportunities for service on the same network. A well-calibrated path can attract repeated attempts; a path with outdated calibration can remain undersampled. A routing decision determines which path receives an attempt; a service outcome records which offered request is completed.
 \begin{center}
 \resizebox{.96\textwidth}{!}{\input{figures/flow-opportunity.tex}}
-\captionof{figure}{Illustrative routing mechanism. The same topology supports two allocation patterns. Recorded route choices measure use; offered and completed requests by flow supply the denominators for a service-equity analysis.}
+\captionof{figure}{Illustrative routing mechanism. The same topology supports two allocation patterns. \modified{Recorded choices measure route use. Measured access uses reserved units as numerator and offered demand as denominator; physical completions were unmeasured.}}
 \label{fig:appendix_quantum_routing}
 \end{center}
 
@@ -17,13 +17,13 @@ An experiment is located by its capacity cohort, allocator, disruption and horiz
 \label{fig:appendix_lineage}
 \end{center}
 
-\section{How Horizon and Testbed Composition Affect Context Gain}
+\section{\modified{Archived Configuration Contrasts by Position Group and Testbed}}
 \label{app:quantum_prelim_evidence}
-For each prepared condition, subtract the mean efficiency of the greedy and EXP3 selectors from the efficiency of informed pursuit. Average these paired contrasts over the registered execution. The Hybrid sweep contains 1,200 conditions per policy; each external profile also contributes 1,200. The first and last five horizons each contain half of the same allocator, cohort and threat design.
+\modified{Within each prepared condition, compare iCP's saved-Oracle attainment with the mean for the registered greedy and EXP configurations (report Table~\ref*{tab:mode-qualification}).} Average these paired contrasts over the registered execution. The Hybrid sweep contains 1,200 conditions per policy; each external profile also contributes 1,200. \modified{The first and last five registered positions each cover the same allocator, cohort and threat grid.}
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering\small
-\captionof{table}{Context gain by horizon range (percentage points). Internal and external are computed separately; the external sweep weights the four testbeds equally.}
+\captionof{table}{\modified{Archived configuration contrast by registered position group (percentage points).} Internal and external are computed separately; the external sweep weights the four testbeds equally.}
 \begin{tabular}{@{}lrr@{}}\toprule
 Selection & Hybrid & External\\\midrule
 Current, 4,000--12,000 frames & $+3.34$ & $+1.90$\\
@@ -32,11 +32,11 @@ Current, all ten horizons & $\mathbf{+0.26}$ & $\mathbf{+1.80}$\\\bottomrule
 \end{tabular}
 \end{minipage}
 \end{center}
-The external calculation averages the four registered testbed profiles equally, with DQN fixed at Balanced. Each horizon half includes all four allocators, six capacity cohorts and five threats. Thus the change between halves describes horizon-dependent performance over the same design rather than a change in testbed or threat weights.
+The external calculation averages the four registered testbed profiles equally, with DQN fixed at Balanced. \modified{Both position groups cover all four allocators, six cohorts and five threats. The differences are descriptive. Position changes coincide with changes in frame budget, seeds and, for registered T rows, actual replay capacity.}
 
 \section{Algorithmic Context-Spectrum Trace}
 \label{app:algorithm_spectrum_trace}
-Each policy first chooses a route; that route's neural upper-confidence-bound learner (NeuralUCB; NUCB) then chooses an action. \emph{No context} describes the route selector, not the within-route learner.
+\modified{Intended architecture; archived modes are qualified in report Table~\ref*{tab:mode-qualification}.} Each policy first chooses a route; that route's neural upper-confidence-bound learner (NeuralUCB; NUCB) then chooses an action. \emph{No context} describes the route selector, not the within-route learner.
 \begin{center}
 \begin{minipage}{\linewidth}\centering
 \captionof{table}{Where the Hybrid policies differ within a single routing round. The context spectrum distinguishes observed information from predictive information; the native policy families specify how that information is used for selection.}
@@ -65,3 +65,301 @@ Epoch-greedy & Epoch schedule and accumulated route evidence & Explore at initia
 \captionof{figure}{Extended architecture and domain workflow. Experiment configuration and source checkpoints connect preparation, saved-state mediation, evaluation, and fairness--performance review; prepared outcomes and native histories support separate analyses.}
 \label{fig:appendix_architecture_domain}
 \end{center}
+
+\section{Extended methods and comparison details}
+\input{results/policy-aliases}
+\subsection{Comparison definitions}
+\begin{center}
+\begin{minipage}{\linewidth}
+
+\setlength{\tabcolsep}{09pt}
+\captionof{table}{What each comparison measures. The conditioning unit is as important as the metric.}
+\label{tab:related_map}
+\centering\small
+\begin{tabular}{@{}p{.24\textwidth}p{.33\textwidth}p{.36\textwidth}@{}}
+\toprule
+\textbf{Scientific question} & \textbf{Matched comparison} & \textbf{Readout}\\
+\midrule
+\rowcolor{softgray}\textbf{Utility} under partial feedback~\cite{auer2002finite,li2010contextual,bouneffouf2017context}
+& Change route selector; hold the experiment fixed. & Reward per frame; reward as a percentage of the same experiment's Oracle.\\
+\textbf{Fairness} of routing~\cite{joseph2016fairness,hardt2016equality}
+& Compare route use within an experiment, or reward across threats. & Jain index on route counts or on five threat means, respectively.\\
+\rowcolor{softgray}\textbf{Robustness} to disruption~\cite{besbes2014stochastic,pant2019routing,caleffi2017optimal}
+& Vary threat, allocator and capacity; match horizon. & Signed differences identify where the routing or fairness ranking reverses.\\
+\bottomrule
+\end{tabular}
+
+\end{minipage}
+\end{center}
+
+
+
+\subsection{Context-spectrum runner}
+\begin{algorithm}[H]
+\caption{\modified{Intended Context-Spectrum Bandit Runner}}
+\label{alg:context_spectrum_runner}
+\small
+\begin{tcolorbox}[
+  colback=gray!4,
+  colframe=gray!35,
+  boxrule=0.3pt,
+  arc=2pt,
+  left=3pt,
+  right=3pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=2pt,
+  after skip=0pt
+]
+\begin{algorithmic}
+\Require Environment $\mathcal{E}$; action set $\mathcal{A}$; policy
+$\pi \in \{\pi_0,\pi_1,\pi_2\}$; horizon $T$.
+\Ensure State log $\mathcal{L}$ and policy-specific utility summaries.
+
+\State \textbf{Initialize} policy state $\mathcal{B}_{\pi}$ and empty log
+$\mathcal{L}$.
+\State \textbf{Bandit constraint:} only the selected action $a_t$ reveals
+$r_t(a_t)$; unselected actions remain counterfactual.
+
+\For{$t=1,\ldots,T$}
+    \State \textbf{Observe} available actions $\mathcal{A}_t$, observed context
+    $\tilde{\mathbf{x}}_t$, optional predictive context $\hat{\mathbf{x}}_t$,
+    and context-quality indicators $q_t$ for logging and optional context
+    recovery.
+
+    \State \textbf{Build policy input}
+    \[
+    z_t =
+    \begin{cases}
+    \emptyset, & \pi=\pi_0 \quad \text{(MAB)},\\
+    \tilde{\mathbf{x}}_t, & \pi=\pi_1 \quad \text{(CMAB)},\\
+    [\tilde{\mathbf{x}}_t,\hat{\mathbf{x}}_t], & \pi=\pi_2 \quad \text{(iCMAB)}.
+    \end{cases}
+    \]
+
+    \State Choose a route using the policy's route selector and its
+    exploration rule. For a NeuralUCB hybrid, choose an action with the
+    NeuralUCB model attached to that route.
+    \State Execute the route--action pair, observe its reward, and update
+    the policy from the selected action's feedback.
+    \State Append the route, action, and reward history to $\mathcal{L}$.
+\EndFor
+
+\State \Return $\mathcal{L}$ and policy-specific utility summaries.
+\end{algorithmic}
+\end{tcolorbox}
+\end{algorithm}
+
+
+
+\subsection{Reference bandit scores and proposed EQUITAS objective}
+\newtext{Conceptual score proposal; this equation is not the executed M1--M4 mechanism.}
+One reference decision rule is the non-contextual upper confidence bound. For
+action $a$, let $N_{a,t}$ be the number of times action $a$ has been selected
+before round $t$ and let $\hat{\mu}_{a,t}$ be its empirical reward mean. The
+UCB score is
+\begin{equation}
+U^{\mathrm{MAB}}_{t}(a) =
+\hat{\mu}_{a,t-1} +
+\alpha \sqrt{\frac{2\log t}{\max(1,N_{a,t-1})}},
+\label{eq:mab_ucb}
+\end{equation}
+and the learner selects $a_t=\arg\max_a U^{\mathrm{MAB}}_{t}(a)$. \modified{This reference rule ignores those features. Its theoretical definition does not establish activation or a measured context-quality effect in archived runs.}
+
+A linear contextual reference rule replaces scalar action means with action-specific linear
+models. For each action, let $A_{a,t}$ and $b_{a,t}$ denote the accumulated
+feature covariance and reward-weighted feature vector, with
+$\hat{\theta}_{a,t}=A_{a,t}^{-1}b_{a,t}$. Given observed context
+$\tilde{\mathbf{x}}_t$, the contextual UCB score is
+\begin{equation}
+U^{\mathrm{CMAB}}_{t}(a) =
+\tilde{\mathbf{x}}_t^\top\hat{\theta}_{a,t-1} +
+\alpha
+\sqrt{\tilde{\mathbf{x}}_t^\top A_{a,t-1}^{-1}\tilde{\mathbf{x}}_t}.
+\label{eq:linucb}
+\end{equation}
+After observing reward $r_t(a_t)$, the selected action updates as
+$A_{a_t,t}=A_{a_t,t-1}+\tilde{\mathbf{x}}_t\tilde{\mathbf{x}}_t^\top$ and
+$b_{a_t,t}=b_{a_t,t-1}+r_t(a_t)\tilde{\mathbf{x}}_t$.
+
+The proposed online EQUITAS rule penalizes an estimated disparity
+$\widehat{\Delta}_{m,t}(a)$ above tolerance $\epsilon$ and a context
+deficit $C_t(a)$ in the bandit's utility score $U_t(a)$:
+\begin{equation}
+S^{\mathrm{EQUITAS}}_t(a) =
+U_t(a) -
+\lambda \max \left(0,\widehat{\Delta}_{m,t}(a)-\epsilon\right) -
+\gamma C_t(a),
+\label{eq:equitas_score}
+\end{equation}
+with $a_t=\arg\max_a S^{\mathrm{EQUITAS}}_t(a)$.
+
+\subsection{Full saved-history mediation procedure}
+\begin{algorithm}[H]
+
+\caption{Paired Mediation of Saved Routing Decisions}
+
+\label{alg:equitas_bandit}
+
+\small
+
+\begin{tcolorbox}[
+  colback=gray!4,
+  colframe=gray!35,
+  boxrule=0.3pt,
+  arc=2pt,
+  left=3pt,
+  right=3pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=2pt,
+  after skip=0pt
+]
+
+\begin{algorithmic}
+
+\Require Saved choices, route pool, environment and own Oracle.
+\State Replay $B$; exclude mismatched cumulative or final rewards.
+Measure reward/frame $u$ and route Jain $J\in[0,1]$.
+\State At cadences $c=1,2,4$, switch on qualifying proposals
+$1,1+c,\ldots$. Keep switched replays in $\mathcal C$, in cadence order
+(first exact tie wins).
+\State \textbf{1. Reward floor}
+\Statex $\begin{aligned}
+ \mathcal C_R &= \{x\in\mathcal C: u_B>0,\ u_x\ge0.98u_B,\ J_x>J_B\},\\
+ R &= \begin{cases}
+ \underset{x\in\mathcal C_R}{\operatorname{lex\,argmax}}\;(u_x,J_x), & \mathcal C_R\ne\varnothing,\\
+ B, & \mathcal C_R=\varnothing.
+ \end{cases}
+\end{aligned}$
+\smallskip
+\State \textbf{2. Fairness floor}
+\Statex $\begin{aligned}
+ \mathcal C_F &= \{x\in\mathcal C: J_x\ge J_B+0.05\},\\
+ F &= \begin{cases}
+ \underset{x\in\mathcal C_F}{\operatorname{lex\,argmax}}\;(J_x,u_x), & \mathcal C_F\ne\varnothing,\\
+ B, & \mathcal C_F=\varnothing.
+ \end{cases}
+\end{aligned}$
+\smallskip
+\State \textbf{3. Blend.} Initialize $T$ to the better of $R,F$ by $(u,J)$
+($R$ on a tie). For distinct nonbaseline winners, replay their framewise
+union of switched routes at cadence one with the same guard. Set $T=H$
+for this replay only if
+\Statex \hfill$\begin{aligned}
+ &u_B>0,\quad u_H\ge0.98u_B,\quad J_H\ge J_B+0.05,\\
+ &u_H>\max(u_R,u_F),\quad J_H\ge\max(J_R,J_F).
+\end{aligned}$\hfill\strut
+\State \Return $\big((u_B,J_B),(u_X,J_X)\big)$ for $X=R,F,T$.
+
+\end{algorithmic}
+\end{tcolorbox}
+\end{algorithm}
+
+
+
+\subsection{Extended dashboard and fixed-cohort comparisons}
+The Default dashboard uses 100 capacity-qualified cases at 16,000--22,000
+frames. Across the five threat means, reward per frame rose from 0.0773 to
+0.0795 to 0.0816, but threat-reward Jain rose from 96.29\% to 97.28\%
+then fell to 96.06\% (Fig.~\ref*{fig:portal_policy_comparison}). Pursuit's
+joint gain here concerns rewards across threats. A narrower five-horizon Default/S1T (base-scale capacity cohort) comparison (P169, 25 experiments) favors epoch-greedy on both axes: 1.13 versus 0.45 reward per 1,000 frames and 76.23\% versus 70.68\% threat Jain for pursuit. The absolute between-threat reward gap nevertheless widens from 0.78 to 1.49 in the same units. The choice of allocator alone does not identify which policy is fairer: horizon, capacity and the fairness measure all matter.
+
+
+
+
+\subsection{Extended Hybrid measurement populations}
+\begin{center}
+\begin{minipage}{\linewidth}
+
+\centering
+\captionof{table}{\modified{Registered Hybrid configuration labels; CP/iCP mode evidence in report Table~\ref*{tab:mode-qualification}.} Each block uses the indicated number of experiments per policy. Efficiency is the mean of experiment-specific reward/Oracle ratios; reward is per frame. Threat Jain compares five threat-specific mean rewards. Route Jain measures balance across route-selection counts. Replay differences are after minus before under the fairness-floor rule.}
+\label{tab:hybrid_measurements}
+\small
+\setlength{\tabcolsep}{09pt}
+\begin{tabular}{@{}lrr@{\hspace{10pt}}rr@{\hspace{10pt}}rrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Full sweep ($n=1{,}200$)} & \multicolumn{2}{c}{Dashboard ($n=425$)} & \multicolumn{3}{c}{Paired replay ($n=360$)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+NUCB selector & Eff.\ (\%) & Reward & Reward & Threat Jain (\%) & Route Jain before (\%) & $\Delta J$ (pp) & $\Delta$ reward\\
+\midrule
+EXP3 & 64.05 & 0.3823 & 0.1868 & 94.06 & 35.94 & +1.546 & +0.002288 \\
+Informed pursuit & 63.51 & 0.4077 & 0.2064 & 94.97 & 32.56 & +0.233 & +0.000021 \\
+Epoch-greedy & 76.10 & 0.3936 & 0.2123 & 94.88 & 25.89 & 0.000 & 0.000000 \\
+\bottomrule
+\end{tabular}
+
+\end{minipage}
+\end{center}
+
+
+
+
+\subsection{Extended context and testbed tables}
+\begin{center}\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.90\textwidth]{figures/cross-testbed-efficiency.pdf}
+\captionof{figure}{\modified{Archived iCPursuitNeuralUCB minus EXPNeuralUCB saved-Oracle attainment (pp). Figure abbreviations refer to registered classes, with execution qualification in report Table~\ref*{tab:mode-qualification}.} Each testbed--threat cell summarizes 24 allocator--cohort strata; each stratum matches ten registered positions. IQRs describe strata dispersion, not replicate confidence intervals. Triangles mark means, bars show interquartile ranges, and ticks show individual strata. The ranges describe variation across operating conditions.}
+\label{fig:context_spectrum}
+\end{minipage}\end{center}
+\input{results/context-benchmarks}
+\input{results/testbed-benchmarks}
+
+
+\subsection{Extended dashboard comparison figure}
+\begin{center}
+\begin{minipage}{\linewidth}
+
+\centering
+\includegraphics[width=.98\textwidth]{figures/portal-policy-comparison.pdf}
+\captionof{figure}{\modified{425 matched capacity-qualified P159 conditions per configuration. All 425 CP/iCP records per label map to inactive selectors; embedded names are class aliases.} A: reward/frame averaged over five threat means. B: Jain index of those means. C: epoch-greedy minus pursuit in threat Jain by allocator (percentage points).}
+\label{fig:portal_policy_comparison}
+
+\end{minipage}
+\end{center}
+
+
+
+
+\subsection{Reward balance across threats}
+Figure~\ref*{fig:portal_policy_comparison} measures a second sense of fairness. Going from EXP3 to pursuit, mean reward/frame rises from 0.1868 to 0.2064 and threat-reward Jain rises from 94.06\% to 94.97\%. Epoch-greedy raises reward to 0.2123, with a slightly lower threat Jain of 94.88\%. Under Thompson sampling it improves both: reward rises from 0.2753 to 0.2851 and threat Jain increases by 0.024 points. The route-count and threat-reward comparisons therefore point to different operating conditions for a policy switch.
+
+
+
+\clearpage
+\begingroup\color{revisiongreen}\itshape
+\section{Evidence identities and complete native verdict population}
+\input{results/evidence-identities}
+
+\clearpage
+\begin{center}
+\begin{minipage}{\linewidth}
+\captionof{table}{\newtext{The two QuARC successes under archived CP/iCP \texttt{neural} fallback modes. Each target is the stronger constituent on that metric. Companion policy in both rows: iCEpochGreedyNeuralUCB.}}
+\label{tab:quarc-native}\centering\small\setlength{\tabcolsep}{2pt}
+\begingroup\color{revisiongreen}\itshape
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Other constituent & Combined attainment & Target attainment & Combined route Jain & Target route Jain\\
+ & (\%) & (\%) & (\%) & (\%)\\\midrule
+CPursuitNeuralUCB & 50.92 & 48.90 & 87.95 & 61.67 \\
+iCPursuitNeuralUCB & 52.39 & 50.47 & 86.22 & 72.88 \\
+\bottomrule\end{tabular}\endgroup
+\end{minipage}
+\end{center}
+\input{results/technical-qualifications}
+\section{Complete native verdict ledger}
+\input{results/native-verdicts}
+
+\endgroup
+
+\section{Extended archived Hybrid summaries}
+\label{app:relocated-details}
+Under Default, \modified{consider the EXP, iCP and E registered configurations,}
+in that order. Across 90 unmediated cases (six cohorts, five threats,
+4,000--8,000 frames), mean reward per frame rose from 0.4987 to 0.5083 to
+0.5247, while mean route Jain fell from 43.80\% to 43.40\% to 25.56\%.
+Pursuit improved both measures over EXP3 only under no attack; epoch-greedy
+gained reward but lost route balance relative to pursuit under all five
+threats (\modified{report Fig.~\ref*{fig:matched_route_balance}}).
+
+\modified{The diagnostics over the first three horizons show how reward and route balance change together. Relative to EXP3, pursuit increases both in five of the 20 allocator--threat cells, gains reward at the expense of balance in 13, and exchanges reward for balance in two. Relative to pursuit, epoch-greedy gains reward at the expense of balance in eight cells and loses on both axes in eleven. Its only positive route-balance change is under Dynamic/online-adaptive: $+0.008$ percentage points, accompanied by $-0.049$ reward/frame. These counts describe paired policy differences at 4,000--8,000 frames. The full-sweep efficiency result covers ten horizons.}
+

@@ -1,10 +1,10 @@
 \subsection{Routing efficiency and parity on common support}
-Pursuit improves routing efficiency over EXP3 in all four external profiles on the common Default allocator. QBGP gains the most efficiency ($+4.88$ points) and loses the most between-threat parity ($-3.59$ points). Table~\ref{tab:family-routing-outcomes} holds the design fixed: six capacity cohorts, five threats and ten horizons (4,000--22,000 frames), or 300 conditions per profile. Random seeds need not match across testbeds.
+\modified{The archived iCP-labeled configuration exceeds EXP in saved-Oracle attainment} in all four external profiles on the common Default allocator. QBGP gains the most efficiency ($+4.88$ points) and loses the most between-threat parity ($-3.59$ points). Table~\ref{tab:family-routing-outcomes} holds the design fixed: six capacity cohorts, five threats and ten horizons (4,000--22,000 frames), or 300 conditions per profile. Random seeds need not match across testbeds.
 
 \begin{table}[tb]
 \centering
 \setlength{\tabcolsep}{11pt}
-\caption{Target policy on the matched Default conditions. $E$ is mean
+\caption{\modified{Registered configurations on matched Default records; selector qualifications in Table~\ref{tab:mode-qualification}.} $E$ is mean
 percentage of own-Oracle reward; $J$ is threat-reward Jain (\%).
 Changes are target minus reference, in percentage points.}
 \label{tab:family-routing-outcomes}
@@ -13,14 +13,14 @@ Changes are target minus reference, in percentage points.}
 \toprule
 Profile & $E$ & $\Delta E$ & $J$ & $\Delta J$ \\
 \midrule
-\multicolumn{5}{@{}l}{\textit{Greedy NeuralUCB to EXP3--NeuralUCB}}\\
+\multicolumn{5}{@{}l}{\textit{GNeuralUCB to EXPNeuralUCB}}\\
 EXP3           & 54.18 & $+1.48$ & 99.73 & $-0.15$ \\
 \addlinespace
 \multicolumn{5}{@{}l}{\textit{Epoch-greedy to pursuit within each family}}\\
 CMAB           & 61.10 & $+32.00$ & 99.85 & $-0.08$ \\
 iCMAB          & 51.12 & $+21.48$ & 99.89 & $-0.04$ \\
 \addlinespace
-\multicolumn{5}{@{}l}{\textit{EXP3--NeuralUCB to informed pursuit--NeuralUCB}}\\
+\multicolumn{5}{@{}l}{\textit{EXPNeuralUCB to iCPursuitNeuralUCB}}\\
 Hybrid         & 52.58 & $-2.17$ & 99.93 & $+0.08$ \\
 UCB            & 70.03 & $+1.55$ & 87.06 & $+3.01$ \\
 QBGP           & 77.12 & $+4.88$ & 83.05 & $-3.59$ \\

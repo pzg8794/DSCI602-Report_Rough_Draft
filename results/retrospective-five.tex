@@ -1,0 +1,15 @@
+\begin{table*}[!t]
+\caption{\newtext{All five retrospective rosters: 1,200 conditions per policy, 32 assignments per roster. $E$: mean own-Oracle attainment; $J_t$: Jain of five threat mean reward rates; starred values: strongest fixed-constituent targets.}}
+\label{tab:retrospective-five}\centering\small\setlength{\tabcolsep}{4pt}
+\begingroup\color{revisiongreen}\itshape
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}lrrrrrl@{}}\toprule
+Family / pipeline & Assignment & $E$ (\%) & $E^*$ (\%) & $J_t$ (\%) & $J_t^*$ (\%) & Qualifying mixed & Outcome\\\midrule
+Hybrid / P159 & 11111 & 76.10 & 76.10 & 99.58 & 99.58 & 0 & Fixed retained \\
+DQN Balanced / P164 & 10010 & 66.77 & 66.77 & 77.09 & 76.68 & 2 & Mixed qualifies \\
+UCB / P165 & 00001 & 78.51 & 75.64 & 90.87 & 87.05 & 11 & Mixed qualifies \\
+QBGP / P166 & 00000 & 76.22 & 76.22 & 79.79 & 84.58 & 0 & Joint unmet \\
+Hybrid / P170 & 11101 & 57.79 & 57.63 & 78.38 & 75.61 & 1 & Mixed qualifies \\
+\bottomrule\end{tabular*}
+\par\smallskip\raggedright
+Threat order: None, Stochastic, Markov, Adaptive, Online Adaptive. 0: iCPursuitNeuralUCB; 1: iCEpochGreedyNeuralUCB (registered classes; modes qualified in Table~\ref{tab:mode-qualification}). Selection maximizes $J_t$ among assignments meeting both targets within $10^{-10}$ pp. Without a qualifying mix, retain the routing-leading fixed policy and report whether it meets both targets. P164 routing gain: $+0.00105$ pp (effectively preserved). Retrospective in-sample selection; no executed mixed learner or held-out guarantee.
+\endgroup\end{table*}
