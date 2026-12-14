@@ -1,7 +1,6 @@
 \Needspace{9\baselineskip}
 \subsection{Retrospective and Native Combined-Policy Evidence}
 \newtext{Joint criterion: combined Oracle attainment must meet the larger constituent attainment, and combined route Jain must meet the larger constituent route Jain (numerical tolerance $10^{-10}$). Retrospective selection instead evaluates the saved five-threat assignments and prioritizes threat-reward Jain among jointly qualifying assignments. The two evaluation modes use different fairness populations.}
-\input{results/retrospective-five}
 \begin{table}[H]
 \caption{\newtext{UCB-adapted P165: retrospective selection across 1,200 conditions/policy. Oracle attainment and five-threat reward Jain are separate aggregates.}}
 \label{tab:portfolio}\centering\small\setlength{\tabcolsep}{2pt}
@@ -13,11 +12,10 @@ iCEpochGreedyNeuralUCB & 75.64 & 86.67 \\
 Retrospective selection & 78.51 & 90.87 \\
 \bottomrule\end{tabular}\endgroup
 \end{table}
-\newtext{P165 assignment: pursuit under None, Stochastic, Markov and Adaptive; epoch-greedy under Online Adaptive. Of 32 assignments, 11 mixed assignments meet both strongest-fixed-policy targets. This is retrospective in-sample selection; it does not establish prospective combined-policy performance.}
+\newtext{P165 assignment: iCP under None, Stochastic, Markov and Adaptive; Epoch under Online Adaptive. Of 32 assignments, 11 mixed assignments (Table~\ref{tab:retrospective-five}) meet both strongest-fixed-policy targets. This is retrospective in-sample selection; it does not establish prospective combined-policy performance.}
 
 
 
-\newtext{QuARC CP/iCP registry mode is \texttt{neural}; the bound selector falls back to simple group selection. These two passes concern the executed configurations. QuARC learner seeds: CPursuit 18523, iCPursuit 18623, epoch-greedy 20223. These are model-specific seeds, not repeated shared-seed trials. The raw native index and 16 saved trace pages match the prepared evidence. Complete 31-pair verdicts are retained in Supplementary Appendix~\ref{app:native-verdicts}.}
 
 \begin{table}[H]
 \caption{\newtext{Separate UCB P165 native Adaptive fixture. All v2 pairs include epoch-greedy; strongest routing target: 75.73\%. Route-Jain targets are pair-specific.}}
@@ -36,17 +34,23 @@ v2 / G & 68.66 & 75.73 & 77.90 & 81.98 & No & No\\
 \newtext{Original v1 targets: 75.73\% attainment and 83.16\% route Jain. All four v2 candidates miss their routing target. The iCPursuit and EXP pairs meet their pair-specific route-Jain target. These fixed-mask Adaptive outcomes remain separate from the 31 None-fixture outcomes.}
 
 \subsection{Offered-Request Service Access}
-\input{results/service-classes}
 \begin{table}[H]
-\caption{\newtext{HIGH M0: capacity-backed simulated reservations. Every offered unit remains in its class denominator.}}
-\label{tab:service-access}\centering\small\setlength{\tabcolsep}{2pt}
+\caption{\newtext{HIGH M0: 4 Steady offers/slot and 8 Bursty offers/active slot (Table~\ref{tab:service-classes}). Post hoc partition of the same 128 slots.}}
+\label{tab:service-access}\centering\small\setlength{\tabcolsep}{2.6pt}
 \begingroup\color{revisiongreen}\itshape
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Group & Offered & Reserved & Unserved & Access (\%)\\\midrule
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Class & Offered & Reserved & Unserved & Access (\%)\\\midrule
+\multicolumn{5}{@{}l}{\textbf{All 128 slots}\quad Class gap: 37.16 pp}\\
 Steady & 512 & 355 & 157 & 69.34\\
 Bursty & 488 & 157 & 331 & 32.17\\
-All classes & 1,000 & 512 & 488 & 51.20\\\midrule
-Each destination & 250 & 128 & 122 & 51.20\\\bottomrule
-\end{tabular}\endgroup
-\end{table}
-\newtext{Absolute class-access gap: 37.16 percentage points. Four destinations each contribute 250 offers and 128 reservations. No matched mediated counterpart is reported; physical delivery and fidelity were not measured.}
+All classes & 1,000 & 512 & 488 & 51.20\\
+Each destination & 250 & 128 & 122 & 51.20\\\midrule
+\multicolumn{5}{@{}l}{\textbf{Both classes present (61 slots)}\quad Gap: 3.48 pp}\\
+Steady & 244 & 87 & 157 & 35.66\\
+Bursty & 488 & 157 & 331 & 32.17\\\midrule
+\multicolumn{5}{@{}l}{\textbf{Steady only (67 slots)}\quad Gap undefined (no Bursty demand)}\\
+Steady & 268 & 268 & 0 & 100.00\\\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright
+Absolute gaps from unrounded rates. Four destinations; four reservations per slot. M0 only; no mediated comparison or measured physical delivery.
+\par\endgroup\end{table}
