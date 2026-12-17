@@ -1,4 +1,4 @@
-\section{\texorpdfstring{\textcolor{revisiongreen}{\itshape Hybrid routing and corrected policy comparisons}}{Hybrid routing and corrected policy comparisons}}
+\section{\texorpdfstring{\textcolor{revisiongreen}{\normalfont\itshape Hybrid routing and corrected policy comparisons}}{Hybrid routing and corrected policy comparisons}}
 \label{app:dual}
 \newtext{Dual (EligibleAllocationAwareDual) uses the route selectors of iCPursuitNeuralUCB and iCEpochGreedyNeuralUCB. Both propose a route at the same decision point. When their estimated reward intervals separate, Dual prefers the higher interval. When they overlap, it favors the less frequently selected route, breaking ties by estimated mean reward and then route identifier. A shared bank of route-specific NeuralUCB models proposes allocations. Dual can revise a proposal using observed fixed payoffs. If a route is down, the learner skips allocation feedback. It excludes a nominated route once all its allocations have failed while available. Only selectors that proposed the chosen route can receive route feedback, and ambiguous failures defer that feedback. The saved Oracle enters evaluation after the decision.}
 
