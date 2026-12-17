@@ -1,10 +1,12 @@
 \section{\texorpdfstring{\textcolor{revisiongreen}{\normalfont\itshape Hybrid routing and corrected policy comparisons}}{Hybrid routing and corrected policy comparisons}}
 \label{app:dual}
-\newtext{Dual (EligibleAllocationAwareDual) uses the route selectors of iCPursuitNeuralUCB and iCEpochGreedyNeuralUCB. Both propose a route at the same decision point. When their estimated reward intervals separate, Dual prefers the higher interval. When they overlap, it favors the less frequently selected route, breaking ties by estimated mean reward and then route identifier. A shared bank of route-specific NeuralUCB models proposes allocations. Dual can revise a proposal using observed fixed payoffs. If a route is down, the learner skips allocation feedback. It excludes a nominated route once all its allocations have failed while available. Only selectors that proposed the chosen route can receive route feedback, and ambiguous failures defer that feedback. The saved Oracle enters evaluation after the decision.}
+\newtext{The Hybrid P159 proof of concept evaluates BalanceAwareDual (Dual). The frozen implementation and saved records identify this same learner as \texttt{EligibleAllocationAwareDual} (\texttt{pursuit\_epoch\_eligibility.py}, revision \texttt{9e7a09b7c1aa}). Both names refer to one experimental arm.}
+
+\newtext{Dual uses the route selectors of iCPursuitNeuralUCB and iCEpochGreedyNeuralUCB. Both propose a route at the same decision point. When their estimated reward intervals separate, Dual prefers the higher interval. When they overlap, it favors the less frequently selected route, breaking ties by estimated mean reward and then route identifier. A shared bank of route-specific NeuralUCB models proposes allocations. Dual can revise a proposal using observed fixed payoffs. If a route is down, the learner skips allocation feedback. It excludes a nominated route once all its allocations have failed while available. Only selectors that proposed the chosen route can receive route feedback, and ambiguous failures defer that feedback. The saved Oracle enters evaluation after the decision.}
 
 \begin{table}[H]
 \centering
-\caption{\newtext{Hybrid P159 without attack. Each pair reports mean Oracle Gap Reduction / route-selection Jain (\%). The final three columns count Dual's strict leads on routing and balance and its joint passes.}}
+\caption{\newtext{BalanceAwareDual on Hybrid P159 without attack. Each pair reports mean Oracle Gap Reduction / route-selection Jain (\%). The final three columns count Dual's strict leads on routing and balance and its joint passes.}}
 \label{tab:dual}
 \begingroup\color{revisiongreen}\itshape
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
@@ -23,7 +25,7 @@ Overall & 37 & 98.59 / 27.34 & 90.63 / 25.08 & 89.08 / 25.58 & 24 & 36 & 23\\\bo
 
 \begin{table}[H]
 \centering
-\caption{\newtext{Corrected standardized routing scores (\% of the paired saved Oracle). Each testbed has 1,200 settings and 7,200 outcomes including Oracle. Default is a subset of all four allocators.}}
+\caption{\newtext{Individual policies on the corrected standardized grids (\% of the paired saved Oracle). Each testbed has 1,200 settings and 7,200 outcomes including Oracle. Default is a subset of all four allocators.}}
 \label{tab:standardized}
 \begingroup\color{revisiongreen}\itshape
 \begin{tabular}{@{}llrrrrr@{}}\toprule

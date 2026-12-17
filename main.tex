@@ -7,7 +7,7 @@
 
 \begin{abstract}
 \modified{Can a routing policy spread attempts across a quantum network while preserving the reward of its strongest alternative?}
-\newtext{We combined informed pursuit and epoch-greedy route selectors with shared neural allocation models. In 37 matched Hybrid simulations without attack, the combined learner (Dual) distributed attempts more evenly than either constituent in 36 conditions. It led on Oracle Gap Reduction in 24 and matched or exceeded the stronger constituent on each metric simultaneously in 23. In the 13 routing losses, Dual trailed the leader by 1.18 percentage points on average. Its median gain in route-selection Jain over the more balanced constituent was 0.35 points in those losses.}
+\newtext{We evaluated BalanceAwareDual (Dual) as a proof of concept on Hybrid P159. Dual combines informed pursuit and epoch-greedy route selectors with shared neural allocation models. Across 37 matched conditions without attack, Dual distributed route attempts more evenly than either constituent in 36. It led on Oracle Gap Reduction in 24 and matched or exceeded the stronger constituent on each metric simultaneously in 23. In the 13 routing losses, Dual trailed the leader by 1.18 percentage points on average. Its median gain in route-selection Jain over the more balanced constituent was 0.35 points in those losses.}
 \modified{In a separate replay of 360 archived Hybrid histories per policy, a fairness floor raised mean route Jain by 1.55 points for EXP and 0.23 for the iCP configuration, with no change for epoch-greedy.}
 \newtext{Earlier M4 policy combinations met their joint targets in two of 31 no-attack comparisons and none of five Adaptive comparisons.}
 \modified{Route balance alone cannot establish equitable access. A separate unmediated simulation showed a service-class access gap of 37.16 points overall and 3.48 points in a post hoc comparison of slots with both classes present.}
@@ -56,7 +56,7 @@ Three questions guide the quantum-routing experiments:
 \item \texttt{RQ2:} How do outcomes change across disruptions?
 \item \texttt{RQ3:} Which settings combinations change the tradeoff?
 \end{itemize}
-\newtext{We compare Dual and replay rules with their respective controls to assess utility and route balance (RQ1). Threat contrasts address disruption (RQ2), while allocator and replay settings reveal changes in policy rankings (RQ3). The service ledger counts offered requests separately because route histories record attempts, not demand (Tables~\ref{tab:populations} and~\ref{tab:rq-scope}).}
+\newtext{We compare the Hybrid P159 proof of concept and the replay rules with their respective controls to assess utility and route balance (RQ1). Threat contrasts address disruption (RQ2), while allocator and replay settings reveal changes in policy rankings (RQ3). The service ledger counts offered requests separately because route histories record attempts, not demand (Tables~\ref{tab:populations} and~\ref{tab:rq-scope}).}
 
 \section{Related Work}
 \subsection{Bandits and Contextual Sequential Decision-Making}
@@ -226,10 +226,10 @@ The paired audit tracks eligible routes and realized choices. Service equity req
 
 \section{Results}
 
-\subsection{\modified{Hybrid routing and route balance}}
-\newtext{Dual combines informed pursuit and epoch-greedy, favoring the less used route when reward intervals overlap. In 37 matched P159 conditions without attack, Dual led on route-selection Jain in 36 and on Oracle Gap Reduction in 24. It met both targets in 15 of 19 $T$ and eight of 18 $T_b$ conditions. Even when Dual lost on routing, its largest deficit was 2.99 points (Appendix~\ref{app:dual}).}
+\subsection{\modified{Hybrid P159 proof of concept and route balance}}
+\newtext{BalanceAwareDual (Dual) favors the less used route when reward intervals overlap. In 37 matched P159 conditions without attack, Dual led on route-selection Jain in 36 and on Oracle Gap Reduction in 24. It met both targets in 15 of 19 $T$ and eight of 18 $T_b$ conditions. Even when Dual lost on routing, its largest deficit was 2.99 points (Appendix~\ref{app:dual}).}
 
-\newtext{Across 1,200 corrected standardized settings per testbed, informed pursuit and epoch-greedy attained 75.62\% and 75.64\% of the saved Oracle on UCB (P165), versus 76.58\% and 73.98\% on QBGP (P166). Table~\ref{tab:standardized} separates replay modes. Native QBGP and Adaptive Hybrid samples appear in Appendix~\ref{app:corrected-backfill}.}
+\newtext{A separate comparison of the individual policies covered 1,200 corrected settings per testbed. Informed pursuit and epoch-greedy attained 75.62\% and 75.64\% of the saved Oracle on UCB (P165), versus 76.58\% and 73.98\% on QBGP (P166). Table~\ref{tab:standardized} separates replay modes. Native QBGP and Adaptive Hybrid samples appear in Appendix~\ref{app:corrected-backfill}.}
 
 
 \modified{The archived Epoch configuration leads mean saved-Oracle attainment under all four allocators, reaching 76.10\% overall versus the iCP-labeled configuration's 63.51\%. Its signed saved-reference gap is smaller than iCP in all 20 allocator--threat cells, by 3.61--21.99 percentage points. Each cell averages the 60 matched conditions formed by six cohorts across ten horizons at 4,000--22,000 frames. Efficiency averages the experiment-specific policy/Oracle ratios. Subtracting this efficiency from $100$ gives the Oracle gap, so gap closure equals the efficiency gain. The corresponding mean rewards per frame are 0.393618 and 0.407705, and the first-three-position attainment ordering is reversed (81.58\% versus 84.82\%). Supplementary Table~\ref{tab:hybrid_measurements} separates these populations.}
@@ -274,7 +274,7 @@ Prepared datasets and replay histories remain access controlled.\par\normalsize
 
 \Needspace{11\baselineskip}
 \section{Conclusion}
-\newtext{In the Hybrid comparison, Dual improved route balance more often than it preserved both objectives. In 13 of 37 conditions it gained balance while losing routing efficiency. The median balance gain in those cases was 0.35 points. Three conditions accounted for 91.5\% of the summed gain.}
+\newtext{In the Hybrid P159 proof of concept, Dual improved route balance more often than it preserved both objectives. In 13 of 37 conditions it gained balance while losing routing efficiency. The median balance gain in those cases was 0.35 points. Three conditions accounted for 91.5\% of the summed gain.}
 
 \modified{The starting policy also mattered in saved-history replay. The reward floor, fairness floor and blend raised mean route Jain by 1.31, 1.55 and 1.30 points for EXP. The iCP configuration gained 0.18--0.23 points and epoch-greedy at most 0.02.}
 \newtext{Both earlier M4 successes shared a QuARC fixture (Table~\ref{tab:complete-native}). All five P165 Adaptive comparisons missed the joint target (Table~\ref{tab:p165-native}).}

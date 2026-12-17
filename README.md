@@ -8,7 +8,7 @@ December 17, 2026. Single-document working edition based on accepted r4, prepare
 
 ## Current manuscript
 
-- [Combined report PDF](DSCI602-Final-Report-With-Appendices.pdf) contains the report on pages 1–8, references on page 9, and appendices on pages 10–20. The [corrected-selector evidence register](results/BACKFILL-2026-12-14.md) supports Appendix J, Table XXVI on page 19. Appendix L on page 20 distinguishes the 37 matched no-attack Hybrid conditions (Table XXVII) from the standardized UCB and QBGP grids (Table XXVIII).
+- [Combined report PDF](DSCI602-Final-Report-With-Appendices.pdf) contains the report on pages 1–8, references on page 9, and appendices on pages 10–20. The [corrected-selector evidence register](results/BACKFILL-2026-12-14.md) supports Appendix J, Table XXVI on page 19. Appendix L on page 20 reports **BalanceAwareDual (Dual)** as a proof of concept on 37 matched Hybrid P159 conditions without attack (Table XXVII). The standardized UCB and QBGP grids (Table XXVIII) compare individual policies. Earlier M4 trials remain separate.
 - [Main source](main.tex) builds the entire PDF and includes [the appendix source](appendices.tex) after the shared bibliography.
 - Archived copies retain the [report-only PDF](archive/DSCI602-Final-Report-r4.pdf) and [separate supplement](archive/DSCI602-Final-Supplement-r4.pdf) from the split r4 build.
 - The final-report rubric expressly exempts references from the eight-page limit. It leaves the treatment of the appendix unspecified.
@@ -32,6 +32,8 @@ python3 build_review.py --output /absolute/path/to/a-new-build-directory
 Choose a new output directory. The helper runs the LaTeX and BibTeX passes needed to resolve references within the combined document.
 
 ## Reproducibility and scope
+
+The frozen step implementation and saved records identify the same learner as `EligibleAllocationAwareDual` in `quantum_project` at `9e7a09b7c1aa59cbe7639c49176d2dab55cf27ff`, `Dynamic_Routing_Eval_Framework/daqr/algorithms/pursuit_epoch_eligibility.py` (line 34). Both names refer to one experimental arm.
 
 This combined edition retains the r4 results and figures. The HIGH M0 table also displays the recorded totals per destination. The PDF links to the current instructor repository. Building the report runs no experiments. Underlying experiment histories, restricted inputs and private review records are maintained separately. Contact the author for authorized access.
 
