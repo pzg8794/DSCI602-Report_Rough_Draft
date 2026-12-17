@@ -1,0 +1,42 @@
+\section{\texorpdfstring{\textcolor{revisiongreen}{\itshape Hybrid routing and corrected policy comparisons}}{Hybrid routing and corrected policy comparisons}}
+\label{app:dual}
+\newtext{Dual (EligibleAllocationAwareDual) uses the route selectors of iCPursuitNeuralUCB and iCEpochGreedyNeuralUCB. Both propose a route at the same decision point. When their estimated reward intervals separate, Dual prefers the higher interval. When they overlap, it favors the less frequently selected route, breaking ties by estimated mean reward and then route identifier. A shared bank of route-specific NeuralUCB models proposes allocations. Dual can revise a proposal using observed fixed payoffs. If a route is down, the learner skips allocation feedback. It excludes a nominated route once all its allocations have failed while available. Only selectors that proposed the chosen route can receive route feedback, and ambiguous failures defer that feedback. The saved Oracle enters evaluation after the decision.}
+
+\begin{table}[H]
+\centering
+\caption{\newtext{Hybrid P159 without attack. Each pair reports mean Oracle Gap Reduction / route-selection Jain (\%). The final three columns count Dual's strict leads on routing and balance and its joint passes.}}
+\label{tab:dual}
+\begingroup\color{revisiongreen}\itshape
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Replay & Cases & Dual & Informed pursuit & Epoch-greedy & Routing & Balance & Both\\\midrule
+$T$ & 19 & 98.85 / 25.99 & 90.64 / 25.07 & 85.43 / 25.65 & 16 & 18 & 15\\
+$T_b$ & 18 & 98.31 / 28.76 & 90.62 / 25.08 & 92.93 / 25.51 & 8 & 18 & 8\\
+Overall & 37 & 98.59 / 27.34 & 90.63 / 25.08 & 89.08 / 25.58 & 24 & 36 & 23\\\bottomrule
+\end{tabular}\endgroup
+\end{table}
+
+\newtext{For each condition, we compare Dual with the larger constituent value separately for each metric. A joint pass requires Dual to meet both thresholds. We rank by unrounded $E$ in Eq.~(\ref{eq:attainment}) and weight each condition equally. Jain includes every attempt on the four routes, including failed attempts. The 16 December 2026 snapshot covers 37 of 1,200 registered conditions, including two corrected informed-pursuit controls. It contains 33 distinct seed triples. The sample includes nine Default and nine Dynamic settings per mode plus one Random setting under $T$ at the cutoff. It excludes the three Adaptive repairs in Table~\ref{tab:corrected-backfill} and the earlier M4 trials.}
+
+\newtext{To measure the size of a loss, we subtract each learner's routing score from the highest of the three on that condition. On losses alone, the mean deficit was 1.18 points for Dual (13 losses), 11.47 for informed pursuit (27) and 10.80 for epoch-greedy (34). Including wins at zero deficit gives 0.42, 8.37 and 9.92 points, respectively, over the same 37 conditions.}
+
+\newtext{When Dual lost on routing, it exceeded both constituents on balance in all 13 cases. Its mean routing deficit was 0.75 points for $T$ (three losses) and 1.32 for $T_b$ (ten losses). Median balance gains were 0.35 and 0.38 points, respectively. In $T_b$ Default at scale 1 and 6,000 decisions, Dual achieved 95.00\% routing and 45.02\% Jain versus 97.99\% and 25.49\% for epoch-greedy. Scale 2 shared the same seeds and Dual route counts. These two settings and $T_b$ Default at scale 1.5 and 8,000 decisions accounted for 91.5\% of the total gain in balance across the 13 routing losses. Conversely, in $T$ Default at scale 2 and 4,000 decisions, Dual gained 0.52 points on routing but lost 1.81 on balance against the respective leaders.}
+
+\begin{table}[H]
+\centering
+\caption{\newtext{Corrected standardized routing scores (\% of the paired saved Oracle). Each testbed has 1,200 settings and 7,200 outcomes including Oracle. Default is a subset of all four allocators.}}
+\label{tab:standardized}
+\begingroup\color{revisiongreen}\itshape
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+& & & \multicolumn{2}{c}{UCB (P165)} & \multicolumn{2}{c}{QBGP (P166)}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Allocators & Mode & Cases per testbed & Informed pursuit & Epoch-greedy & Informed pursuit & Epoch-greedy\\\midrule
+All & $T$ & 600 & 75.95 & 76.82 & 76.71 & 74.07\\
+All & $T_b$ & 600 & 75.29 & 74.47 & 76.46 & 73.89\\
+All & Both & 1,200 & 75.62 & 75.64 & 76.58 & 73.98\\
+\addlinespace
+Default & $T$ & 150 & 75.87 & 76.78 & 77.57 & 74.93\\
+Default & $T_b$ & 150 & 75.31 & 74.49 & 76.34 & 73.38\\\bottomrule
+\end{tabular}\endgroup
+\end{table}
+
+\newtext{Across ten positions and five threats, the P165 overall difference of 0.02 points conceals a reversal. Epoch-greedy led under $T$ and informed pursuit led under $T_b$. In P166, informed pursuit led under both modes. The standardized P166 dataset differs from the native $T_b$ sample (P100) in Appendix~\ref{app:corrected-backfill}. These are descriptive routing contrasts. They provide no measure of access by service class. Prepared revisions are \texttt{90c2ca97a94f} (P165) and \texttt{691af6d14633} (P166).}

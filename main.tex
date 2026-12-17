@@ -6,17 +6,11 @@
 \raggedbottom
 
 \begin{abstract}
-Sequential decision systems increasingly determine how scarce computational and communication resources are routed under uncertainty. \modified{This study examines registered bandit configurations across a decision spectrum.} \modified{Missing, delayed, noisy or group-dependent context motivates the design; a controlled context-quality effect is unmeasured.} Quantum routing has a sequential resource-allocation structure:
-policies must choose actions from partial feedback, yet groups or flows with
-the least reliable context can absorb the worst errors.
-
-The framework saves each simulated experiment's route choices, rewards, and paired
-Oracle. \modified{Across ten positions, the archived iCPursuitNeuralUCB configuration gains 0.26 percentage points of saved-Oracle attainment} in Hybrid and 1.80 across four adapted testbeds
-relative to the mean of greedy and EXP3. \newtext{The archived Epoch configuration exceeds the iCPursuit-labeled configuration in saved-Oracle attainment in all 20 Hybrid allocator--threat cells, by 3.61--21.99 percentage points over ten registered positions.} On 360 matched Hybrid histories per
-focal policy, the fairness-floor replay raises route-selection Jain by 1.55
-points for \modified{EXP and 0.23 for iCP}, with small mean reward gains
-for both. Epoch-greedy is unchanged under that rule. \modified{These are archived-configuration comparisons; executed selector modes are qualified in Table~\ref{tab:mode-qualification}.} These results measure route balance in replay. \modified{Evaluating the effect of mediation on request access by service class requires matched live runs with offered demand.}
-\newtext{Native M4 passes: 2/31 under None (both QuARC, 4,000 frames), 0/5 under P165 Adaptive. HIGH M0 access gap: 37.16 pp overall, 3.48 pp in shared slots (post hoc).}
+\modified{Can a routing policy spread attempts across a quantum network while preserving the reward of its strongest alternative?}
+\newtext{We combined informed pursuit and epoch-greedy route selectors with shared neural allocation models. In 37 matched Hybrid simulations without attack, the combined learner (Dual) distributed attempts more evenly than either constituent in 36 conditions. It led on Oracle Gap Reduction in 24 and matched or exceeded the stronger constituent on each metric simultaneously in 23. In the 13 routing losses, Dual trailed the leader by 1.18 percentage points on average. Its median gain in route-selection Jain over the more balanced constituent was 0.35 points in those losses.}
+\modified{In a separate replay of 360 archived Hybrid histories per policy, a fairness floor raised mean route Jain by 1.55 points for EXP and 0.23 for the iCP configuration, with no change for epoch-greedy.}
+\newtext{Earlier M4 policy combinations met their joint targets in two of 31 no-attack comparisons and none of five Adaptive comparisons.}
+\modified{Route balance alone cannot establish equitable access. A separate unmediated simulation showed a service-class access gap of 37.16 points overall and 3.48 points in a post hoc comparison of slots with both classes present.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -62,8 +56,7 @@ Three questions guide the quantum-routing experiments:
 \item \texttt{RQ2:} How do outcomes change across disruptions?
 \item \texttt{RQ3:} Which settings combinations change the tradeoff?
 \end{itemize}
-\newtext{Experiment populations: Table~\ref{tab:populations}. RQ evidence: Table~\ref{tab:rq-scope}.}
-\modified{In the registered ten-position results, the iCPursuit-labeled configuration exceeds the mean saved-Oracle attainment of the GNeuralUCB and EXPNeuralUCB configurations by 0.26 percentage points in Hybrid and 1.80 across four adapted testbeds. These descriptive contrasts depend on registered position, allocator and threat label.}
+\newtext{We compare Dual and replay rules with their respective controls to assess utility and route balance (RQ1). Threat contrasts address disruption (RQ2), while allocator and replay settings reveal changes in policy rankings (RQ3). The service ledger counts offered requests separately because route histories record attempts, not demand (Tables~\ref{tab:populations} and~\ref{tab:rq-scope}).}
 
 \section{Related Work}
 \subsection{Bandits and Contextual Sequential Decision-Making}
@@ -233,9 +226,12 @@ The paired audit tracks eligible routes and realized choices. Service equity req
 
 \section{Results}
 
-\input{results/family-outcomes}
-\subsection{Routing Efficiency and Route Balance}
-\newtext{With active Pursuit selectors, the corrected QBGP native $T_b$ comparison yields mean saved-Oracle attainment of 75.28\% for informed pursuit, 73.67\% for pursuit and 71.88\% for epoch-greedy across 300 matched conditions. The separately versioned Hybrid adaptive comparison places pursuit at 93.78\%, epoch-greedy at 93.77\% and informed pursuit at 81.49\% across three conditions. Supplementary Appendix~\ref{app:corrected-backfill} gives the complete six-model populations and their distinct settings.}
+\subsection{\modified{Hybrid routing and route balance}}
+\newtext{Dual combines informed pursuit and epoch-greedy, favoring the less used route when reward intervals overlap. In 37 matched P159 conditions without attack, Dual led on route-selection Jain in 36 and on Oracle Gap Reduction in 24. It met both targets in 15 of 19 $T$ and eight of 18 $T_b$ conditions. Even when Dual lost on routing, its largest deficit was 2.99 points (Appendix~\ref{app:dual}).}
+
+\newtext{Across 1,200 corrected standardized settings per testbed, informed pursuit and epoch-greedy attained 75.62\% and 75.64\% of the saved Oracle on UCB (P165), versus 76.58\% and 73.98\% on QBGP (P166). Table~\ref{tab:standardized} separates replay modes. Native QBGP and Adaptive Hybrid samples appear in Appendix~\ref{app:corrected-backfill}.}
+
+
 \modified{The archived Epoch configuration leads mean saved-Oracle attainment under all four allocators, reaching 76.10\% overall versus the iCP-labeled configuration's 63.51\%. Its signed saved-reference gap is smaller than iCP in all 20 allocator--threat cells, by 3.61--21.99 percentage points. Each cell averages the 60 matched conditions formed by six cohorts across ten horizons at 4,000--22,000 frames. Efficiency averages the experiment-specific policy/Oracle ratios. Subtracting this efficiency from $100$ gives the Oracle gap, so gap closure equals the efficiency gain. The corresponding mean rewards per frame are 0.393618 and 0.407705, and the first-three-position attainment ordering is reversed (81.58\% versus 84.82\%). Supplementary Table~\ref{tab:hybrid_measurements} separates these populations.}
 
 \modified{Under P159 Default/Markov at positions 1--3 (Table~\ref{tab:matched-p159}),} the EXP-labeled configuration has average reward 0.4835 and route Jain 48.169\%. \modified{The iCP-labeled configuration} raises reward to 0.4995 but reduces Jain to 44.749\%. Epoch-greedy raises reward further to 0.5027 while Jain falls to 25.545\% (Fig.~\ref{fig:matched_route_balance}). Across the 360 matched experiments per focal policy, the fairness-floor rule raises \modified{EXP}'s balance by 1.546 points but leaves epoch-greedy unchanged. Its five-point threshold applies to selected \emph{individual} candidates; aggregate gains can be smaller when many outcomes remain unchanged.
@@ -244,6 +240,7 @@ The paired audit tracks eligible routes and realized choices. Service equity req
 \modified{The full directional classification of the first-three-position plot is retained in Supplementary Appendix~\ref{app:relocated-details}.}
 
 \input{results/matched-p159}
+\input{results/family-outcomes}
 \subsection{\modified{Testbed and position-group contrasts}}
 \modified{Within each condition, compare iCP with the mean attainment of greedy and EXP. In Hybrid, the contrast differs by registered position group:} $+3.34$ points at 4,000--12,000 frames and $-2.83$ at 14,000--22,000, giving $+0.26$ overall. Allocator and threat weights are identical across halves. Random allocation shows the strongest reversal ($+6.81$ to $-7.75$); Thompson sampling remains positive ($+3.34$ to $+0.88$).
 
@@ -268,30 +265,20 @@ Prepared datasets and replay histories remain access controlled.\par\normalsize
 \input{results/retrospective-five}
 \Needspace{7\baselineskip}
 \section{Discussion and Limitations}
-\modified{Unequal link information motivates the design; the reported contrasts do not isolate its effect.} \modified{The portal distinguishes recorded route choices from the distribution of reward across threats.} In particular, epoch-greedy can lead on efficiency while repeatedly \modified{concentrating attempts unevenly across the declared routes.} These results describe simulator environments and saved-state replay. \modified{Measuring service equity requires offered demand and defined reservation outcomes for each flow.}
+\newtext{Dual won only eight of 18 $T_b$ comparisons, yet its mean routing score exceeded the mean of the per-condition best constituent by 0.16 points. Its wins averaged 2.00 points and its losses 1.32. The four-route Jain floor is 25\%. Dual's mean of 27.34\% across both modes shows that attempts remained concentrated.} \modified{The experiments do not isolate context quality or establish a mediated effect on request access.}
 
 \input{results/qualifications}
 \FloatBarrier
 \section{Future Work}
-Evaluate a condition-aware selector against fixed pursuit and epoch-greedy under shared seeds, disruption and offered demand. Vary the two floor thresholds and report reward, success and latency by service class. This design tests whether the observed policy reversals translate into a better joint performance--fairness frontier during online learning.
+\modified{Compare Dual with both constituents under matched disruptions and offered demand. Track reservations, latency and unsuccessful attempts by service class to determine whether changes in route balance reach users.}
 
 \Needspace{11\baselineskip}
 \section{Conclusion}
-This semester's work linked matched routing experiments, Portal comparisons,
-and saved-history mediation. \modified{On Hybrid positions 1--3, the archived iCP configuration earned more reward per frame than EXP} in 18 of 20 allocator--threat settings while selecting routes less
-evenly in 13. \modified{Across all ten Hybrid positions, epoch-greedy closed the
-signed gap to its saved Oracle relative to the iCP-labeled configuration in all 20 allocator--threat cells,
-by 3.61--21.99 percentage points. On positions 1--3,
-its route Jain fell below iCP's in 19 of 20 settings. The two
-horizon windows support separate descriptive findings.}
+\newtext{In the Hybrid comparison, Dual improved route balance more often than it preserved both objectives. In 13 of 37 conditions it gained balance while losing routing efficiency. The median balance gain in those cases was 0.35 points. Three conditions accounted for 91.5\% of the summed gain.}
 
-The reward floor, fairness floor, and blend improved \modified{EXP}'s mean route Jain
-by 1.31, 1.55, and 1.30 percentage points, respectively, with small mean
-reward gains. \modified{iCP} gained 0.18--0.23 points across the same rules.
-Epoch-greedy gained at most 0.02 points. These paired replay results show
-that the starting policy matters for mediation.
-\newtext{Native M4, None: 2 QuARC passes, 29 misses (Fig.~\ref{fig:quarc-native}, Table~\ref{tab:complete-native}). Separate P165 Adaptive: 5 misses (Table~\ref{tab:p165-native}). HIGH M0 access gaps: 37.16 pp overall, 3.48 pp in shared slots (Table~\ref{tab:service-access}).}
-
+\modified{The starting policy also mattered in saved-history replay. The reward floor, fairness floor and blend raised mean route Jain by 1.31, 1.55 and 1.30 points for EXP. The iCP configuration gained 0.18--0.23 points and epoch-greedy at most 0.02.}
+\newtext{Both earlier M4 successes shared a QuARC fixture (Table~\ref{tab:complete-native}). All five P165 Adaptive comparisons missed the joint target (Table~\ref{tab:p165-native}).}
+\modified{The smaller post hoc access gap in shared slots (Table~\ref{tab:service-access}) shows why service equity must be evaluated against the demand each group actually offered.}
 
 \clearpage
 % {

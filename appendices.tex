@@ -1,7 +1,7 @@
 \appendices
 \section{Routing Opportunity: An Illustrative Network}
 \label{app:quantum_routing_example}
-Two flows can encounter different opportunities for service on the same network. A well-calibrated path can attract repeated attempts; a path with outdated calibration can remain undersampled. A routing decision determines which path receives an attempt; a service outcome records which offered request is completed.
+Two flows can encounter different opportunities for service on the same network. A well-calibrated path can attract repeated attempts; a path with outdated calibration can remain undersampled. A routing decision determines which path receives an attempt; a service outcome records which offered request \modified{receives a reservation}.
 \begin{center}
 \resizebox{.96\textwidth}{!}{\input{figures/flow-opportunity.tex}}
 \captionof{figure}{Illustrative routing mechanism. The same topology supports two allocation patterns. \modified{Recorded choices measure route use. Measured access uses reserved units as numerator and offered demand as denominator; physical completions were unmeasured.}}
@@ -390,3 +390,5 @@ threats (\modified{report Fig.~\ref{fig:matched_route_balance}}).
 
 \modified{The diagnostics over the first three horizons show how reward and route balance change together. Relative to EXP, iCP increases both in five of the 20 allocator--threat cells, gains reward at the expense of balance in 13, and exchanges reward for balance in two. Relative to iCP, epoch-greedy gains reward at the expense of balance in eight cells and loses on both axes in eleven. Its only positive route-balance change is under Dynamic/online-adaptive: $+0.008$ percentage points, accompanied by $-0.049$ reward/frame. These counts describe paired policy differences at 4,000--8,000 frames. The full-sweep efficiency result covers ten horizons.}
 
+\clearpage
+\input{results/hybrid-dual}

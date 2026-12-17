@@ -4,11 +4,11 @@
 
 *via Multi-Armed, Contextual, and Informative Contextual Decision Spectra*
 
-December 14, 2026. Single-document working edition based on accepted r4, prepared for the author’s independent final revision.
+December 17, 2026. Single-document working edition based on accepted r4, prepared for the author’s independent final revision.
 
 ## Current manuscript
 
-- [Combined report PDF](DSCI602-Final-Report-With-Appendices.pdf) contains the report on pages 1–8, references on page 9, and appendices on pages 10–19. The [corrected-selector evidence register](results/BACKFILL-2026-12-14.md) supports Appendix J, Table XXVI on page 19.
+- [Combined report PDF](DSCI602-Final-Report-With-Appendices.pdf) contains the report on pages 1–8, references on page 9, and appendices on pages 10–20. The [corrected-selector evidence register](results/BACKFILL-2026-12-14.md) supports Appendix J, Table XXVI on page 19. Appendix L on page 20 distinguishes the 37 matched no-attack Hybrid conditions (Table XXVII) from the standardized UCB and QBGP grids (Table XXVIII).
 - [Main source](main.tex) builds the entire PDF and includes [the appendix source](appendices.tex) after the shared bibliography.
 - Archived copies retain the [report-only PDF](archive/DSCI602-Final-Report-r4.pdf) and [separate supplement](archive/DSCI602-Final-Supplement-r4.pdf) from the split r4 build.
 - The final-report rubric expressly exempts references from the eight-page limit. It leaves the treatment of the appendix unspecified.
