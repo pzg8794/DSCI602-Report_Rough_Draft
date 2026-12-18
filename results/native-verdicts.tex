@@ -4,7 +4,7 @@
 \label{tab:complete-native}
 \centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lrrrrrrl@{}}\toprule
-Pipeline/position & Other constituent with epoch-greedy & Frames & Routes & $E$ & $E^*$ & $J_r$ & $J_r^*$ & Joint\\\midrule
+\qHeader{Pipeline/position} & \qHeader{Other constituent with epoch-greedy} & \qHeader{Frames} & \qHeader{Routes} & \qHeader{$E$} & \qHeader{$E^*$} & \qHeader{$J_r$} & \qHeader{$J_r^*$} & \qHeader{Joint}\\\midrule
 P141/6 & EXPNeuralUCB & 14,000 & 4 & 37.15 & 63.68 & 75.07 & 94.28 & Miss \\
 P141/6 & EXPUCB & 14,000 & 4 & 31.31 & 63.68 & 96.54 & 99.97 & Miss \\
 P141/6 & GNeuralUCB & 14,000 & 4 & 26.60 & 63.68 & 97.08 & 99.96 & Miss \\
@@ -22,10 +22,10 @@ P159/1 & CPursuitNeuralUCB & 4,000 & 4 & 96.30 & 97.78 & 26.17 & 26.12 & Miss \\
 P159/1 & EXPNeuralUCB & 4,000 & 4 & 94.96 & 97.78 & 26.78 & 26.68 & Miss \\
 P159/1 & GNeuralUCB & 4,000 & 4 & 95.76 & 97.78 & 26.45 & 26.35 & Miss \\
 P159/1 & iCPursuitNeuralUCB & 4,000 & 4 & 97.56 & 97.78 & 25.75 & 34.31 & Miss \\
-P167/1 & CPursuitNeuralUCB & 4,000 & 4 & 50.92 & 48.90 & 87.95 & 61.67 & Pass \\
+P167/1 & CPursuitNeuralUCB & 4,000 & 4 & 50.92 & 48.90 & 87.95 & 61.67 & \cellcolor{findingGreen}\textbf{Pass} \\
 P167/1 & EXPNeuralUCB & 4,000 & 4 & 53.44 & 45.57 & 55.05 & 56.10 & Miss \\
 P167/1 & GNeuralUCB & 4,000 & 4 & 53.64 & 49.80 & 28.34 & 86.54 & Miss \\
-P167/1 & iCPursuitNeuralUCB & 4,000 & 4 & 52.39 & 50.47 & 86.22 & 72.88 & Pass \\
+P167/1 & iCPursuitNeuralUCB & 4,000 & 4 & 52.39 & 50.47 & 86.22 & 72.88 & \cellcolor{findingGreen}\textbf{Pass} \\
 P170/1 & EXPNeuralUCB & 4,000 & 4 & 27.68 & 50.54 & 95.50 & 99.28 & Miss \\
 P170/1 & iCPursuitNeuralUCB & 4,000 & 4 & 31.04 & 50.54 & 82.71 & 99.98 & Miss \\
 P165/1 & CPursuitNeuralUCB & 4,000 & 8 & 87.75 & 99.73 & 80.43 & 74.10 & Miss \\

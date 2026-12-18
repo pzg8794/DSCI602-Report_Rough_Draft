@@ -21,30 +21,19 @@ An experiment is located by its capacity cohort, allocator, disruption and horiz
 \label{app:quantum_prelim_evidence}
 \modified{Within each prepared condition, compare iCP's saved-Oracle attainment with the mean for the registered greedy and EXP configurations (report Table~\ref{tab:mode-qualification}).} Average these paired contrasts over the registered execution. The Hybrid sweep contains 1,200 conditions per policy; each external profile also contributes 1,200. \modified{The first and last five registered positions each cover the same allocator, cohort and threat grid.}
 
-\begin{center}
-\begin{minipage}{\linewidth}\centering\small
-\captionof{table}{\modified{Archived configuration contrast by registered position group (percentage points).} Internal and external are computed separately; the external sweep weights the four testbeds equally.}
-\begin{tabular}{@{}lrr@{}}\toprule
-Selection & Hybrid & External\\\midrule
-Current, 4,000--12,000 frames & $+3.34$ & $+1.90$\\
-Current, 14,000--22,000 frames & $-2.83$ & $+1.71$\\
-Current, all ten horizons & $\mathbf{+0.26}$ & $\mathbf{+1.80}$\\\bottomrule
-\end{tabular}
-\end{minipage}
-\end{center}
-The external calculation averages the four registered testbed profiles equally, with DQN fixed at Balanced. \modified{Both position groups cover all four allocators, six cohorts and five threats. The differences are descriptive. Position changes coincide with changes in frame budget, seeds and, for registered T rows, actual replay capacity.}
+\modified{Table~\ref{tab:positions} reports these differences in the main text.} The external calculation averages the four registered testbed profiles equally, with DQN fixed at Balanced. \modified{Both position groups cover all four allocators, six cohorts and five threats. The differences are descriptive. Position changes coincide with changes in frame budget, seeds and, for registered T rows, actual replay capacity.}
 
 \section{Algorithmic Context-Spectrum Trace}
 \label{app:algorithm_spectrum_trace}
 \modified{Intended architecture; archived modes are qualified in report Table~\ref{tab:mode-qualification}.} Each policy first chooses a route; that route's neural upper-confidence-bound learner (NeuralUCB; NUCB) then chooses an action. \emph{No context} describes the route selector, not the within-route learner.
 \begin{center}
 \begin{minipage}{\linewidth}\centering
-\captionof{table}{Where the Hybrid policies differ within a single routing round. The context spectrum distinguishes observed information from predictive information; the native policy families specify how that information is used for selection.}
+\captionof{table}{\modified{Intended Hybrid policies within a single routing round.} The context spectrum distinguishes observed information from predictive information; the native policy families specify how that information is used for selection.}
 \label{tab:algorithm_context_trace}
 \small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
 \toprule
-Selector & Information at route selection & Decision and comparison\\
+\qHeader{Selector} & \qHeader{Information at route selection} & \qHeader{Decision and comparison}\\
 \midrule
 Greedy / EXP3 & Route-choice and reward history & Use the greedy family's UCB selector or sample from EXP3 route weights; these two policies define the no-context reference.\\
 \addlinespace
@@ -72,13 +61,13 @@ Epoch-greedy & Epoch schedule and accumulated route evidence & Explore at initia
 \begin{center}
 \begin{minipage}{\linewidth}
 
-\setlength{\tabcolsep}{09pt}
+\setlength{\tabcolsep}{7.5pt}
 \captionof{table}{What each comparison measures. The conditioning unit is as important as the metric.}
 \label{tab:related_map}
 \centering\small
 \begin{tabular}{@{}p{.24\textwidth}p{.33\textwidth}p{.36\textwidth}@{}}
 \toprule
-\textbf{Scientific question} & \textbf{Matched comparison} & \textbf{Readout}\\
+\qHeader{\textbf{Scientific question}} & \qHeader{\textbf{Matched comparison}} & \qHeader{\textbf{Readout}}\\
 \midrule
 \rowcolor{softgray}\textbf{Utility} under partial feedback~\cite{auer2002finite,li2010contextual,bouneffouf2017context}
 & Change route selector; hold the experiment fixed. & Reward per frame; reward as a percentage of the same experiment's Oracle.\\
@@ -275,12 +264,12 @@ joint gain here concerns rewards across threats. A narrower five-horizon Default
 \captionof{table}{\modified{Registered Hybrid configuration labels; CP/iCP mode evidence in report Table~\ref{tab:mode-qualification}.} Each block uses the indicated number of experiments per policy. Efficiency is the mean of experiment-specific reward/Oracle ratios; reward is per frame. Threat Jain compares five threat-specific mean rewards. Route Jain measures balance across route-selection counts. Replay differences are after minus before under the fairness-floor rule.}
 \label{tab:hybrid_measurements}
 \small
-\setlength{\tabcolsep}{09pt}
+\setlength{\tabcolsep}{7.5pt}
 \begin{tabular}{@{}lrr@{\hspace{10pt}}rr@{\hspace{10pt}}rrr@{}}
 \toprule
- & \multicolumn{2}{c}{Full sweep ($n=1{,}200$)} & \multicolumn{2}{c}{Dashboard ($n=425$)} & \multicolumn{3}{c}{Paired replay ($n=360$)}\\
+ & \multicolumn{2}{c}{\qHeader{Full sweep ($n=1{,}200$)}} & \multicolumn{2}{c}{\qHeader{Dashboard ($n=425$)}} & \multicolumn{3}{c}{\qHeader{Paired replay ($n=360$)}}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
-\modified{NUCB label} & Eff.\ (\%) & Reward & Reward & Threat Jain (\%) & Route Jain before (\%) & $\Delta J$ (pp) & $\Delta$ reward\\
+\qHeader{\modified{NUCB label}} & \qHeader{Eff.\ (\%)} & \qHeader{Reward} & \qHeader{Reward} & \qHeader{Threat Jain (\%)} & \qHeader{Route Jain before (\%)} & \qHeader{$\Delta J$ (pp)} & \qHeader{$\Delta$ reward}\\
 \midrule
 \modified{EXP} & 64.05 & 0.3823 & 0.1868 & 94.06 & 35.94 & +1.546 & +0.002288 \\
 \modified{iCP} & 63.51 & 0.4077 & 0.2064 & 94.97 & 32.56 & +0.233 & +0.000021 \\
@@ -297,11 +286,19 @@ Epoch-greedy & 76.10 & 0.3936 & 0.2123 & 94.88 & 25.89 & 0.000 & 0.000000 \\
 \subsection{Extended context and testbed tables}
 \begin{center}\begin{minipage}{\linewidth}
 \centering
-\includegraphics[width=.90\textwidth]{figures/cross-testbed-efficiency.pdf}
+\includegraphics[width=.84\textwidth]{figures/cross-testbed-efficiency.pdf}
 \captionof{figure}{\modified{Archived iCPursuitNeuralUCB minus EXPNeuralUCB saved-Oracle attainment (pp). Figure abbreviations refer to registered classes, with execution qualification in report Table~\ref{tab:mode-qualification}.} Each testbed--threat cell summarizes 24 allocator--cohort strata; each stratum matches ten registered positions. IQRs describe strata dispersion, not replicate confidence intervals. Triangles mark means, bars show interquartile ranges, and ticks show individual strata. The ranges describe variation across operating conditions.}
 \label{fig:context_spectrum}
 \end{minipage}\end{center}
 \input{results/context-benchmarks}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\resizebox{.79\textwidth}{!}{\input{figures/corrected-contrasts.tex}}
+\captionof{figure}{\newtext{Corrected iCPursuitNeuralUCB minus iCEpochGreedyNeuralUCB, in percentage points. Each threat row compares Oracle attainment on 120 matched settings per column (four allocators, three scales, ten horizons). The last two rows compare mean attainment on all 600 settings and Jain across the five threat-specific mean reward rates. On QBGP the efficiency lead reverses between None and Adaptive in both modes. Unlike Fig.~\ref{fig:context_spectrum}, the comparator here is epoch-greedy.}}
+\label{fig:corrected-contrasts}
+\end{minipage}
+\end{center}
 \input{results/testbed-benchmarks}
 
 
@@ -329,29 +326,37 @@ Figure~\ref{fig:portal_policy_comparison} measures a second sense of fairness. G
 \begingroup\color{revisiongreen}\itshape
 \section{Evidence sources and reproduction details}
 \input{results/evidence-identities}
-\par\medskip
+\par\begingroup
+\setlength{\intextsep}{4pt}
 \input{results/service-classes}
-\par\medskip\newtext{QuARC CP/iCP registry mode is \texttt{neural}; the bound selector falls back to simple group selection. These two passes concern the executed configurations. QuARC learner seeds: CPursuit 18523, iCPursuit 18623, epoch-greedy 20223. These are model-specific seeds, not repeated shared-seed trials. The raw native index and 16 saved trace pages match the prepared evidence (Table~\ref{tab:quarc-native}). Complete 31-pair verdicts are retained in Supplementary Appendix~\ref{app:native-verdicts}.}
+\input{figures/service-window}
+\endgroup
 
 
+
+\input{results/technical-qualifications}
+\input{results/dual-rule}
 \clearpage
+\section{Complete native verdict ledger}
 \begin{center}
 \begin{minipage}{\linewidth}
 \captionof{table}{\newtext{The two QuARC successes under archived CP/iCP \texttt{neural} fallback modes. Each target is the stronger constituent on that metric. Companion policy in both rows: iCEpochGreedyNeuralUCB.}}
 \label{tab:quarc-native}\centering\small\setlength{\tabcolsep}{2pt}
 \begingroup\color{revisiongreen}\itshape
 \begin{tabular}{@{}lrrrr@{}}\toprule
-Other constituent & Combined attainment & Target attainment & Combined route Jain & Target route Jain\\
- & (\%) & (\%) & (\%) & (\%)\\\midrule
+\qHeader{Other constituent} & \qHeader{Combined attainment} & \qHeader{Target attainment} & \qHeader{Combined route Jain} & \qHeader{Target route Jain}\\
+ & \qHeader{(\%)} & \qHeader{(\%)} & \qHeader{(\%)} & \qHeader{(\%)}\\\midrule
 CPursuitNeuralUCB & 50.92 & 48.90 & 87.95 & 61.67 \\
 iCPursuitNeuralUCB & 52.39 & 50.47 & 86.22 & 72.88 \\
 \bottomrule\end{tabular}\endgroup
 \end{minipage}
 \end{center}
-\input{results/technical-qualifications}
-\section{Complete native verdict ledger}
-\input{results/native-verdicts}
 
+\begingroup\renewcommand{\arraystretch}{.96}
+\input{results/native-verdicts}
+\endgroup
+\input{figures/native-summary}
+\par\smallskip\newtext{Both QuARC passes (Table~\ref{tab:quarc-native}) use the \texttt{neural} fallback for CP and iCP. Learner seeds were 18523 (CP), 18623 (iCP) and 20223 (epoch-greedy). These are distinct seeds. The index and 16 trace pages match the prepared records.}
 \endgroup
 
 \clearpage
@@ -366,8 +371,8 @@ iCPursuitNeuralUCB & 52.39 & 50.47 & 86.22 & 72.88 \\
 \label{tab:corrected-backfill}
 \begingroup\color{revisiongreen}\itshape
 \begin{tabular}{lrr}\toprule
-Registered model & QBGP native $T_b$ (P100) & Hybrid Adaptive (P159)\\
- & $n=300$ & $n=3$\\\midrule
+\qHeader{Registered model} & \qHeader{QBGP native $T_b$ (P100)} & \qHeader{Hybrid Adaptive (P159)}\\
+ & \qHeader{$n=300$} & \qHeader{$n=3$}\\\midrule
 GNeuralUCB & 61.10 & 93.71\\
 EXPNeuralUCB & 62.97 & 76.63\\
 CPursuitNeuralUCB & 73.67 & 93.78\\

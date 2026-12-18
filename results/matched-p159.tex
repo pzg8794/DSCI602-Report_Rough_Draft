@@ -1,11 +1,26 @@
 \begin{table}[!htbp]
-\caption{\newtext{Hybrid P159, Default/Markov: the same 18 conditions per policy for both metrics (six cohorts, first three horizons).}}
-\label{tab:matched-p159}\centering\small\setlength{\tabcolsep}{2pt}
-\begingroup\color{revisiongreen}\itshape
-\begin{tabular}{@{}lrr@{}}\toprule
-Policy & Oracle attainment (\%) & Route Jain (\%)\\\midrule
-EXPNeuralUCB & 72.50 & 48.17 \\
-iCPursuitNeuralUCB & 74.68 & 44.75 \\
-iCEpochGreedyNeuralUCB & 79.81 & 25.54 \\
-\bottomrule\end{tabular}\endgroup
+\caption{\newtext{Hybrid P159, Default/Markov. Both metrics use the same 18 settings (six cohorts, first three horizons). The iCP configuration used fallback selection.}}
+\label{tab:matched-p159}\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\scriptsize,text=inkroute,
+  title/.style={font=\sffamily\scriptsize\bfseries,text=networkblue,inner sep=0pt}]
+\draw[inkroute!70] (0,12)--(261,12);
+\node[title,anchor=west] at (0,5) {Policy};
+\node[title] at (139,5) {Oracle attainment (\%)};
+\node[title] at (224,5) {Route Jain (\%)};
+\draw[inkroute!60] (0,-2)--(261,-2);
+\foreach \y/\name/\eff/\balance in {
+ -11/EXPNeuralUCB/72.50/48.17,
+ -25/iCPursuitNeuralUCB/74.68/44.75,
+ -39/iCEpochGreedyNeuralUCB/79.81/25.54}{
+  \node[anchor=west,inner sep=0pt] at (0,\y) {\name};
+  \foreach \x/\v/\tone in {102/\eff/networkblue,186/\balance/envgreen}{
+    \draw[inkroute!24,line width=.6pt] (\x,\y)--++(50,0);
+    \draw[\tone,line width=1.3pt] (\x,\y)--++(.5*\v,0);
+    \fill[\tone] (\x+.5*\v,\y) circle (2.25pt);
+    \node[anchor=east,inner sep=0pt,font=\sffamily\scriptsize\bfseries,text=\tone] at (\x+74,\y) {\v};}}
+\foreach \x in {102,186}{\foreach \v in {0,50,100}{
+  \node[inner sep=0pt,text=inkroute!85] at (\x+.5*\v,-50) {\v};}}
+\draw[inkroute!70] (0,-56)--(261,-56);
+\end{tikzpicture}}
 \end{table}

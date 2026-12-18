@@ -1,8 +1,9 @@
-\begin{tabular*}{\linewidth}{@{}p{.12\linewidth}@{\extracolsep{\fill}}p{.25\linewidth}lrrrr@{}}
+\begingroup\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xlrrrr@{}}
 \toprule
- & & & \multicolumn{4}{c}{Registered ten-horizon execution} \\
+ & & & \multicolumn{4}{c}{\qHeader{Registered ten-horizon execution}} \\
 \cmidrule(l){4-7}
-Family & Routing design & Pipeline(s) & $n$/policy & Allocators & Cohorts & Threats \\
+\qHeader{Family} & \qHeader{Routing design} & \qHeader{Pipeline(s)} & \qHeader{$n$/policy} & \qHeader{Allocators} & \qHeader{Cohorts} & \qHeader{Threats} \\
 \midrule
 EXP3   & Reward-history baseline & P141 & 1,200 & 4 & 6 & 5 \\
 CMAB   & \modified{Observed-context design} & P142 & 300 & 1 & 6 & 5 \\
@@ -19,4 +20,4 @@ Hybrid & Route selection, then action selection within the route & P159 & 1,200 
 \multicolumn{7}{@{}p{\linewidth}@{}}{At ten horizons, $n$ counts conditions per policy: six capacity/replay cohorts $\times$ five threats $\times$ ten frame budgets (4,000--22,000), under one allocator (CMAB, iCMAB) or four. \modified{The 3/5/8 views reuse prefixes of the registered position list; horizons are distinct records.}} \\
 \multicolumn{7}{@{}p{\linewidth}@{}}{Each arrow links a base pipeline to its separately configured standard execution, not successive checkpoints. Counts refer to the standard execution. The external profiles evaluate our selectors within the adapted environments.} \\
 \bottomrule
-\end{tabular*}
+\end{tabularx}\endgroup

@@ -8,8 +8,8 @@
 \setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-\multicolumn{6}{@{}l}{\textbf{A. \modified{Full ten-position registered-configuration means}} \quad Efficiency (\%); gains in percentage points}\\
-Testbed & $n$/policy & Ref. & CP & iCP & Gain \\
+\multicolumn{6}{@{}l}{\qHeader{\textbf{A. \modified{Full ten-position registered-configuration means}} \quad Efficiency (\%); gains in percentage points}}\\
+\qHeader{Testbed} & \qHeader{$n$/policy} & \qHeader{Ref.} & \qHeader{CP} & \qHeader{iCP} & \qHeader{Gain} \\
 \midrule
 UCB   & 1,200 & 68.45 & 68.61 & 70.03 & $+1.57$ \\
 QBGP  & 1,200 & 72.24 & 73.79 & 76.22 & $+3.98$ \\
@@ -20,10 +20,10 @@ QuARC & 1,200 & 41.81 & 42.19 & 42.67 & $+0.87$ \\
 \par\smallskip
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr@{}}
 \toprule
-\multicolumn{13}{@{}l}{\textbf{B. Fixed contemporary slice} \quad Default allocator, S1T (registered base-scale T regime); ten horizons per policy}\\
-& \multicolumn{6}{c}{No attack} & \multicolumn{6}{c}{Adaptive disruption}\\
+\multicolumn{13}{@{}l}{\qHeader{\textbf{B. Fixed contemporary slice} \quad Default allocator, S1T (registered base-scale T regime); ten horizons per policy}}\\
+& \multicolumn{6}{c}{\qHeader{No attack}} & \multicolumn{6}{c}{\qHeader{Adaptive disruption}}\\
 \cmidrule(lr){2-7}\cmidrule(l){8-13}
-Testbed & Greedy & EXP3 & CP & iCP & Epoch & Gain & Greedy & EXP3 & CP & iCP & Epoch & Gain \\
+\qHeader{Testbed} & \qHeader{Greedy} & \qHeader{EXP3} & \qHeader{CP} & \qHeader{iCP} & \qHeader{Epoch} & \qHeader{Gain} & \qHeader{Greedy} & \qHeader{EXP3} & \qHeader{CP} & \qHeader{iCP} & \qHeader{Epoch} & \qHeader{Gain} \\
 \midrule
 UCB           & 90.66 & 91.08 & 90.55 &  90.52 & 95.83 & $-0.35$ & 64.19 & 47.85 & 64.26 & 65.51 & 58.16 & $+9.49$ \\
 QBGP          & 90.28 & 89.83 & 90.28 & 100.00 & 90.00 & $+9.95$ & 65.27 & 55.68 & 65.27 & 57.49 & 56.97 & $-2.98$ \\

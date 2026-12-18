@@ -1,0 +1,30 @@
+\subsection{\newtext{BalanceAwareDual decision and feedback rules}}
+\newtext{BalanceAwareDual (Dual) combines the route selectors of iCPursuitNeuralUCB and iCEpochGreedyNeuralUCB with one shared NeuralUCB allocation learner per route. The saved implementation is \texttt{EligibleAllocationAwareDual} (revision \texttt{9e7a09b7c1aa}). The intervals guide selection without a coverage guarantee. Pursuit uses the frame clock and epoch-greedy advances on credited outcomes.}
+
+\begin{algorithm}[H]
+\caption{
+\newtext{BalanceAwareDual on a fixed-payoff catalog (Hybrid P159)}}
+\label{alg:dual}
+\footnotesize
+\begin{tcolorbox}[colback=gray!4,colframe=gray!35,boxrule=0.3pt,arc=2pt,left=3pt,right=3pt,top=3pt,bottom=3pt,before skip=2pt,after skip=0pt]
+\begin{algorithmic}[1]
+\Require Two route nominations $p_i$, attempt counts $N_p$ and recorded payoffs for available route--action pairs.
+\State For selector $i$, use its $n_i$ credited signals for $p_i$ in the preceding outcome state (start, outage, zero or positive). For $n_i>0$, mean $\mu_i$ and $t$ prior attempts, use
+\[
+ I_i=[\mu_i-b_i,\mu_i+b_i]\cap[0,1],\qquad b_i=\sqrt{\log(t+2)/(2n_i)}.
+\]
+\State For $n_i=0$ use $I_i=[0,1]$ and $\mu_i=1/2$. If both propose the same route, select it. For distinct routes with disjoint intervals, choose the higher interval. On overlap, minimize $(N_{p_i},-\mu_i,p_i)$ lexicographically.
+\State Skip a route only if every allocation has returned zero while available. Try the other nomination in that case. If both are exhausted, stop and flag the case as incomplete.
+\State Keep NeuralUCB's proposal if untried or tied for the highest observed positive payoff. Otherwise use the first untried allocation or, if none remains, the first best allocation. Execute once and increment $N_p$.
+\State On availability, train the allocation learner on realized reward and update the payoff record. With $B_p$ the best observed available payoff, update the gate and each selector that nominated $p$ using:
+\[
+ g_t=\begin{cases}
+ 0 & \text{route unavailable or all allocations exhausted},\\
+ B_p & \text{route available and }B_p>0,\\
+ \text{defer} & \text{available, no positive payoff yet and untried allocations remain}.
+ \end{cases}
+\]
+\Ensure Record the actual reward for evaluation and count every attempt, including those with deferred credit.
+\end{algorithmic}
+\end{tcolorbox}
+\end{algorithm}

@@ -1,0 +1,24 @@
+% Count before rounding. Every pair belongs to exactly one row.
+\begin{center}
+\begin{minipage}{.96\linewidth}
+\normalfont\color{inkroute}\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\small]
+\node[anchor=west,font=\sffamily\bfseries\small] at (0,14) {Which constituent targets did native M4 meet?};
+\draw[inkroute!50] (0,4)--(479,4);
+\foreach \y/\category/\n/\tone in {
+ -11/Both targets/2/envgreen,
+ -30/Routing only/4/networkblue,
+ -49/Route balance only/10/allocpurple,
+ -68/Neither target/15/algorange}{
+  \node[anchor=west] at (0,\y) {\category};
+  \foreach \i in {1,...,\n}{\fill[\tone] (98+10*\i,\y-3.8) rectangle ++(7.6,7.6);}
+  \node[anchor=east,font=\sffamily\bfseries\small,text=\tone] at (302,\y) {\n\,/\,31};}
+\draw[inkroute!25] (314,-1)--(314,-79);
+\node[anchor=north west,align=left,text width=145pt,font=\sffamily\footnotesize] at (325,-3)
+ {\textbf{Only two pairs met both targets.} Both used the same QuARC fixture.\\[4pt]
+ A printed tie can hide a miss. For P143 iCPursuit, both Jain values round to 99.99\%, but the combination fell short by 0.00167 percentage points.};
+\end{tikzpicture}
+\captionof{figure}{\newtext{Each square represents one policy pair from Table~\ref{tab:complete-native}. We compare unrounded Oracle attainment and route Jain with the higher constituent score on each metric. The five Adaptive comparisons and the BalanceAwareDual pilot are separate.}}
+\label{fig:m4-summary}
+\end{minipage}
+\end{center}

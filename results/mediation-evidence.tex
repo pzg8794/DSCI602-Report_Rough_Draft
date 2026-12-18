@@ -2,18 +2,17 @@
 \subsection{Retrospective and Native Combined-Policy Evidence}
 \newtext{Joint criterion: combined Oracle attainment must meet the larger constituent attainment, and combined route Jain must meet the larger constituent route Jain (numerical tolerance $10^{-10}$). Retrospective selection instead evaluates the saved five-threat assignments and prioritizes threat-reward Jain among jointly qualifying assignments. The two evaluation modes use different fairness populations.}
 \begin{table}[H]
-\caption{\newtext{UCB-adapted P165: retrospective selection across 1,200 conditions/policy. Oracle attainment and five-threat reward Jain are separate aggregates.}}
+\caption{\newtext{Corrected UCB P165. Each policy has 1,200 settings. $J_t$ compares five mean reward rates.}}
 \label{tab:portfolio}\centering\small\setlength{\tabcolsep}{2pt}
 \begingroup\color{revisiongreen}\itshape
 \begin{tabular}{@{}lrr@{}}\toprule
-Selection & Attainment (\%) & Threat-reward Jain (\%)\\\midrule
-iCPursuitNeuralUCB & 70.03 & 87.05 \\
+\qHeader{Selection} & \qHeader{Attainment (\%)} & \qHeader{Threat Jain $J_t$ (\%)}\\\midrule
+iCPursuitNeuralUCB & 75.62 & 85.16 \\
 iCEpochGreedyNeuralUCB & 75.64 & 86.67 \\
-Retrospective selection & 78.51 & 90.87 \\
+\rowcolor{findingGreen}Retrospective selection & 75.75 & 86.76 \\
 \bottomrule\end{tabular}\endgroup
 \end{table}
-\newtext{P165 assignment: iCP under None, Stochastic, Markov and Adaptive; Epoch under Online Adaptive. Of 32 assignments, 11 mixed assignments (Table~\ref{tab:retrospective-five}) meet both strongest-fixed-policy targets. This is retrospective in-sample selection; it does not establish prospective combined-policy performance.}
-
+\newtext{Only one of 30 mixed assignments qualified after correction. It used informed pursuit for Adaptive and epoch-greedy elsewhere. The gains over the stronger fixed scores were 0.11 points in attainment and 0.09 in reward balance. Eleven mixes qualified on the historical grid (Table~\ref{tab:retrospective-five}). Neither search tests an online controller.}
 
 
 
@@ -22,8 +21,8 @@ Retrospective selection & 78.51 & 90.87 \\
 \label{tab:p165-native}\centering\small\setlength{\tabcolsep}{2pt}
 \begingroup\color{revisiongreen}\itshape
 \begin{tabular}{@{}lrrrrcc@{}}\toprule
-Version / other & $E$ & $E^*$ & $J_r$ & $J_r^*$ & $E$ & $J_r$\\
- & \multicolumn{4}{c}{Percent (targets starred)} & \multicolumn{2}{c}{Pass}\\\midrule
+\qHeader{Version / other} & \qHeader{$E$} & \qHeader{$E^*$} & \qHeader{$J_r$} & \qHeader{$J_r^*$} & \qHeader{$E$} & \qHeader{$J_r$}\\
+ & \multicolumn{4}{c}{\qHeader{Percent (targets starred)}} & \multicolumn{2}{c}{\qHeader{Pass}}\\\midrule
 v1 / iCPursuit & 71.15 & 75.73 & 27.21 & 83.16 & No & No\\
 v2 / iCPursuit & 68.33 & 75.73 & 83.93 & 83.16 & No & Yes\\
 v2 / EXP & 69.55 & 75.73 & 57.60 & 46.87 & No & Yes\\
@@ -31,7 +30,7 @@ v2 / CPursuit & 67.18 & 75.73 & 79.27 & 83.33 & No & No\\
 v2 / G & 68.66 & 75.73 & 77.90 & 81.98 & No & No\\
 \bottomrule\end{tabular}\endgroup
 \end{table}
-\newtext{Original v1 targets: 75.73\% attainment and 83.16\% route Jain. All four v2 candidates miss their routing target. The iCPursuit and EXP pairs meet their pair-specific route-Jain target. These fixed-mask Adaptive outcomes remain separate from the 31 None-fixture outcomes.}
+\newtext{All four v2 candidates miss their routing target. The iCPursuit and EXP pairs meet their pair-specific route-Jain target. These fixed-mask Adaptive outcomes remain separate from the 31 None-fixture outcomes.}
 
 \subsection{Offered-Request Service Access}
 \begin{table}[H]
@@ -39,11 +38,11 @@ v2 / G & 68.66 & 75.73 & 77.90 & 81.98 & No & No\\
 \label{tab:service-access}\centering\small\setlength{\tabcolsep}{2.6pt}
 \begingroup\color{revisiongreen}\itshape
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
-Class & Offered & Reserved & Unserved & Access (\%)\\\midrule
+\qHeader{Class} & \qHeader{Offered} & \qHeader{Reserved} & \qHeader{Unserved} & \qHeader{Access (\%)}\\\midrule
 \multicolumn{5}{@{}l}{\textbf{All 128 slots}\quad Class gap: 37.16 pp}\\
 Steady & 512 & 355 & 157 & 69.34\\
 Bursty & 488 & 157 & 331 & 32.17\\
-All classes & 1,000 & 512 & 488 & 51.20\\
+All classes & 1,000 & 512 & 488 & \cellcolor{findingGreen}51.20\\
 Each destination & 250 & 128 & 122 & 51.20\\\midrule
 \multicolumn{5}{@{}l}{\textbf{Both classes present (61 slots)}\quad Gap: 3.48 pp}\\
 Steady & 244 & 87 & 157 & 35.66\\

@@ -23,7 +23,7 @@
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{groupplots}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={Fairness-Aware Bandits for Network Routing in Quantum Settings},pdfauthor={Piter Z. Garcia},pdfsubject={Combined instructor working edition with appendices, 17 December 2026}}
+\hypersetup{pdftitle={Fairness-Aware Bandits for Network Routing in Quantum Settings},pdfauthor={Piter Z. Garcia},pdfsubject={Combined instructor working edition with appendices, 18 December 2026}}
 \usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
 
 \usepackage{algorithm}
@@ -49,6 +49,18 @@
 \definecolor{phase3orange}{RGB}{230,126,34}
 \definecolor{phase4purple}{RGB}{155,89,182}
 \definecolor{softgray}{RGB}{245,247,250}
+
+% Shared GA visual vocabulary. Revision marks retain their own meaning.
+\definecolor{networkblue}{HTML}{235A80}
+\definecolor{envgreen}{HTML}{00716B}
+\definecolor{algorange}{HTML}{AD4318}
+\definecolor{allocpurple}{HTML}{635082}
+\definecolor{inkroute}{HTML}{142B40}
+\definecolor{findingGreen}{HTML}{E8F3F1}
+\newcommand{\qHeader}[1]{\textcolor{networkblue}{\normalfont\bfseries #1}}
+\arrayrulecolor{inkroute!70}
+\newcommand{\qGain}[1]{\cellcolor{findingGreen}\textcolor{envgreen}{\bfseries #1}}
+\newcommand{\qLoss}[1]{\cellcolor{algorange!9}\textcolor{algorange}{\bfseries #1}}
 
 \title{{\LARGE\textbf{Fairness-Aware Bandits for Network Routing in Quantum Settings}}\\
 {\Large\textit{via Multi-Armed, Contextual, and Informative Contextual Decision Spectra}}}

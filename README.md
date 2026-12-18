@@ -4,11 +4,11 @@
 
 *via Multi-Armed, Contextual, and Informative Contextual Decision Spectra*
 
-December 17, 2026. Single-document working edition based on accepted r4, prepared for the author’s independent final revision.
+December 18, 2026. Combined working edition for advisor review, based on the preserved r4 manuscript.
 
 ## Current manuscript
 
-- [Combined report PDF](DSCI602-Final-Report-With-Appendices.pdf) contains the report on pages 1–8, references on page 9, and appendices on pages 10–20. The [corrected-selector evidence register](results/BACKFILL-2026-12-14.md) supports Appendix J, Table XXVI on page 19. Appendix L on page 20 reports **BalanceAwareDual (Dual)** as a proof of concept on 37 matched Hybrid P159 conditions without attack (Table XXVII). The standardized UCB and QBGP grids (Table XXVIII) compare individual policies. Earlier M4 trials remain separate.
+- [Combined report PDF](DSCI602-Final-Report-With-Appendices.pdf) contains the report on pages 1–8, references on page 9, and appendices on pages 10–20. The [corrected-selector evidence register](results/BACKFILL-2026-12-14.md) supports Appendix J, Table XXVI on page 19. Appendix L on page 20 reports **BalanceAwareDual (Dual)** as a proof of concept on 46 matched Hybrid P159 conditions without attack (Table XXVII). Dual met both constituent targets in 16 of 21 T and 13 of 25 Tb settings. Three retry controls and three repaired Adaptive cases appear separately. The standardized UCB and QBGP grids (Table XXVIII) compare individual policies. Earlier M4 trials remain separate.
 - [Main source](main.tex) builds the entire PDF and includes [the appendix source](appendices.tex) after the shared bibliography.
 - Archived copies retain the [report-only PDF](archive/DSCI602-Final-Report-r4.pdf) and [separate supplement](archive/DSCI602-Final-Supplement-r4.pdf) from the split r4 build.
 - The final-report rubric expressly exempts references from the eight-page limit. It leaves the treatment of the appendix unspecified.
@@ -35,8 +35,8 @@ Choose a new output directory. The helper runs the LaTeX and BibTeX passes neede
 
 The frozen step implementation and saved records identify the same learner as `EligibleAllocationAwareDual` in `quantum_project` at `9e7a09b7c1aa59cbe7639c49176d2dab55cf27ff`, `Dynamic_Routing_Eval_Framework/daqr/algorithms/pursuit_epoch_eligibility.py` (line 34). Both names refer to one experimental arm.
 
-This combined edition retains the r4 results and figures. The HIGH M0 table also displays the recorded totals per destination. The PDF links to the current instructor repository. Building the report runs no experiments. Underlying experiment histories, restricted inputs and private review records are maintained separately. Contact the author for authorized access.
+The working edition distinguishes historical r4 evidence from later comparisons. The HIGH M0 table also displays the recorded totals per destination. The PDF links to the current instructor repository. Building the report runs no experiments. Underlying experiment histories, restricted inputs and private review records are maintained separately. Contact the author for authorized access.
 
-The independent author revision remains pending. Existing instructor revision markings are preserved.
+Table XV precedes the discussion on page 8. [Algorithm 3](results/dual-rule.tex) in Appendix H on page 17 gives the selection and credit rules. Appendix L on page 20 reports the pilot. Existing instructor revision markings are preserved.
 
 Contact: Piter Z. Garcia — pzg8794@g.rit.edu.

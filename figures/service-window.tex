@@ -1,0 +1,29 @@
+% One M0 ledger. The second row restricts the same offers to shared slots.
+\par\noindent\hfill
+\begin{minipage}{.97\linewidth}
+\centering\normalfont\color{inkroute}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize\sffamily]
+\node[anchor=west,font=\footnotesize\sffamily\bfseries] at (0,15) {HIGH M0: reservation access by demand window};
+\fill[algorange] (283,15) circle(2.7pt);
+\node[anchor=west] at (287,15) {Bursty};
+\fill[networkblue] (341,12.4) rectangle ++(5.2,5.2);
+\node[anchor=west] at (348,15) {Steady};
+\node[anchor=east,font=\footnotesize\sffamily\bfseries] at (490,15) {Gap (pp)};
+\foreach \v in {0,20,40,60,80,100}{
+  \draw[inkroute!15] (107+3.15*\v,6)--++(0,-40);
+  \node[text=inkroute!85] at (107+3.15*\v,-42) {\v\%};}
+\foreach \y/\window/\fractionlabel/\rate/\gap in {
+  -4/All 128 slots/{355/512}/69.34/37.16,
+  -26/61 shared slots/{87/244}/35.66/3.48}{
+  \node[anchor=west] at (0,\y) {\window};
+  \draw[inkroute,line width=1pt] (107+3.15*32.17,\y)--(107+3.15*\rate,\y);
+  \fill[algorange] (107+3.15*32.17,\y) circle (2.7pt);
+  \fill[networkblue] (107+3.15*\rate-2.6,\y-2.6) rectangle ++(5.2,5.2);
+  \node[anchor=east,text=algorange,fill=white,inner sep=1pt] at (107+3.15*32.17-5,\y) {157/488\quad 32.17\%};
+  \node[anchor=west,text=networkblue,fill=white,inner sep=1pt] at (107+3.15*\rate+5,\y) {\rate\%\quad \fractionlabel};
+  \node[anchor=east,font=\sffamily\bfseries\footnotesize] at (490,\y) {\gap};}
+\end{tikzpicture}
+\captionof{figure}{\newtext{Access by class in Table~\ref{tab:service-access}. Steady received all 268 reservations in the 67 slots without Bursty demand. The shared slots form a post hoc subset of the same unmediated run. Gaps use unrounded reservation rates.}}
+\label{fig:access-window}
+\end{minipage}
+\hfill\null\par

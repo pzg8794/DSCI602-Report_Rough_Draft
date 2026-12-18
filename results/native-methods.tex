@@ -3,7 +3,7 @@
 \label{tab:native-methods}\centering\small
 \begingroup\color{revisiongreen}\itshape
 \begin{tabularx}{\columnwidth}{@{}lX@{}}\toprule
-Version / stage & Source-derived operation\\\midrule
+\qHeader{Version / stage} & \qHeader{Source-derived operation}\\\midrule
 v1 score & Public payoff $q_{ra}$ times smoothed prior availability: $s_{ra}=q_{ra}(a_r+1)/(n_r+2)$.\\
 v1 screen / choice & Legal native proposals with $s\ge0.98\max s$; minimize $(n_r,-s,\text{baseline-role tie-break})$.\\
 v2 estimate & $\hat p_r=a_r/n_r$; $\delta=1/(H+1)$; $c_r=\sqrt{\log(2K(H+1)^2/\delta)/(2n_r)}$. At $n_r=0$: $(\hat p_r,c_r)=(0.5,1)$.\\
